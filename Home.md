@@ -9,3 +9,7 @@ Any testing, feedback and bug reports are welcome.
 This is only a hobby / side project (for the time being anyway), so the development progress may vary.
 Most of the code follows "some" design principles and practices, but overall I wouldn't consider the code to be high quality
 and as it is now it doesn't have much production value.
+
+## Next Release Features
+The issue tracker contains information about possible features to be added in
+the next release.
