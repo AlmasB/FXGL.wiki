@@ -1,1 +1,11 @@
 Welcome to the FXGL wiki!
+
+## Notes
+If certain parts of documentation are ambiguous/incorrect/missing please let me know or raise an issue.
+Any testing, feedback and bug reports are welcome.
+
+3D features and port to mobile will be considered in the future.
+
+This is only a hobby / side project (for the time being anyway), so the development progress may vary.
+Most of the code follows "some" design principles and practices, but overall I wouldn't consider the code to be high quality
+and as it is now it doesn't have much production value.
