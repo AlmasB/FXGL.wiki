@@ -1,8 +1,8 @@
 ## Prerequisites
-Oracle JDK 1.8.0_40+
-EHCache 3.0+
-Guice 4.0+
-slf4j-nop 1.7.7+
+* Oracle JDK 1.8.0_40+  
+* EHCache 3.0+  
+* Guice 4.0+  
+* slf4j-nop 1.7.7+  
 
 ## Build
 ```bash
