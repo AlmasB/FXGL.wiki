@@ -1,0 +1,17 @@
+### Possible Features
+
+This is a list of features that need to be tested/clarified/justified/answered before implementation. The list used to be in "issues", but has been moved here to not interfere with actual issues.
+
+1. Data Encryption (for saves and network packets)
+2. Data Compression (for saves and network packets)
+3. Streaming (game scene?) to remote machine
+4. Physics / AI / Update on separate threads
+5. DB or file system storage
+6. Benchmark LinkedList vs ArrayList for entities
+7. Port to Android/iOS via Gluon/RoboVM (not likely until full Java 8 Support)
+8. Data parsers integration (json, xml), e.g. jackson databinds
+9. Integrate (relevant) left jbox2d features
+10. Add extra menu styles
+11. Compile useful free license assets from different genres into a pack
+12. 2D Lighting (it seems we can only apply a single light source to a node in 2D, is this correct?)
+13. 
