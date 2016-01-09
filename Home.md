@@ -11,5 +11,4 @@ Most of the code follows "some" design principles and practices, but overall I w
 and as it is now it doesn't have much production value.
 
 ## Next Release Features
-The issue tracker contains information about possible features to be added in
-the next release.
+The [Feature Tracker](https://github.com/AlmasB/FXGL/wiki/Possible-New-Features) contains information about possible features to be added in future releases.
