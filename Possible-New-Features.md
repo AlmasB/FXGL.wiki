@@ -21,3 +21,4 @@ This is a list of features that need to be tested/clarified/justified/answered b
 17. Replace FXGLLogger with Log4j2
 18. Play intro video instead of animation
 19. Would be nice to have more unit tests
+20. Security manager to ensure code is not run from unsafe places
