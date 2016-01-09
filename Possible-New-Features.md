@@ -20,3 +20,4 @@ This is a list of features that need to be tested/clarified/justified/answered b
 16. Quick time events (this was partially implemented but then dropped)
 17. Replace FXGLLogger with Log4j2
 18. Play intro video instead of animation
+19. Would be nice to have more unit tests
