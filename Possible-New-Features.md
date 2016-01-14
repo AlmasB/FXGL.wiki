@@ -22,3 +22,4 @@ This is a list of features that need to be tested/clarified/justified/answered b
 18. Play intro video instead of animation
 19. Would be nice to have more unit tests
 20. Security manager to ensure code is not run from unsafe places
+21. UI type, to replace Parent for loadFXML(), we would then query UI itself, it would have UIController etc.
