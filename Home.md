@@ -6,6 +6,8 @@ Easiest way to get FXGL into your projects is to use Maven or Gradle. Otherwise 
 * jfxtras-window 8.0-r4
 * FXEventBus 1.0
 * Ents 1.0
+* AStar 1.0
+* Kotlin std-lib, std-runtime 1.0.0
 
 ## Notes
 If certain parts of documentation are ambiguous/incorrect/missing please let me know or raise an issue.
@@ -17,7 +19,10 @@ Any testing, feedback and bug reports are welcome.
 The [Feature Tracker](https://github.com/AlmasB/FXGL/wiki/Possible-New-Features) contains information about possible features to be added in future releases.
 
 ## Feedback
-Any feedback is appreciated, especially feature testing and documentation review
+Any feedback is appreciated, especially feature testing and documentation review.
+
+## Chat
+https://gitter.im/AlmasB/FXGL
 
 ## Contribution
 Let me know if you want to contribute. Contact info is at the bottom of [repo](https://github.com/AlmasB/FXGL) page.
