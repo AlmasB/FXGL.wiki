@@ -22,7 +22,7 @@ The [Feature Tracker](https://github.com/AlmasB/FXGL/wiki/Possible-New-Features)
 Any feedback is appreciated, especially feature testing and documentation review.
 
 ## Chat
-https://gitter.im/AlmasB/FXGL
+[Gitter Chat](https://gitter.im/AlmasB/FXGL)
 
 ## Contribution
 Let me know if you want to contribute. Contact info is at the bottom of [repo](https://github.com/AlmasB/FXGL) page.
