@@ -4,6 +4,7 @@ Welcome to the FXGL wiki!
 Easiest way to get FXGL into your projects is to use Maven or Gradle. Otherwise you will need to have required libraries:
 * Guice 4.0
 * jfxtras-window 8.0-r4
+* controlsfx 8.40.10
 * FXEventBus 1.0
 * Ents 1.0
 * AStar 1.0
