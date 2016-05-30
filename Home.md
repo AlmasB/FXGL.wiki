@@ -1,7 +1,7 @@
 Welcome to the FXGL wiki!
 
 ## Usage
-Easiest way to get FXGL into your projects is to use Maven or Gradle. Otherwise you will need to have required libraries:
+The easiest way to get FXGL into your projects is to use Maven or Gradle. Otherwise you will need to have required libraries:
 * Guice 4.0
 * jfxtras-window 8.0-r4
 * controlsfx 8.40.10
@@ -11,7 +11,7 @@ Easiest way to get FXGL into your projects is to use Maven or Gradle. Otherwise 
 * Kotlin std-lib, std-runtime 1.0.0
 
 ## Notes
-If certain parts of documentation are ambiguous/incorrect/missing please let me know or raise an issue.
+If certain parts of the documentation are ambiguous/incorrect/missing, please let me know or raise an issue.
 Any testing, feedback and bug reports are welcome.
 
 3D features and port to mobile will be considered in the future.
