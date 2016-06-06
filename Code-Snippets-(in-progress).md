@@ -5,8 +5,9 @@ Say you have an A* grid object in your MyApp that you want to access from some A
 `public AStarGrid getGrid() {}`
 
 Then, in AIControl, you can obtain the reference to your app and typecast it to your app type:
-
-`MyApp app = (MyApp) FXGL.getApp();`
-`app.getGrid() ... // do stuff with the grid`
+```java
+MyApp app = (MyApp) FXGL.getApp();
+app.getGrid() ... // do stuff with the grid
+```
 
 ## How to ...
