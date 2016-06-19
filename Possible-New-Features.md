@@ -28,3 +28,4 @@ This is a list of features that need to be tested/clarified/justified/answered b
 24. Prototype entities for cloning, ability to clone an entity and all of its components / controls.
 25. Routine templates or strategy injections to modify an existing behaviour?
 26. Efficient data structures for various use cases, e.g. for platformers - store adjacent platforms as a single continuous block, for RPGs - where an entity can be duplicated, store them efficiently, etc.
+27. Localization via .properties?
