@@ -24,7 +24,7 @@ This is a list of features that need to be tested/clarified/justified/answered b
 20. Security manager to ensure code is not run from unsafe places
 21. UI type, to replace Parent for loadFXML(), we would then query UI itself, it would have UIController etc.
 22. Unify how FXGL system properties are added. Currently we have GameSettings + system.properties. Would be nice to have them in 1 place or are they truly different? They are both loaded approx. at the same time though.
-23. It would be nice to use something like SpiderMonkey (JMonkey networking lib), which is a lot more sophisticated than our own networking.
+23. It would be nice to use something like SpiderMonkey (JMonkey networking lib), which is a lot more sophisticated than our own networking. Add built-in multiplayer options?
 24. Prototype entities for cloning, ability to clone an entity and all of its components / controls.
 25. Routine templates or strategy injections to modify an existing behaviour?
 26. Efficient data structures for various use cases, e.g. for platformers - store adjacent platforms as a single continuous block, for RPGs - where an entity can be duplicated, store them efficiently, etc.
