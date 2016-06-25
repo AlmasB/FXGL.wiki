@@ -14,7 +14,7 @@ This is a list of features that need to be tested/clarified/justified/answered b
 10. Add extra menu styles
 11. Compile useful free license assets from different genres into a pack
 12. 2D Lighting (it seems we can only apply a single light source to a node in 2D, is this correct?)
-13. Persistent data for game saves + data structure (only remember Component and reassemble controls on deserialization)
+13. ~~Persistent data for game saves~~ this part is done in 0.2.4 + data structure (only remember Component and reassemble controls on deserialization)
 14. Package assets in a separate file (this may be difficult due to AudioClip/Media being able to instantiate only from source URI)
 15. Game Updater (game goes to server IP, checks latest version, compares with current, asks user if he wants the update)
 16. Quick time events (this was partially implemented but then dropped)
