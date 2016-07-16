@@ -17,7 +17,7 @@ This is a list of features that need to be tested/clarified/justified/answered b
 13. ~~Persistent data for game saves + data structure (only remember Component and reassemble controls on deserialization)~~ Done in 0.2.4
 14. Package assets in a separate file (this may be difficult due to AudioClip/Media being able to instantiate only from source URI)
 15. Game Updater (game goes to server IP, checks latest version, compares with current, asks user if he wants the update)
-16. Quick time events (this was partially implemented but then dropped)
+16. ~~Quick time events~~ Done in 0.2.5
 17. ~~Replace FXGLLogger with Log4j2~~ Done in 0.2.2
 18. ~~Play intro video instead of animation~~ Done in 0.2.5
 19. Would be nice to have more unit tests
