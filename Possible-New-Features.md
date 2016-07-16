@@ -19,7 +19,7 @@ This is a list of features that need to be tested/clarified/justified/answered b
 15. Game Updater (game goes to server IP, checks latest version, compares with current, asks user if he wants the update)
 16. Quick time events (this was partially implemented but then dropped)
 17. ~~Replace FXGLLogger with Log4j2~~ Done in 0.2.2
-18. Play intro video instead of animation
+18. ~~Play intro video instead of animation~~ Done in 0.2.5
 19. Would be nice to have more unit tests
 20. Security manager to ensure code is not run from unsafe places
 21. UI type, to replace Parent for loadFXML(), we would then query UI itself, it would have UIController etc.
