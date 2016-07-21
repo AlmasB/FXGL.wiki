@@ -1,4 +1,4 @@
-If you've read the whole wiki and still got questions, you've come to the right place. Below you can see a list of questions that I have been commonly asked and their respective answers. Both are written in a slight humorous tone since most of the stuff should have been covered by rest of the wiki.
+If you've read the whole wiki and still got questions, you've come to the right place. Below you can see a list of questions that I have been commonly asked and their respective answers.
 
 ### Q: What is FXGL again?
 A: FXGL (FX Game Library) is a game development library based on JavaFX 8.
