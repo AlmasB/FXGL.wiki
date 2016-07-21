@@ -1,4 +1,3 @@
-[logo](https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/fxgl_icon.png)
 Welcome to the FXGL wiki! Click on any link below to get started.
 
 1. [[Introduction]]
