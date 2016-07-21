@@ -47,7 +47,7 @@ public class BasicGameApp extends GameApplication {
 }
 ```
 
-Most IDEs will generate the overridden methods automatically as soon as you extend GameApplication.
+Most IDEs will generate the overridden methods automatically, as soon as you extend GameApplication.
 Now we want to be able to start the application.
 To do that simply add the following:
 
@@ -56,3 +56,21 @@ public static void main(String[] args) {
     launch(args);
 }
 ```
+
+If you've done any JavaFX programming before, then you'll notice that it is the exact same signature that we use to start a JavaFX application. In a nutshell, FXGL is a JavaFX application with game development features, nothing more.
+At this point you should already be able to run your game, but first let's tweak some settings.
+
+```java
+@Override
+protected void initSettings(GameSettings settings) {
+    settings.setWidth(600);
+    settings.setHeight(600);
+    settings.setTitle("Basic Game App");
+    settings.setVersion("0.1");
+    settings.setIntroEnabled(false); // turn off intro
+    settings.setMenuEnabled(false);  // turn off menus
+}
+```
+
+As you can see all the settings are changed within `initSettings()`. Once they are set, the settings cannot be changed during runtime (we'll talk about them in more detail some other time). Since this is supposed to be a very basic game, we are going to turn off intro and menus. Ok, you can now click run in your IDE, which should start the game with a 600x600 window and Basic Game App as a title.
+
