@@ -1,6 +1,4 @@
-### Possible Features
-
-This is a list of features that need to be tested/clarified/justified/answered before implementation. The list used to be in "issues", but has been moved here to not interfere with actual issues.
+This is a list of features that need to be tested/clarified/justified/answered before implementation.
 
 1. Data Encryption (for saves and network packets)
 2. Data Compression (for saves and network packets)
