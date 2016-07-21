@@ -188,7 +188,7 @@ protected void initUI() {
     textPixels.setTranslateX(50); // x = 50
     textPixels.setTranslateY(100); // y = 100
 
-    getGameScene().addUINode(textPixels);
+    getGameScene().addUINode(textPixels); // add to the scene graph
 }
 ```
 
@@ -198,3 +198,47 @@ picked up the fact that the entity had a view associated with it and so the game
 magically added the entity to the scene graph.
 With UI objects we are responsible for their additions to the scene graph and we can do so
 by simply calling `getGameScene().addUINode()`.
+That's it for the requirement 4.
+
+In order to complete the last one we are going to use some JavaFX data binding.
+(**Note:** data binding in this case refers to view being bound to some data, so that to change the view, we change the data instead. In most cases this is the preferred way and it is very convenient too.)
+We start by creating an integer property named pixelsMoved:
+
+```java
+private IntegerProperty pixelsMoved;
+```
+
+JavaFX properties are much like normal wrapped primitive data types, except they can be bound to other properties and other properties can bind to them.
+We now initialize it in `initGame()' right after our player creation.
+
+```java
+... player creation code
+pixelsMoved = new SimpleIntegerProperty();
+```
+
+It is important (for saving/loading systems) that we don't initialize instance level fields on declaration but do it in 'initGame()'.
+Then we need to let it know how far the player has moved.
+We can do this in the input handling section.
+
+```java
+input.addAction(new UserAction("Move Right") {
+    @Override
+    protected void onAction() {
+        player.getPositionComponent().translateX(5);
+        pixelsMoved.set(pixelsMoved.get() + 5);       
+    }
+}, KeyCode.D);
+```
+
+I'll let you do the same with the rest of movement actions (left, up and down).
+The last step (both for the requirement and the tutorial) is to bind our UI object to the data object.
+In `initUI()` once we've created the textPixels object, we can do the following:
+
+```java
+textPixels.textProperty().bind(pixelsMoved.asString());
+```
+
+After that the UI text will show how many pixels the player has moved automatically.
+
+You now have a basic FXGL game. Hopefully you've had fun. Enjoy!
+TODO: add link to full code
