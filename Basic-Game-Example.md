@@ -2,11 +2,12 @@ In this tutorial we are going to create a very basic game. I assume that you hav
 
 ## Pre-coding Stage
 First and foremost, let's define some requirements for our simple game:
-* A 600x600 window.
-* There is a player on the screen, represented by a blue rectangle.
-* The user can move the player by pressing W, S, A or D on the keyboard.
-* UI is represented by a single line of text.
-* When the player moves, the UI text updates to show how many pixels the player has moved during his lifetime.
+
+1. A 600x600 window.
+2. There is a player on the screen, represented by a blue rectangle.
+3. The user can move the player by pressing W, S, A or D on the keyboard.
+4. UI is represented by a single line of text.
+5. When the player moves, the UI text updates to show how many pixels the player has moved during his lifetime.
 
 Although it may not sound like a game, it will help you understand the basic features of FXGL. After you have finished this tutorial, you should be able to build a variety of simple games.
 
@@ -72,5 +73,23 @@ protected void initSettings(GameSettings settings) {
 }
 ```
 
-As you can see all the settings are changed within `initSettings()`. Once they are set, the settings cannot be changed during runtime (we'll talk about them in more detail some other time). Since this is supposed to be a very basic game, we are going to turn off intro and menus. Ok, you can now click run in your IDE, which should start the game with a 600x600 window and Basic Game App as a title.
+As you can see all the settings are changed within `initSettings()`. Once they are set, the settings cannot be changed during runtime (we'll talk about them in more detail some other time). Since this is supposed to be a very basic game, we are going to turn off intro and menus. Ok, you can now click run in your IDE, which should start the game with a 600x600 window and Basic Game App as a title. So we now achieved our requirement 1. Next step is to add a player and show him on the screen. We are going to do this in `initGame()`. In short, this is where you set up all the stuff that needs to be ready before the game starts.
 
+```java
+private GameEntity player;
+
+@Override
+protected void initGame() {
+    player = Entities.builder()
+                     .at(300, 300)
+                     .viewFromNode(new Rectangle(25, 25, Color.BLUE))
+                     .buildAndAttach(getGameWorld());
+}
+```
+
+If you are not familiar with fluent API, then this might be quite a lot to take in one go.
+So we'll start slowly.
+There is an instance level field named player of type GameEntity.
+A game entity is basically a game object.
+
+TODO...
