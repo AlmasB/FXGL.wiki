@@ -112,6 +112,41 @@ We put the input handling code in `initInput()`.
 ```java
 @Override
 protected void initInput() {
+    Input input = getInput(); // get input service
+
+    input.addAction(new UserAction("Move Right") {
+        @Override
+        protected void onAction() {
+            player.getPositionComponent().translateX(5); // move right 5 pixels
+        }
+    }, KeyCode.D);
+}
+```
+
+Let's go through this snippet line by line.
+We first get the input service, alternatively you can just call `getInput()` directly.
+Then we add an action, followed by a key code.
+Again, if you've used JavaFX before then you'll know that these are exactly the same key codes used in event handlers.
+Anyway, we are basically saying: when 'D' is pressed do the action I've created.
+Now let's look at the action itself.
+When we create an action we also give it a name ("Move Right").
+It is important as this is fed directly to the controls and menu systems where the user can change them anytime.
+So the name must be meaningful to the user and also unique.
+Once we've created the action, we override one of its methods (`onAction()` this time), and supply some code.
+That code will be called when the action happens.
+From the requirements we remember that we want to move the player,
+so when 'D' is pressed we want to move the player to the right.
+We call `player.getPositionComponent().translateX(5)`, ignore the component bit for now, it just means we are interested in its position.
+Then, we translate its X coordinate by 5 pixels.
+(**Note**: translate is a terminology used in computer graphics and basically means move.)
+This results in the player object moving 5 pixels to the right.
+I think you can guess what the rest of the input code will look like, but just in case here it is for 'W', 'S' and 'A'.
+
+```java
+@Override
+protected void initInput() {
+    Input input = getInput(); // get input service
+
     input.addAction(new UserAction("Move Right") {
         @Override
         protected void onAction() {
@@ -142,5 +177,24 @@ protected void initInput() {
 }
 ```
 
+Requirement 3 - done and dusted.
+We are more than halfway through, well done!
 
-TODO...
+We now move on to the next bit - UI, which we handle in, you've guessed it, `initUI()`.
+```java
+@Override
+protected void initUI() {
+    Text textPixels = new Text();
+    textPixels.setTranslateX(50); // x = 50
+    textPixels.setTranslateY(100); // y = 100
+
+    getGameScene().addUINode(textPixels);
+}
+```
+
+For most UI objects we simply use JavaFX objects, since there is no need to re-invent the wheel.
+The only thing you should note is that when we added a game entity to the world, the game scene
+picked up the fact that the entity had a view associated with it and so the game scene
+magically added the entity to the scene graph.
+With UI objects we are responsible for their additions to the scene graph and we can do so
+by simply calling `getGameScene().addUINode()`.
