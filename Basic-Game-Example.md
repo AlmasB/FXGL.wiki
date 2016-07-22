@@ -10,7 +10,7 @@ First and foremost, let's define some requirements for our simple game:
 5. When the player moves, the UI text updates to show how many pixels the player has moved during his lifetime.
 
 At the end of this tutorial you should have something like this:
-![Screenshot](https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/fxgl_icon.png)
+![Screenshot](https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/tutorials/basic_game_example.jpg)
 
 Although it may not sound (or look) like a game, it will help you understand the basic features of FXGL. After you have finished this tutorial, you should be able to build a variety of simple games.
 
