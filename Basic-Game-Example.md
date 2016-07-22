@@ -141,6 +141,7 @@ The method `getGameWorld()` simply returns the reference to our game world.
 By calling build we can obtain the reference to the game entity that we were building.
 As for the "attach" part, it conveniently allows to attach the built entity straight to the game world.
 If run the application you should now see a blue rectangle near the center of the screen.
+
 Great, we just hit requirement number 2!
 
 ## Requirement 3 (Input)
@@ -240,6 +241,7 @@ picked up the fact that the entity had a view associated with it and so the game
 _magically_ added the entity to the scene graph.
 With UI objects **we** are responsible for their additions to the scene graph and we can do so
 by simply calling `getGameScene().addUINode()`.
+
 That's it for the requirement 4.
 
 ## Requirement 5 (Gameplay)
