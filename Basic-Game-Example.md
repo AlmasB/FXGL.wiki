@@ -1,4 +1,4 @@
-In this tutorial we are going to create a very basic game. I assume that you have completed [[Setting up FXGL]] one way or another and have a Java project in your IDE that has access to the latest version of the FXGL library.
+In this tutorial we are going to create a very basic game. I assume that you have completed [[Setting up FXGL]] one way or another and have a Java project in your IDE that has access to the latest version of the FXGL library. If you get lost at any point during the tutorial, there's a link at the end of the page to the full source code.
 
 ## Pre-coding Stage
 First and foremost, let's define some requirements for our simple game:
@@ -9,7 +9,10 @@ First and foremost, let's define some requirements for our simple game:
 4. UI is represented by a single line of text.
 5. When the player moves, the UI text updates to show how many pixels the player has moved during his lifetime.
 
-Although it may not sound like a game, it will help you understand the basic features of FXGL. After you have finished this tutorial, you should be able to build a variety of simple games.
+At the end of this tutorial you should have something like this:
+![Screenshot](https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/fxgl_icon.png)
+
+Although it may not sound (or look) like a game, it will help you understand the basic features of FXGL. After you have finished this tutorial, you should be able to build a variety of simple games.
 
 Now that we have a rough idea of what we are expecting from the game, we can go back to the IDE and create a package for our game. (**Note**: the directory structure is similar to the Maven directory structure, however, if you don't know what this is, don't worry. We will cover the structure at a later stage. At this point having "src" as the main source directory is sufficient.) I'm going to use "**com.myname.mygame**" as the package name, where **myname** can optionally be replaced with your username and **mygame** with the game name.
 
@@ -17,6 +20,24 @@ Now that we have a rough idea of what we are expecting from the game, we can go 
 2. Create a Java class name **BasicGameApp** in that package.
 
 It is quite common to append "App" to the class where your `main()` is. This allows other developers to easily identify where the main entry point to your game / application is.
+Also just to make your next steps a lot easier I suggest that you open your BasicGameApp class and add in these imports:
+
+```java
+import com.almasb.fxgl.app.GameApplication;
+import com.almasb.fxgl.entity.Entities;
+import com.almasb.fxgl.entity.GameEntity;
+import com.almasb.fxgl.input.Input;
+import com.almasb.fxgl.input.UserAction;
+import com.almasb.fxgl.settings.GameSettings;
+import javafx.beans.property.IntegerProperty;
+import javafx.beans.property.SimpleIntegerProperty;
+import javafx.scene.input.KeyCode;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Text;
+```
+
+We are now ready to do some coding.
 
 ## Coding Stage
 In order to use the FXGL library you need to extend [GameApplication](http://almasb.github.io/FXGL/javadoc/com/almasb/fxgl/app/GameApplication.html) and override its abstract methods.
@@ -240,5 +261,4 @@ textPixels.textProperty().bind(pixelsMoved.asString());
 
 After that the UI text will show how many pixels the player has moved automatically.
 
-You now have a basic FXGL game. Hopefully you've had fun. Enjoy!
-TODO: add link to full code
+You now have a basic FXGL game. Hopefully you've had fun. Enjoy! Here's the [link](https://github.com/AlmasB/FXGL/blob/0.2.5/samples/tutorials/com/almasb/mygame/BasicGameApp.java) to the full source code of this tutorial.
