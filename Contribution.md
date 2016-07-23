@@ -1,7 +1,7 @@
 Contribution of any form is welcome! Please see the list below on how you can contribute to the project:
 
 * Proof read public documentation for errors, ambiguities and typos.
-* Crash test of the features for bugs or write a unit test for one.
+* Crash test features for bugs or write a unit test for one.
 * Create an issue or suggest a feature backed up by a use case.
 * Provide or suggest an implementation of a feature from [[New Features]].
 * Fix / implement / close an open issue.
