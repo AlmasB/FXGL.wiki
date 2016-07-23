@@ -7,4 +7,13 @@ Contribution of any form is welcome! Please see the list below on how you can co
 * Fix / implement / close an open issue.
 * Share details about your project based on FXGL (this will go to the showcase section).
 
-Once you've decided what you would like to do, let me know about it just to make sure that this hasn't already been implemented, fixed or being worked on in newer versions.
+Once you've decided what you would like to do, let me know about it, just to make sure that this hasn't already been implemented, fixed or being worked on in newer versions.
+
+## Building FXGL
+
+If you need to build FXGL from sources simply do
+```maven
+mvn package
+```
+
+This will generate FXGL-x.y.z.jar, including sources, javadoc and uber-jar in the "target/" directory.
