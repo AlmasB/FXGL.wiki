@@ -12,4 +12,5 @@
     * TODO
 5. [[New Features]]
 6. [[FAQ]]
-7. [[Contact]]
+7. [[Contribution]]
+8. [[Contact]]
