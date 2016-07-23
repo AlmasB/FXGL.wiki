@@ -1,4 +1,4 @@
-Each of the pages below contains detailed information about each core aspect of FXGL:
+The pages below contain detailed information about each core component of FXGL:
 
 * [[Input]]
 * [[Assets]]
