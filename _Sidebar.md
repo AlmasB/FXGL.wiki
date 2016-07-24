@@ -3,6 +3,7 @@
     * [[Setting up FXGL]]
     * [[Basic Game Example]]
 3. [[Core Features]]
+    * [[Directory Structure]]
     * [[Input]]
     * [[Assets]]
     * [[Game World]]
@@ -12,6 +13,7 @@
     * TODO
 5. [[New Features]]
 6. [[Code Snippets]]
-7. [[FAQ]]
-8. [[Contribution]]
-9. [[Contact]]
+7. [[Sample Projects]]
+8. [[FAQ]]
+9. [[Contribution]]
+10. [[Contact]]
