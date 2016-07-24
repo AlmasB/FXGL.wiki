@@ -16,17 +16,38 @@ Those states correspond to the user pressing, holding and releasing a key or a m
 UserAction hitBall = new UserAction("Hit") {
     @Override
     protected void onActionBegin() {
-
+        // action just started (key has just been pressed), play swinging animation
     }
 
     @Override
     protected void onAction() {
-
+        // action continues (key is held), increase swing power
     }
 
     @Override
     protected void onActionEnd() {
-
+        // action finished (key is released), play hitting animation based on swing power
     }
 };
 ```
+
+## Registering User Action
+
+Now that we have created an action `hitBall`, we can ask the input service to register it:
+
+```java
+@Override
+protected void initInput() {
+    Input input = getInput();
+
+    input.addAction(hitBall, KeyCode.F);
+}
+```
+
+The second parameter to `addAction()` is the trigger. The trigger can either be a key or a mouse button.
+We say that "action" is bound to "trigger", so in this case the `hitBall` action is bound to the `F` key.
+
+## Things to Remember
+
+* Actions must have unique and meaningful names.
+* One action <-> one trigger policy, i.e. an action is bound to a single trigger and only a single action can be bound to a trigger.
