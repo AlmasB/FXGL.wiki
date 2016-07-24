@@ -47,6 +47,16 @@ protected void initInput() {
 The second parameter to `addAction()` is the trigger. The trigger can either be a key or a mouse button.
 We say that "action" is bound to "trigger", so in this case the `hitBall` action is bound to the `F` key.
 
+## Using Input Bindings
+
+TODO (addInputBinding)
+
+## Querying Keyboard/Mouse State
+
+TODO (isHeld, getMouseXY)
+
+##
+
 ## Things to Remember
 
 * Actions must have unique and meaningful names.
