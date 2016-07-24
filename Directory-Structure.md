@@ -1,4 +1,3 @@
-## Directory Structure for FXGL Applications
 This matches a typical IDE directory structure. For Maven users source root is **"src/main/java"** and assets
 should be in **"src/main/resources"**.
 This allows easy packaging and deployment, as all assets packaged into jar will continue loading with
@@ -15,3 +14,7 @@ project directory (typically project name)<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ui/css (stylesheets for customizing UI elements)<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ui/fonts (fonts ".ttf", ".otf")<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(your packages / code)
+
+## IntelliJ IDEA (with maven)
+
+![Screenshot](https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/directory_structure.jpg)
