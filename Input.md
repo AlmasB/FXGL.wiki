@@ -53,9 +53,53 @@ TODO (addInputBinding)
 
 ## Querying Keyboard/Mouse State
 
-TODO (isHeld, getMouseXY)
+Sometimes it is not convenient to use callbacks: maybe because you don't have access to them, or maybe the code needs to be executed some place else. In those cases you can query various details directly. For example, you can ask the input service whether a key or a mouse button is held (being pressed) at this moment in time:
 
-##
+```java
+if (input.isHeld(KeyCode.W)) {
+    System.out.println("W is currently held");
+}
+
+if (input.isHeld(MouseButton.PRIMARY)) {
+    System.out.println("Left mouse button is currently held");
+}
+```
+
+**Note:** because these keys / buttons are not registered as bindings, they cannot be changed by the user in the control settings. So, this should be used for very special cases and not typical user input.
+
+You can also check the cursor position at any time:
+
+```java
+Point2D cursorPointInWorld = input.getMouseXYWorld();
+Point2D cursorPointInUI = input.getMouseXYUI();
+```
+
+As you can see, we can query the cursor position not only in the game world (scene) but also in the UI overlay.
+For games where the screen doesn't move the coordinates will be the same.
+However, imagine a platformer like Mario, where you move horizontally and the world (camera) moves with you.
+Then the cursor in the world might be somewhere like x = 3400, y = 450, while the cursor in the UI coordinates will be x = 400, y = 450.
+It's very useful when your game world layer needs to interact with the UI layer.
+Say, you pick up a coin and then the coin slowly moves towards the UI object that counts the coins you've collected, subsequently merging with that object to create a slick animation.
+You are limited only by your imagination here (well, and maybe by the lack of shader support but that's besides the point).
+
+For the whole list of methods you can use with the input service check out the javadoc for the [Input](http://almasb.github.io/FXGL/javadoc/com/almasb/fxgl/input/Input.html) interface.
+
+## Mocking User Input
+
+Since FXGL has its own layer of input handling mechanism, you can also mock the input.
+This is quite helpful in tutorial levels or cinematic actions, i.e. where you need to do something with the player and have the code that does it, but you don't want the user to do it.
+Simply call:
+
+```java
+// behaves exactly the same as if the user pressed 'W' on the keyboard
+input.mockKeyPress(KeyCode.W);
+
+// behaves exactly the same as if the user released 'W' on the keyboard
+input.mockKeyRelease(KeyCode.W);
+```
+
+Mocking mouse events can be done in a similar way.
+It is given that the input bindings, i.e. actions that you've registered, will be fired accordingly.
 
 ## Things to Remember
 
