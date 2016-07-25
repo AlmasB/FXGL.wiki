@@ -4,6 +4,7 @@
     * [[Basic Game Example]]
 3. [[Core Features]]
     * [[Directory Structure]]
+    * [[Entity Component System]]
     * [[Input]]
     * [[Assets]]
     * [[Game World]]
