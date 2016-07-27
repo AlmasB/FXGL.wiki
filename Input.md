@@ -44,36 +44,47 @@ protected void initInput() {
 }
 ```
 
+**Note:** it is important that all actions are registered in `initInput()`, as this is called very early on during the FXGL initialization routine, so that menus can correctly display all the existing commands.
+
 The second parameter to `addAction()` is the trigger. The trigger can either be a key or a mouse button.
 We say that "action" is bound to "trigger", so in this case the `hitBall` action is bound to the `F` key.
 
 ## Using Input Bindings
 
-TODO (addInputBinding)
+There might be cases where the code in UserAction grows too big and you want to isolate it in a method.
+Perhaps your "action" is based on a method in the first place.
+In situations like these you can use an alternative way of input handling.
+Consider the example below:
 
 ```java
-Input input = getInput();
-
 //                                    (action name -> trigger)
-input.addInputMapping(new InputMapping("Print Line", KeyCode.F));
+input.addInputMapping(new InputMapping("Hit", KeyCode.F));
 ```
+
+Instead of creating a UserAction, we create an InputMapping from the action name to the key / mouse button that will be the trigger for that action.
+
+**Note:** here action name is the same as the one you'd typically pass into the UserAction constructor.
+
+So, we basically make a promise to the input service by saying that when the user presses that trigger key, there will a method(-s) with that signature to call at runtime.
 
 ```java
-@OnUserAction(name = "Print Line", type = ActionType.ON_ACTION_BEGIN)
-public void printLineBegin() {
-
+@OnUserAction(name = "Hit", type = ActionType.ON_ACTION_BEGIN)
+public void hitBegin() {
+    // action just started (key has just been pressed), play swinging animation
 }
 
-@OnUserAction(name = "Print Line", type = ActionType.ON_ACTION)
-public void printLine() {
-
+@OnUserAction(name = "Hit", type = ActionType.ON_ACTION)
+public void hit() {
+    // action continues (key is held), increase swing power
 }
 
-@OnUserAction(name = "Print Line", type = ActionType.ON_ACTION_END)
-public void printLineEnd() {
-
+@OnUserAction(name = "Hit", type = ActionType.ON_ACTION_END)
+public void hitEnd() {
+    // action finished (key is released), play hitting animation based on swing power
 }
 ```
+
+As you can see the rest is very similar to what we've already used with UserAction. In order for input bindings to work properly, methods must be `public void` and must not take any arguments. The name of the method is irrelevant, but the annotation's `name` field must be exactly the same as the action name you used when registering an input mapping. In this case it's "Hit". Finally the action type marks the method for execution at a specific state: when action begun, during or when ended.
 
 ## Querying Keyboard/Mouse State
 
