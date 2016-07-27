@@ -51,6 +51,30 @@ We say that "action" is bound to "trigger", so in this case the `hitBall` action
 
 TODO (addInputBinding)
 
+```java
+Input input = getInput();
+
+//                                    (action name -> trigger)
+input.addInputMapping(new InputMapping("Print Line", KeyCode.F));
+```
+
+```java
+@OnUserAction(name = "Print Line", type = ActionType.ON_ACTION_BEGIN)
+public void printLineBegin() {
+
+}
+
+@OnUserAction(name = "Print Line", type = ActionType.ON_ACTION)
+public void printLine() {
+
+}
+
+@OnUserAction(name = "Print Line", type = ActionType.ON_ACTION_END)
+public void printLineEnd() {
+
+}
+```
+
 ## Querying Keyboard/Mouse State
 
 Sometimes it is not convenient to use callbacks: maybe because you don't have access to them, or maybe the code needs to be executed some place else. In those cases you can query various details directly. For example, you can ask the input service whether a key or a mouse button is held (being pressed) at this moment in time:
