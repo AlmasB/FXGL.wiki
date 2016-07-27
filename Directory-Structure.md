@@ -15,6 +15,6 @@ project directory (typically project name)<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ui/fonts (fonts ".ttf", ".otf")<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(your packages / code)
 
-## IntelliJ IDEA (with maven)
+## IntelliJ IDEA (with Maven)
 
 ![Screenshot](https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/directory_structure.jpg)
