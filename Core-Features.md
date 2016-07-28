@@ -1,7 +1,1 @@
-The pages below contain detailed information about each core component of FXGL:
-
-* [[Input]]
-* [[Assets]]
-* [[Game World]]
-* [[Physics World]]
-* [[Game Scene]]
+This section contains detailed information about each core component of FXGL. Please select of the subsections on the sidebar to the right (-->).
