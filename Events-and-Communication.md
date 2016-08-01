@@ -1,6 +1,6 @@
 There are two established types of communication between FXGL and your game: listeners and events. Both typically emit the same callback reports. Roughly speaking, listeners were designed to be used by internal FXGL modules, while events fired via the global event bus were designed for games that use FXGL. In short, you can use either but event handling is preferred.
 
-**Note:** generally where a listener and an event handler can be used, the listeners will be fired first and then the event will fired via the event bus.
+**Note:** generally where a listener and an event handler can be used, the listeners will be fired first and then the event will be fired via the event bus.
 
 ## Listeners
 
