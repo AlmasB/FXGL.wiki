@@ -1,5 +1,8 @@
 ## Few Simple Projects So Far
-
+![GeoWars](http://almasb.github.io/FXGL/images/FXGLGeoWars.jpg)
+![Space](http://almasb.github.io/FXGL/images/SpaceInvaders.jpg)
+![Pong](http://almasb.github.io/FXGL/images/Pong.jpg)
+![Zeph](https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/Zephyria.jpg)
 <img src="http://almasb.github.io/LearnJavaGameDev/tutorials/images/fxgl/FXGL_menu2.jpg" />
 <img src="http://almasb.github.io/LearnJavaGameDev/tutorials/images/fxgl/FXGL_cannon.jpg" />
 <img src="http://almasb.github.io/LearnJavaGameDev/tutorials/images/fxgl/FXGL_Menu.jpg" />
