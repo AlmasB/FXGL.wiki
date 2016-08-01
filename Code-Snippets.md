@@ -96,5 +96,3 @@ Then, in AIControl, you can obtain the reference to your app and typecast it to 
 MyApp app = (MyApp) FXGL.getApp();
 app.getGrid() ... // do stuff with the grid
 ```
-
-TODO...
