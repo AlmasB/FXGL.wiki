@@ -19,3 +19,12 @@ and targeting the desktop market.
 
 FXGL can be used for fast prototyping and does not require native libraries.
 Hence, the setup process is trivial, simply import the library as any other and you are good to go.
+
+## Philosophy
+
+FXGL tries very hard to be as simple as possible, at least externally, while providing access to a wide range of real-world game development tools and techniques. The library draws inspiration from a number of existing game frameworks:
+
+* [libGDX](https://github.com/libgdx/libgdx)
+* [jMonkey](https://github.com/jMonkeyEngine/jmonkeyengine)
+* [CRYENGINE](https://github.com/CRYTEK-CRYENGINE/CRYENGINE)
+* [X-Ray](https://github.com/OpenXRay/xray-16)
