@@ -58,14 +58,38 @@ Directory: `assets/ai/`
 Format: `tree`  
 Description: this is a standard gdxAI [Behavior Tree](https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees).
 
+## CSS
+
+Directory: `assets/ui/css/`  
+Format: `css`  
+Description: CSS files used to style your UI elements.
+
+## Fonts
+
+Directory: `assets/ui/fonts/`  
+Format: `ttf`, `otf`  
+Description: fonts to be used in UI.
+
+## Icons
+
+Directory: `assets/ui/icons/`  
+Format: `jpg`, `png`  
+Description: icon images to be used in taskbar or window title.
+
+## Cursors
+
+Directory: `assets/ui/cursors/`  
+Format: `jpg`, `png`  
+Description: cursor images that can be used to replace default mouse cursor.
+
 ## Binary
 
 Directory: `assets/data/`  
 Format: anything  
-Description: this is where you store your own asset type that can be serialized with the default Java serialization mechanism.
+Description: your own asset type that can be serialized with the default Java serialization mechanism.
 
 ## Custom Assets
 
 Directory: anywhere under `src` or if using Maven `src/main/resources`  
 Format: anything  
-Description: your own asset type that is serialized by you. Basically the loader simply gives you an `InputStream`.
+Description: your own asset type that is serialized by you. Basically the loader gives you an `InputStream`.
