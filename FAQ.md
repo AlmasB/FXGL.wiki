@@ -11,3 +11,15 @@ A: I suppose so, but as it currently stands I wouldn't consider code to be of pr
 
 ### Q: Does it have _any_ value then?
 A: It seems to work pretty well for education. So I'm gonna say academic value and I'm sticking with that answer.
+
+### Q: What can I do with FXGL?
+A: Mainly 2D and UI based games. I think you should be able to rewrite most of existing 2D games, but it also depends on the complexity of the game itself.
+
+### Q: If I use FXGL for something, do I need to worry about license / credits?
+A: No. It's under MIT, so feel free to do anything you want with it. Some credit saying "Powered by FXGL" would be nice, but, you know, it's up to you. 😄
+
+### Q: I'm building my own game engine and I found some useful code in FXGL. Can I copy it?
+A: Help yourself, but reference to the original source is appreciated.
+
+### Q: I'm doing a school / academic project. Can I use FXGL?
+A: You should address this question to your teacher / supervisor.
