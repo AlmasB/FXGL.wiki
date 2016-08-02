@@ -12,7 +12,8 @@
     * [[Game Scene]]
 4. [[Advanced Features]]
     * [[Events and Communication]]
-    * TODO
+    * [[Scripting in JS]]
+    * [[Writing GC-friendly Code]]
 5. [[New Features]]
 6. [[Code Snippets]]
 7. [[Sample Projects]]
