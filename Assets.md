@@ -6,7 +6,9 @@ There is a special directory called `assets` placed under `src` if you are not f
 
 ## Loading
 
-After obtaining the reference to the asset loader (`getAssetLoader()`) call `load*`, where `*` can be Texture, Music, Sound, etc. Below you can find the supported types of assets:
+After obtaining the reference to the asset loader (`getAssetLoader()`) call `load*`, where `*` can be Texture, Music, Sound, etc. First, the loader will check if the asset is in the cache and return it if it is. If the asset was not found in the cache, it will be loaded from the file system and at the same placed in the cache. The cache is a simple LRU cache with limit = 35. The limit can be configured to a different value using FXGL system properties. You can also pre-load the assets before the game starts by calling `cache()` on the loader.
+
+Below you can find the supported types of assets:
 
 **Note:** some assets support more formats than listed here, e.g. Texture can be loaded as `bmp`, however, this is the standardized list and assets are expected to be of that format.
 
