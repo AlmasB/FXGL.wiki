@@ -25,7 +25,7 @@ for (GameEntity enemy : enemies) {
 }
 ```
 
-At first glance, it seems absolutely normal. However, [recall](http://docs.oracle.com/javase/specs/jls/se8/html/jls-14.html#jls-14.14.2) that the for-each loop is replaced with the standard iterator loop and after the replacement looks like this:
+At first glance, it seems absolutely normal. However, [recall](http://docs.oracle.com/javase/specs/jls/se8/html/jls-14.html#jls-14.14.2) that during code generation the for-each loop is replaced with the standard iterator loop and after the replacement looks like this:
 
 ```java
 Point2D velocity = ...
@@ -35,7 +35,7 @@ for (Iterator<GameEntity> it = enemies.iterator(); it.hasNext(); ) {
 }
 ```
 
-Depending on the underlying implementation `iterator()` is likely to produce a new iterator on each call. Here's how `ArrayList::iterator()` is implemented:
+Depending on the underlying implementation, `iterator()` is likely to produce a new iterator on each call. Here's how `ArrayList::iterator()` is implemented:
 
 ```java
 public Iterator<E> iterator() {
@@ -43,9 +43,37 @@ public Iterator<E> iterator() {
 }
 ```
 
+As you can see, each time the aforementioned for-each loop is executed, a new iterator object is allocated. Now you know why the contrived (but possible) code in the example below is a nightmare:
 
+```java
+for (Entity e1 : entitiesA) {
+    for (Entity e2 : entitiesB) {
 
-TODO: foreach, forEach
+    }
+}
+```
+
+Before leaping to the solution, let's consider another example, similar to the original:
+
+```java
+Point2D velocity = ...
+enemies.forEach(enemy -> {
+    enemy.translate(velocity);
+});
+```
+
+Again, seems very reasonable: we avoided the `iterator()` but still retained the syntactic sugar. Let us check inside `forEach()`. The `ArrayList` data structure is very popular, so I'm going to examine that particular implementation of `List`. 
+
+```java
+// irrelevant code omitted
+for (int i=0; modCount == expectedModCount && i < size; i++) {
+    action.accept(elementData[i]);
+}
+```
+
+Great, it internally does not use an iterator and there are no object allocations. Not so fast! We forgot to consider that `enemy -> enemy.translate(velocity)` is a stateful lambda operation.
+
+**Note:** recall that [stateful](https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html) lambda
 
 ## Object Reuse
 
