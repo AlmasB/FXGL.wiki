@@ -114,4 +114,21 @@ First of all, note how the calls have *Local* at the end. This signifies that th
 
 ## Object Pool
 
-Instead of creating objects during the game, it is sometimes beneficial to pre-create objects that get used often and store them in a "pool". In a normal application you would only use pools for heavy objects - ones that takes a long time to initialize. However, to minimize GC in games we can store pretty much anything.
+Instead of creating objects during the game, it is sometimes beneficial to pre-create objects that get used often and store them in a "pool". In a normal application you would only use pools for heavy objects - ones that takes a long time to initialize. However, to minimize GC in games we can store pretty much anything. Using the example above:
+
+```java
+Vec2 pos1 = ...
+Vec2 pos2 = ...
+Vec2 projectileVelocity = Pool.get(Vec2.class);
+projectileVelocity.set(pos2);
+
+projectileVelocity.subtractLocal(pos1).normalizeLocal().multiplyLocal(projectileSpeed);
+
+// do something with velocity ...
+// now return back to pool
+projectileVelocity.free();
+```
+
+**Note:** there is no `Pool` class implemented yet, you may use the pooling mechanism from JBox2D.
+
+In short, we get the play the role of JVM: we create an object (not really) and we also destroy it (not really). Yay, it's like C++ memory management all over again, but it will save you from unnecessary GC runs when used properly.
