@@ -86,7 +86,7 @@ for (int i = 0; i < enemies.size(); i++) {
 }
 ```
 
-**Note:** another solution would be to use a custom data structure.
+**Note:** another solution would be to use a custom data structure, e.g. [Array](https://github.com/libgdx/libgdx/blob/master/gdx/src/com/badlogic/gdx/utils/Array.java) from libGDX.
 
 It's worth noting that while this does what we need, there's a change in semantics. In previous cases, adding an element during iteration would have resulted in `ConcurrentModificationException`. With the indexed loop it won't throw the exception and it is possible that the loop is extended. You might even get stuck in the loop if you are constantly adding elements to the list you are iterating over, so be careful.
 
