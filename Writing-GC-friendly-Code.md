@@ -73,8 +73,45 @@ for (int i=0; modCount == expectedModCount && i < size; i++) {
 
 Great, it internally does not use an iterator and there are no object allocations. Not so fast! We forgot to consider that `enemy -> enemy.translate(velocity)` is a stateful lambda operation.
 
-**Note:** recall that [stateful](https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html) lambda
+**Note:** recall that [stateful lambda](https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html) is one that relies on some global (global here means outside of the lambda scope) state. In the case above, `velocity` is that global state, hence the lambda is stateful.
+
+So `velocity` needs to be captured into the lambda resulting in an anonymous class creation. If we had a stateless lambda, a singleton would have been generated and reused.
+
+The solution for these cases is rather simple - use the old-fashioned indexed loop:
+
+```java
+Point2D velocity = ...
+for (int i = 0; i < enemies.size(); i++) {
+    enemies.get(i).translate(velocity);
+}
+```
+
+**Note:** another solution would be to use a custom data structure.
+
+It's worth noting that while this does what we need, there's a change in semantics. In previous cases, adding an element during iteration would have resulted in `ConcurrentModificationException`. With the indexed loop it won't throw the exception and it is possible that the loop is extended. You might even get stuck in the loop if you are constantly adding elements to the list you are iterating over, so be careful.
 
 ## Object Reuse
 
-TODO: pools
+Consider the JavaFX `Point2D` class, which works both as a 2d point and a 2d vector data structure. This is something you are likely to use often in FXGL: whether to compute a trajectory of a projectile or to position an entity. `Point2D`, as many of the JavaFX data structure classes, is immutable. Therefore, to alter its values you must create a new instance:
+
+```java
+Point2D pos1 = ...
+Point2D pos2 = ...
+Point2D projectileVelocity = pos2.subtract(pos1).normalize().multiply(projectileSpeed);
+```
+
+Each call in the chain above produces a new instance of `Point2D`. We already know that doing this in an update loop will result in a lot of garbage. We can replace this with a GC-friendly alternative by reusing the same mutable object (`Vec2` from JBox2D):
+
+```java
+Vec2 pos1 = ...
+Vec2 pos2 = ...
+Vec2 projectileVelocity = pos2.subtractLocal(pos1).normalizeLocal().multiplyLocal(projectileSpeed);
+```
+
+**Note:** currently there is no need for FXGL to have its own math library since we have access to JBox2D.
+
+First of all, note how the calls have *Local* at the end. This signifies that the object (on which the method is invoked) is going to be modified after the call is finished. The next important thing is that we now lost information about `pos2`, because we reused the object to store some new information. So when you are reusing an object you must take these things into account and ensure that you are not accidentally rewriting data you will need in the future. This is one of the drawbacks of mutable data structures.
+
+## Object Pool
+
+Instead of creating objects during the game, it is sometimes beneficial to pre-create objects that get used often and store them in a "pool". In a normal application you would only use pools for heavy objects - ones that takes a long time to initialize. However, to minimize GC in games we can store pretty much anything.
