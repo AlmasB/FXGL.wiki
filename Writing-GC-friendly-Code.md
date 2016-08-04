@@ -132,3 +132,5 @@ projectileVelocity.free();
 **Note:** there is no `Pool` class implemented yet, you may use the pooling mechanism from JBox2D.
 
 In short, we get to play the role of JVM: we create an object (not really) and we also destroy it (not really). Yay, it's like C++ memory management all over again, but it will save you from unnecessary GC runs when used properly.
+
+Also check out libGDX wiki on [Memory Management](https://github.com/libgdx/libgdx/wiki/Memory-management), which also has a few examples on how to use pools.
