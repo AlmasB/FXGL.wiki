@@ -114,6 +114,17 @@ Vec2 projectileVelocity = pos2.subtractLocal(pos1).normalizeLocal().multiplyLoca
 
 First of all, note how the calls have *Local* at the end. This signifies that the object (on which the method is invoked) is going to be modified after the call is finished. The next important thing is that we now lost information about `pos2`, because we reused the object to store some new information. So when you are reusing an object you must take these things into account and ensure that you are not accidentally rewriting data you will need in the future. This is one of the drawbacks of mutable data structures.
 
+## Using Direct References (Object Reuse v.2)
+
+Generally we do not like giving direct access to private fields, especially containers. Instead we return a wrapper container which has all the objects from the original collection. Unfortunately, in order to do this properly we have to create a new object, because if we were to the the same cached container, it would be changed every time the call is made. So most of the time using the direct reference to the container / field with a warning not to modify the object should be sufficient.
+
+```java
+// this is the actual list within the world, hence the user must not alter the list
+List<Entity> entities = getGameWorld().getEntities();
+```
+
+Alternatively, to emphasize that the returned list must not be modified, we could write our own version of the list, say `ReadOnlyList`, that only allows modifications within the package / class. Basically we limit the visibility of state modifying methods and only expose getters / queries. It's worth remembering that using the same list with the same iterator across the system can be dangerous, e.g. unwanted nested iterations. So the library user must always read any available documentation to prevent such situations.
+
 ## Object Pool
 
 Instead of creating objects during the game, it is sometimes beneficial to pre-create objects that get used often and store them in a "pool". In a normal application you would only use pools for heavy objects - ones that takes a long time to initialize. However, to minimize GC in games we can store pretty much anything. Using the example above:
