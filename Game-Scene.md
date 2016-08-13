@@ -56,8 +56,14 @@ This will automatically make the game scene to pick up the view and show it in t
 
 The game view is where your world is displayed.
 The coordinates in the game view can extend beyond the visible viewport, as your player moves (assuming the viewport is bound to the player), other parts of the world will become visible.
+Although most of the scene and game view will consist of entities, it is possible to add a view that is not associated with any entity:
 
-TODO: addGameView
+```java
+Node node = ...
+EntityView view = new EntityView(node);
+
+getGameScene().addGameView(view);
+```
 
 #### Scene Graph - UI View
 
@@ -65,8 +71,15 @@ This view is where your HUD and various UI elements are located.
 The view is fixed in the visible viewport and its coordinate system is always within `0,0` to `width,height`.
 This means that while the player can move around freely in the world, the UI stays fixed in one place.
 Having fixed coordinates also simplifies designing and positioning UI elements.
+To add a node into the UI layer you call a method similar to above:
 
-TODO: addUINode
+```java
+Node node = ...
+
+getGameScene().addUINode(node);
+```
+
+**Note:** Most of the FXGL API is symmetric, i.e. where there is an `add`, you can also expect a `remove`. So to remove a UI node, you call `removeUINode(node)`.
 
 ## Graphics Context (Immediate Mode (almost))
 
