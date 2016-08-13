@@ -12,7 +12,7 @@ Version 0.2.5 is latest at the time of writing.
 <dependency>
     <groupId>com.github.AlmasB</groupId>
     <artifactId>FXGL</artifactId>
-    <version>0.2.4</version>
+    <version>0.2.5</version>
 </dependency>
 ```
 
@@ -23,7 +23,7 @@ repositories {
 }
 
 dependencies {
-    compile 'com.github.AlmasB:FXGL:0.2.4'
+    compile 'com.github.AlmasB:FXGL:0.2.5'
 }
 ```
 
@@ -32,3 +32,7 @@ dependencies {
 There are also a few setup tutorials available:
 * [Eclipse](https://www.youtube.com/watch?v=2kLIXDhEGo0)
 * [IntelliJ](https://www.youtube.com/watch?v=ZM2NuvMG4cg)
+
+## Version Check
+
+When using `Developer` or `Debug` application mode, FXGL will contact the server to check if there is a new version available (by default every 7 days). It is recommended that you use the latest version.
