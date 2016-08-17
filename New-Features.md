@@ -30,3 +30,4 @@ This is a list of features that need to be tested/clarified/justified/answered b
 28. Add native installer generation to deployment chain, possibly using [jfx-plugin](https://github.com/javafx-maven-plugin/javafx-maven-plugin)
 29. As the codebase grows we need a way to manage our memory, especially for larger projects, or it'll be difficult to track down specific problems.
 30. Quadtree for optimizing collision detection.
+31. JavaFX seems to allocate a 20 MB `int[]`(?) each time an `AudioClip` (.wav 118k file) is played. Interestingly this doesn't happen when using Java Sound API. Perhaps JavaFX 9 handles this better.
