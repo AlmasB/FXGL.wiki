@@ -1,4 +1,7 @@
 ## Few Simple Projects So Far
+
+Also check out [FXGL Games](http://almasb.github.io/FXGLGames/).
+
 ![GeoWars](http://almasb.github.io/FXGL/images/FXGLGeoWars.jpg)
 ![Space](http://almasb.github.io/FXGL/images/SpaceInvaders.jpg)
 ![Pong](http://almasb.github.io/FXGL/images/Pong.jpg)
