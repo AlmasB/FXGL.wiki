@@ -12,7 +12,7 @@ Version 0.2.6 is latest at the time of writing.
 <dependency>
     <groupId>com.github.AlmasB</groupId>
     <artifactId>FXGL</artifactId>
-    <version>0.2.5</version>
+    <version>0.2.6</version>
 </dependency>
 ```
 
@@ -23,7 +23,7 @@ repositories {
 }
 
 dependencies {
-    compile 'com.github.AlmasB:FXGL:0.2.5'
+    compile 'com.github.AlmasB:FXGL:0.2.6'
 }
 ```
 
