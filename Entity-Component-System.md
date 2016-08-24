@@ -123,7 +123,7 @@ public class PlayerControl extends AbstractControl {
 ```
 
 So in the input handling section we can bind keys to methods `up`, `down`, etc.
-The user will be then able to move the player entity via its control.
+The user will then be able to move the player entity via its control.
 Notice how we obtain a reference to `PositionComponent` of the entity in `onAdded`, which is fired when a control is added
 to an entity.
 The check for required components happens during control addition, so it is important to ensure that all required components are added first.
