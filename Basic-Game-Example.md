@@ -16,7 +16,11 @@ Although it may not sound (or look) like a game, it will help you understand the
 
 ## Preparation
 
-Now that we have a rough idea of what we are expecting from the game, we can go back to the IDE and create a package for our game. (**Note**: the directory structure is similar to the Maven directory structure, however, if you don't know what this is, don't worry. We will cover the structure at a later stage. At this point having "src" as the main source directory is sufficient.) I'm going to use "**com.myname.mygame**" as the package name, where **myname** can optionally be replaced with your username and **mygame** with the game name.
+Now that we have a rough idea of what we are expecting from the game, we can go back to the IDE and create a package for our game.
+
+**Note**: the directory structure is similar to the Maven directory structure, however, if you don't know what this is, don't worry. We will cover the structure at a later stage. At this point having "src" as the main source directory is sufficient. 
+
+I'm going to use "**com.myname.mygame**" as the package name, where **myname** can optionally be replaced with your username and **mygame** with the game name.
 
 1. Create package "**com.myname.mygame**" in your IDE.
 2. Create a Java class with the name **BasicGameApp** in that package.
@@ -131,7 +135,7 @@ In this case it's x = 300, y = 300, so the center of the screen.
 
 (**Note**: a position of an object in FXGL is it's top-left point, akin to the JavaFX convention.)
 
-We then tell the builder to create view of the object by using whatever UI node we pass in as the parameter.
+We then tell the builder to create the view of the object by using whatever UI node we pass in as the parameter.
 Here it's a standard JavaFX Rectangle with width = 25, height = 25 and color blue.
 
 (**Note**: you can use any JavaFX node based object, which is pretty cool.)
@@ -140,7 +144,7 @@ Finally, we call `.buildAndAttach()` and pass `getGameWorld()`.
 The method `getGameWorld()` simply returns the reference to our game world.
 By calling build we can obtain the reference to the game entity that we were building.
 As for the "attach" part, it conveniently allows to attach the built entity straight to the game world.
-If run the application you should now see a blue rectangle near the center of the screen.
+If you run the application you should now see a blue rectangle near the center of the screen.
 
 Great, we just hit requirement number 2!
 
