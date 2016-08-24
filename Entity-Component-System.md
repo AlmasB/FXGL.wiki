@@ -52,4 +52,80 @@ This means we can attach it to _any_ entity and modify it on its own.
 
 ## Control
 
-TODO
+We talked about how adding a component is like adding a field.
+Well, adding a control is similar to adding a method.
+Controls allow us to make an entity do something.
+Usually this is done via a control modifying some component.
+Let's say we want an entity to be a lift, so that it can carry the player to the top of some mountain.
+
+```java
+entity.addControl(new LiftControl());
+```
+
+A control has `onUpdate()` method that needs to be implemented by each control to provide functionality.
+This is how a lift control can be potentially implemented (irrelevant code omitted):
+
+```java
+@Required(PositionComponent.class)
+public class LiftControl extends AbstractControl {
+    @Override
+    public void onUpdate(Entity entity, double tpf) {
+        if (timer.elapsed(duration)) {
+            goingUp = !goingUp;
+            timer.capture();
+        }
+
+        position.translateY(goingUp ? -speed * tpf : speed * tpf);
+    }
+}
+```
+
+As you can see with `@Required()` we can force a check for a particular component on an entity.
+In this case it's `PositionComponent`, since it doesn't make much sense to add a lift control to an entity that is not aware of its position in the game world.
+
+Certain controls will have methods that need to be triggered manually.
+For example, a very simple player control:
+
+```java
+@Required(PositionComponent.class)
+public class PlayerControl extends AbstractControl {
+
+    private PositionComponent position;
+
+    @Override
+    public void onAdded(Entity entity) {
+        position = Entities.getPosition(entity);
+    }
+
+    private double speed = 0;
+
+    @Override
+    public void onUpdate(Entity entity, double tpf) {
+        speed = tpf * 60;
+    }
+
+    public void up() {
+        position.translateY(-5 * speed);
+    }
+
+    public void down() {
+        position.translateY(5 * speed);
+    }
+
+    public void left() {
+        position.translateX(-5 * speed);
+    }
+
+    public void right() {
+        position.translateX(5 * speed);
+    }
+}
+```
+
+So in the input handling section we can bind keys to methods `up`, `down`, etc.
+The user will be then able to move the player entity via its control.
+Notice how we obtain a reference to `PositionComponent` of the entity in `onAdded`, which is fired when a control is added
+to an entity.
+The check for required components happens during control addition, so it is important to ensure that all required components are added first.
+This is again similar to how a class is designed.
+We first add fields and methods that work on those fields.
