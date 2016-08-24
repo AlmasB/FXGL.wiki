@@ -128,4 +128,4 @@ Notice how we obtain a reference to `PositionComponent` of the entity in `onAdde
 to an entity.
 The check for required components happens during control addition, so it is important to ensure that all required components are added first.
 This is again similar to how a class is designed.
-We first add fields and methods that work on those fields.
+We first add fields and only then methods that work on those fields.
