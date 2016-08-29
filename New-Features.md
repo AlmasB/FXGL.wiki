@@ -20,7 +20,7 @@ This is a list of features that need to be tested/clarified/justified/answered b
 18. ~~Play intro video instead of animation~~ Done in 0.2.5
 19. Would be nice to have more unit tests
 20. Security manager to ensure code is not run from unsafe places
-21. UI type, to replace Parent for loadFXML(), we would then query UI itself, it would have UIController etc.
+21. ~~UI type, to replace Parent for loadFXML(), we would then query UI itself, it would have UIController etc.~~ Done in 0.2.7
 22. Unify how FXGL system properties are added. Currently we have GameSettings + system.properties. Would be nice to have them in 1 place or are they truly different? They are both loaded approx. at the same time though.
 23. It would be nice to use something like [SpiderMonkey](https://jmonkeyengine.github.io/wiki/jme3/maven.html) (JMonkey networking lib), which is a lot more sophisticated than our own networking. Add built-in multiplayer options?
 24. ~~Prototype entities for cloning, ability to clone an entity and all of its components / controls.~~ Done in 0.2.4
