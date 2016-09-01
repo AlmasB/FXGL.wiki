@@ -30,4 +30,5 @@ This is a list of features that need to be tested/clarified/justified/answered b
 28. Add native installer generation to deployment chain, possibly using [jfx-plugin](https://github.com/javafx-maven-plugin/javafx-maven-plugin)
 29. As the codebase grows we need a way to manage our memory, especially for larger projects, or it'll be difficult to track down specific problems.
 30. Quadtree for optimizing collision detection.
-31. JavaFX seems to allocate a 20 MB `int[]`(?) each time an `AudioClip` (.wav 118k file) is played. Interestingly this doesn't happen when using Java Sound API. Perhaps JavaFX 9 handles this better.
+31. JavaFX seems to allocate a 20 MB `int[]`(?) each time an `AudioClip` (.wav 118k file) is played. Interestingly this doesn't happen when using Java Sound API. Perhaps JavaFX 9 handles this better. Alternatively we can create a Java Sound API provider for `AudioPlayer` service.
+32. Can we make [dokka](https://github.com/Kotlin/dokka) generate javadoc from kotlin so it integrates with java's javadoc?
