@@ -11,7 +11,7 @@ This is a list of features that need to be tested/clarified/justified/answered b
 9. Integrate (relevant) left jbox2d features
 10. Add extra menu styles
 11. Compile useful free license assets from different genres into a pack
-12. 2D Lighting (it seems we can only apply a single light source to a node in 2D, is this correct?)
+12. 2D Lighting (it seems we can only apply a single light source to a node in 2D, is this correct?). There is some light & shadow experimental code added in 0.2.7
 13. ~~Persistent data for game saves + data structure (only remember Component and reassemble controls on deserialization)~~ Done in 0.2.4
 14. Package assets in a separate file (this may be difficult due to AudioClip/Media being able to instantiate only from source URI)
 15. Game Updater (game goes to server IP, checks latest version, compares with current, asks user if he wants the update)
@@ -32,3 +32,4 @@ This is a list of features that need to be tested/clarified/justified/answered b
 30. Quadtree for optimizing collision detection.
 31. JavaFX seems to allocate a 20 MB `int[]`(?) each time an `AudioClip` (.wav 118k file) is played. Interestingly this doesn't happen when using Java Sound API. Perhaps JavaFX 9 handles this better. Alternatively we can create a Java Sound API provider for `AudioPlayer` service.
 32. Can we make [dokka](https://github.com/Kotlin/dokka) generate javadoc from kotlin so it integrates with java's javadoc?
+33. Can we use [teavm](https://github.com/konsoletyper/teavm) to port to web? The system design will probably need some reworking.
