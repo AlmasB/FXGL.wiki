@@ -28,3 +28,4 @@ FXGL tries very hard to be as simple as possible, at least externally, while pro
 * [jMonkey](https://github.com/jMonkeyEngine/jmonkeyengine)
 * [CRYENGINE](https://github.com/CRYTEK-CRYENGINE/CRYENGINE)
 * [X-Ray](https://github.com/OpenXRay/xray-16)
+* [OpenJK](https://github.com/JACoders/OpenJK)
