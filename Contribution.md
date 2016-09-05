@@ -5,6 +5,8 @@ Contribution of any form is welcome! Please see the list below on how you can co
 * Create an issue or suggest a feature backed up by a use case.
 * Provide or suggest an implementation of a feature from [[New Features]].
 * Fix / implement / close an open issue.
+* Suggest an API change if you think some calls can be made more concise.
+* [Samples](https://github.com/AlmasB/FXGL/tree/master/samples) might get outdated quite quickly, see if you can find something weird / not working
 * Share details about your project based on FXGL (this will go to the showcase section).
 
 Once you've decided what you would like to do, let me know about it, just to make sure that this hasn't already been implemented, fixed or being worked on in newer versions.
