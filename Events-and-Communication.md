@@ -95,6 +95,16 @@ public class PickupEvent extends Event {
 
 We first extend `Event`, then we define types of our custom event. This allows us to add a subtype, so to speak, to the event because perhaps we want to know whether it was a coin or a powerup that we picked up. Of course we could query the pickup itself but with event types we can later make the event bus listen for particular events and filter out those we don't need. Therefore, it is best to use event types where appropriate. As you can see, the event object also carries the entity that we picked up, so this demonstrates how you "attach" objects to the event.
 
+## Firing Events
+
+Given an event, you can fire it as easily as:
+
+```java
+getEventBus().fireEvent(event);
+```
+
+The event will go through the entire FXGL infrastructure, but only event handlers registered for the event type will be notified.
+
 ## Firing Events on Condition
 
 We can slightly automate the process of firing events based on certain special conditions.
