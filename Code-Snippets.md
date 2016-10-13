@@ -1,4 +1,13 @@
-This page contains various useful code snippets. Note that if you are calling `FXGL.` methods within your `GameApplication` class, then in most cases `FXGL.` can be omitted.
+This page contains various useful code snippets. Note that if you are calling `FXGL.` methods within your `GameApplication` class, then in most cases `FXGL.` can be omitted (`getAssetLoader()` instead of `FXGL.getAssetLoader()`).
+
+## Scrolling background image
+
+```java
+Texture texture = FXGL.getAssetLoader().loadTexture("background.png");
+ScrollingBackgroundView bg = new ScrollingBackgroundView(texture, Orientation.HORIZONTAL);
+
+getGameScene().addGameView(bg);
+```
 
 ## Looping background music
 
