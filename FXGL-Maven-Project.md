@@ -27,7 +27,7 @@ the game will be compiled and packaged along with assets into a single executabl
         <maven.compiler.version>3.3</maven.compiler.version>
         <maven.shade.version>2.4.2</maven.shade.version>
 
-        <fxgl.version>0.2.5</fxgl.version>
+        <fxgl.version>0.2.8</fxgl.version>
     </properties>
 
     <repositories>
