@@ -22,7 +22,7 @@ Hence, the setup process is trivial, simply import the library as any other and 
 
 ## Philosophy
 
-FXGL tries very hard to be as simple as possible, at least externally, while providing access to a wide range of real-world game development tools and techniques. The library draws inspiration from a number of existing game frameworks:
+FXGL tries very hard to be as simple as possible, at least externally, while providing access to a wide range of real-world game development tools and techniques. This simplicity is often achieved at the expense of limited flexibility. However, for beginners this can be beneficial, as it is easier to learn when there is just one way of doing things. Nevertheless, experienced programmers can go a bit deeper into the framework and play around with various available API. FXGL draws inspiration from a number of existing game frameworks:
 
 * [libGDX](https://github.com/libgdx/libgdx)
 * [jMonkey](https://github.com/jMonkeyEngine/jmonkeyengine)
