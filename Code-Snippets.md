@@ -29,3 +29,18 @@ Then, in AIControl, you can obtain the reference to your app and typecast it to 
 MyApp app = (MyApp) FXGL.getApp();
 app.getGrid() ... // do stuff with the grid
 ```
+
+## Listening for entity events
+
+You can listen for entity added / removed events directly from the entity itself.
+This might be convenient for setting up simple callbacks.
+
+```java
+Entity e = ...
+
+// will be called when entity is actually added to the world
+e.setOnActive(() -> ...);
+
+// will be called when entity is actually removed from the world
+e.setOnNotActive(() -> ...); 
+```
