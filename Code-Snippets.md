@@ -44,3 +44,14 @@ e.setOnActive(() -> ...);
 // will be called when entity is actually removed from the world
 e.setOnNotActive(() -> ...); 
 ```
+
+## Adding mouse event handlers
+
+An entity view is a JavaFX node and that's everything you need to know to get going.
+```java
+Entity e = ...
+e.getComponent(MainViewComponent.class).ifPresent(viewComponent -> {
+    EntityView view = viewComponent.getView();
+    view.setOnMouseClicked(e -> ...);
+});
+```
