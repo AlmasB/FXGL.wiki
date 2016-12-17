@@ -26,3 +26,4 @@ This is a list of features that need to be tested/clarified/justified/answered b
 31. JavaFX seems to allocate a 20 MB `int[]`(?) each time an `AudioClip` (.wav 118k file) is played. Interestingly this doesn't happen when using Java Sound API. Perhaps JavaFX 9 handles this better. Alternatively we can create a Java Sound API provider for `AudioPlayer` service.
 32. Can we make [dokka](https://github.com/Kotlin/dokka) generate javadoc from kotlin so it integrates with java's javadoc? It seems we should be able to but the current version (0.9.10) is missing a dependency, hence we can't rely on that at the moment.
 33. Can we use [teavm](https://github.com/konsoletyper/teavm) to port to web? The system design will probably need some reworking.
+1. [Richer JS](https://github.com/AlmasB/FXGL/issues/210)
