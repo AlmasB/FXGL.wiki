@@ -27,3 +27,4 @@ This is a list of features that need to be tested/clarified/justified/answered b
 32. Can we make [dokka](https://github.com/Kotlin/dokka) generate javadoc from kotlin so it integrates with java's javadoc? It seems we should be able to but the current version (0.9.10) is missing a dependency, hence we can't rely on that at the moment.
 33. Can we use [teavm](https://github.com/konsoletyper/teavm) to port to web? The system design will probably need some reworking.
 1. [Richer JS](https://github.com/AlmasB/FXGL/issues/210)
+1. Make Entity/GameEntity reusable? At the moment, once they are cleaned, they are invalid.
