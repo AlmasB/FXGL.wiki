@@ -25,7 +25,7 @@ A: It seems to work pretty well for education. So I'm gonna say academic value a
 A: Mainly 2D and UI based games. I think you should be able to rewrite most of existing 2D games, but it also depends on the complexity of the game itself. In addition, as FXGL is a superset of JavaFX, you can do everything you could previously do in JavaFX, but hopefully easier and/or faster.
 
 ### Q: How many people use the framework?
-A: The framework does not have any tracking code built in, so the only way I can know that it's being used if someone contacts me. So far I've been contacted by a few high schools and colleges, which let me know that they are using FXGL. As for downloads, for what it's worth the JitPack service (Maven / Gradle distribution) says `250` downloads a month as of `10 Dec 2016`.
+A: The framework does not have any tracking code built in, so the only way I can know that it's being used if someone contacts me. So far I've been contacted by a few high schools and colleges, which let me know that they are using FXGL. As for downloads, for what it's worth the JitPack service (Maven / Gradle distribution) says `398` downloads a month as of `24 Dec 2016`.
 
 ### Q: If I use FXGL for something, do I need to worry about license / credits?
 A: No. It's under MIT, so feel free to do anything you want with it. Some credit saying "Powered by FXGL" would be nice, but, you know, it's up to you. 😄
