@@ -7,7 +7,6 @@ This is a list of features that need to be tested/clarified/justified/answered b
 5. DB or file system storage, especially for server side
 6. Benchmark LinkedList vs ArrayList for entities
 7. Port to Android/iOS via Gluon/RoboVM (not likely until full Java 8 Support)
-8. Data parsers integration (json, xml), e.g. [jackson databinds](https://github.com/FasterXML/jackson-databind)
 9. Integrate (relevant) left jbox2d features
 10. Add extra menu styles
 11. Compile useful free license assets from different genres into a pack
