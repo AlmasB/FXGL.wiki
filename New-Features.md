@@ -5,7 +5,6 @@ This is a list of features that need to be tested/clarified/justified/answered b
 3. Streaming (game scene?) to remote machine
 4. Physics / AI / Update on separate threads
 5. DB or file system storage, especially for server side
-6. Benchmark LinkedList vs ArrayList for entities
 7. Port to Android/iOS via Gluon/RoboVM (not likely until full Java 8 Support)
 9. Integrate (relevant) left jbox2d features
 10. Add extra menu styles
@@ -20,11 +19,9 @@ This is a list of features that need to be tested/clarified/justified/answered b
 26. Efficient data structures for various use cases, e.g. for platformers - store adjacent platforms as a single continuous block, for RPGs - where an entity can be duplicated, store them efficiently, etc.
 27. Localization via .properties?
 28. Add native installer generation to deployment chain, possibly using [jfx-plugin](https://github.com/javafx-maven-plugin/javafx-maven-plugin)
-29. As the codebase grows we need a way to manage our memory, especially for larger projects, or it'll be difficult to track down specific problems.
 30. Quadtree for optimizing collision detection.
 31. JavaFX seems to allocate a 20 MB `int[]`(?) each time an `AudioClip` (.wav 118k file) is played. Interestingly this doesn't happen when using Java Sound API. Perhaps JavaFX 9 handles this better. Alternatively we can create a Java Sound API provider for `AudioPlayer` service.
 32. Can we make [dokka](https://github.com/Kotlin/dokka) generate javadoc from kotlin so it integrates with java's javadoc? It seems we need to set sourceDirs to src/main/java **and** src/main/kotlin, which maven doesn't like.
 33. Can we use [teavm](https://github.com/konsoletyper/teavm) to port to web? The system design will probably need some reworking.
 1. [Richer JS](https://github.com/AlmasB/FXGL/issues/210)
 1. Make Entity/GameEntity reusable? At the moment, once they are cleaned, they are invalid.
-1. Can we merge all FXGL modules into a single project? Would make it easier to maintain and update the modules and avoid dependency hell
