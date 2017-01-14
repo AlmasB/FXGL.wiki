@@ -25,3 +25,4 @@ This is a list of features that need to be tested/clarified/justified/answered b
 33. Can we use [teavm](https://github.com/konsoletyper/teavm) to port to web? The system design will probably need some reworking.
 1. [Richer JS](https://github.com/AlmasB/FXGL/issues/210)
 1. Make Entity/GameEntity reusable? At the moment, once they are cleaned, they are invalid.
+1. Wrapper around `FixtureDef` and `BodyDef`?
