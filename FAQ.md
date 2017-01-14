@@ -1,7 +1,7 @@
 If you've read the whole wiki and still got questions, you've come to the right place. Below you can see a list of questions that I have been commonly asked and their respective answers.
 
 ### Q: What is FXGL again?
-A: FXGL (FX Game Library) is a game development library based on JavaFX 8.
+A: FXGL (FX Game Library) is a 2D game development framework based on JavaFX 8.
 
 ### Q: What's FXGL written in?
 A: The high-level classes & interfaces are written in Java, while the low-level implementations are in Kotlin.
