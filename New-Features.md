@@ -26,3 +26,4 @@ This is a list of features that need to be tested/clarified/justified/answered b
 1. [Richer JS](https://github.com/AlmasB/FXGL/issues/210)
 1. Make Entity/GameEntity reusable? At the moment, once they are cleaned, they are invalid.
 1. Wrapper around `FixtureDef` and `BodyDef`?
+1. We want the dialogs to be easily styleable by framework users. It seems the best way is to apply overridable CSS?
