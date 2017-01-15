@@ -13,6 +13,7 @@
     * [[Game Scene]]
     * [[Math Functions]]
 1. [[Advanced Features]]
+    * [[Typical FXGL Game Architecture]]
     * [[Events and Communication]]
     * [[Achievements and Notifications]]
     * [[Customizing Menus]]
