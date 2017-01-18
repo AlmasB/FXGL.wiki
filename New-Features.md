@@ -27,3 +27,4 @@ This is a list of features that need to be tested/clarified/justified/answered b
 1. Make Entity/GameEntity reusable? At the moment, once they are cleaned, they are invalid.
 1. Wrapper around `FixtureDef` and `BodyDef`?
 1. We want the dialogs to be easily styleable by framework users. It seems the best way is to apply overridable CSS?
+1. Can we catch exceptions related to usage of FXGL before it is initialized, e.g. if something is instantiated at the instance level within the  subclass of `GameApplication`?
