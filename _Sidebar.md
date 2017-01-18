@@ -8,6 +8,7 @@
     * [[Entity Component System]]
     * [[Input]]
     * [[Assets]]
+    * [[Game State]]
     * [[Game World]]
     * [[Physics World]]
     * [[Game Scene]]
