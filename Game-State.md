@@ -25,3 +25,9 @@ A property value can be accessed by:
 ```java
 IntegerProperty livesProperty = state.intProperty("lives");
 ```
+
+Finally, you can edit the values by using:
+
+```java
+state.setValue("lives", 5);
+```
