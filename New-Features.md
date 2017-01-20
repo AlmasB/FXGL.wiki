@@ -29,3 +29,4 @@ This is a list of features that need to be tested/clarified/justified/answered b
 1. We want the dialogs to be easily styleable by framework users. It seems the best way is to apply overridable CSS?
 1. Can we catch exceptions related to usage of FXGL before it is initialized, e.g. if something is instantiated at the instance level within the  subclass of `GameApplication`?
 1. Will the design benefit from having a dedicated reflection wrapper API, since we use quite a lot of it?
+1. Do we want an option in the menu to allow using less intensive effects, e.g. with/without blur?
