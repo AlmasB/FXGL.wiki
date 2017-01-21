@@ -30,3 +30,4 @@ This is a list of features that need to be tested/clarified/justified/answered b
 1. Can we catch exceptions related to usage of FXGL before it is initialized, e.g. if something is instantiated at the instance level within the  subclass of `GameApplication`?
 1. Will the design benefit from having a dedicated reflection wrapper API, since we use quite a lot of it?
 1. Do we want an option in the menu to allow using less intensive effects, e.g. with/without blur?
+1. In our unit tests we have multiple calls to `FXGL.configure()`, can we have a single mocking point?
