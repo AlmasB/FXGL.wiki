@@ -31,3 +31,4 @@ This is a list of features that need to be tested/clarified/justified/answered b
 1. Will the design benefit from having a dedicated reflection wrapper API, since we use quite a lot of it?
 1. Do we want an option in the menu to allow using less intensive effects, e.g. with/without blur?
 1. In our unit tests we have multiple calls to `FXGL.configure()`, can we have a single mocking point?
+1. Do we want to assign each `Entity` a unique non-reusable id?
