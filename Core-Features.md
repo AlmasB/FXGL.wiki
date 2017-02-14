@@ -37,7 +37,7 @@ Achievement System|
 Notification System<br/><img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/achievement.jpg" width="512" /> |
 Saving / Loading System |
 User Profiles (Save/Load/Restore Game Settings) |
-Level Parsers (.txt, .json [Tiled Map Editor Support](mapeditor.org) using [jackson](https://github.com/FasterXML/jackson-databind))|
+Level Parsers (.txt, .json [Tiled Map Editor Support](http://www.mapeditor.org/) using [jackson](https://github.com/FasterXML/jackson-databind))|
 Quest Tracker<br/><img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/quests.jpg" width="512" />|
 
 If you have a use case (feature) that FXGL doesn't cover, raise an issue, carefully describing the use case.
