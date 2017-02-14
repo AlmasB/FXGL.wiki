@@ -1,1 +1,43 @@
-This section contains detailed information about each core component of FXGL. Please select of the subsections on the sidebar to the right (-->).
+## Latest Release Features
+
+Graphics & UI | Application Framework
+:---:    | :---:
+JavaFX 8  | Global / Scoped Event Bus
+Multi-Layer Rendering | Time Management System (in-game time + real time)
+Canvas Particle System | Multithreading
+Dynamic Texture Manipulation | [Log4j2](http://logging.apache.org/log4j/2.x/) Logging
+Sprite Sheet Animations | Performance Monitor + Profiling
+Target Screen Resolution (+Fullscreen) | Global Services Framework
+Customizable Intro Video / Animation | Developer Panel
+Customizable Main Menu / Game Menu (3 built-in menu styles) | GC-free Object Pooling
+Customizable UI elements (Dialogs, Bars, Buttons, etc)<br/><img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/progress_bar.jpg" width="512" /><br/><img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/profile.jpg" width="512" /> | 
+Customizable Global CSS for menus / UI elements | Annotations Metaprogramming
+Post-processing Effects (**alpha**) |
+
+
+User Input | I/O
+:---:      | :---:
+Key & Mouse Bindings | IO Task Mechanism / Networking (TCP and UDP)
+Full Input Mocking   | Asset Management (".png", ".jpg", ".wav", ".mp3", ".txt", ".ttf/.otf", custom)
+
+
+Physics |   Utilities
+:---: | :---:
+[JBox2D](https://github.com/jbox2d/jbox2d) Integration | Commonly used data structures and algorithms from various frameworks
+FXGL Physics (BBox + SAT) |
+Unified Collision Handling (JBox2D + FXGL physics) |
+
+
+Gameplay | AI
+:---:    | :---:
+Entity Component Control System | [gdxAI](https://github.com/libgdx/gdx-ai) Integration
+Full Game Loop                              | A* Pathfinding
+Quick Time Events (QTE)<br/><img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/QTE.jpg" width="256" /> | JavaScript Behavior Injections (for entities) + JavaScript FXGL Environment Variables<br/><br/><img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/JS.jpg" width="768" />
+Achievement System| 
+Notification System<br/><img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/achievement.jpg" width="512" /> |
+Saving / Loading System |
+User Profiles (Save/Load/Restore Game Settings) |
+Level Parsers (.txt, .json (**alpha**) using [jackson](https://github.com/FasterXML/jackson-databind))|
+Quest Tracker<br/><img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/quests.jpg" width="512" />|
+
+If you have a use case (feature) that FXGL doesn't cover, raise an issue, carefully describing the use case.
