@@ -1,4 +1,4 @@
-In this tutorial we are going to create a very basic game. I assume that you have completed [[Setting up FXGL]] one way or another and have a Java project in your IDE that has access to the latest version of the FXGL library. If you get lost at any point during the tutorial, there's a link at the end of the page to the full source code.
+In this tutorial we are going to create a very basic game. I assume that you have completed [[Setting up FXGL]] one way or another and have a Java project in your IDE that has access to the latest version (`0.3.0+` of the FXGL library. If you get lost at any point during the tutorial, there's a link at the end of the page to the full source code.
 
 ## Game Requirements
 First and foremost, let's define some requirements for our simple game:
@@ -32,15 +32,14 @@ Also just to make your next steps a lot easier I suggest that you open your Basi
 import com.almasb.fxgl.app.GameApplication;
 import com.almasb.fxgl.entity.Entities;
 import com.almasb.fxgl.entity.GameEntity;
-import com.almasb.fxgl.input.Input;
 import com.almasb.fxgl.input.UserAction;
+import com.almasb.fxgl.service.Input;
 import com.almasb.fxgl.settings.GameSettings;
-import javafx.beans.property.IntegerProperty;
-import javafx.beans.property.SimpleIntegerProperty;
 import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
+import java.util.Map;
 ```
 
 We are now ready to do some coding.
@@ -55,28 +54,11 @@ public class BasicGameApp extends GameApplication {
 
     @Override
     protected void initSettings(GameSettings settings) {}
-
-    @Override
-    protected void initInput() {}
-
-    @Override
-    protected void initAssets() {}
-
-    @Override
-    protected void initGame() {}
-
-    @Override
-    protected void initPhysics() {}
-
-    @Override
-    protected void initUI() {}
-
-    @Override
-    protected void onUpdate(double tpf) {}
 }
 ```
 
 Most IDEs will generate the overridden methods automatically, as soon as you extend GameApplication.
+Since `0.3.0` you only need to override `initSettings()`.
 Now we want to be able to start the application.
 To do that simply add the following:
 
@@ -99,12 +81,14 @@ protected void initSettings(GameSettings settings) {
     settings.setHeight(600);
     settings.setTitle("Basic Game App");
     settings.setVersion("0.1");
-    settings.setIntroEnabled(false); // turn off intro
-    settings.setMenuEnabled(false);  // turn off menus
+    settings.setProfilingEnabled(false);  // turn off fps
+    settings.setCloseConfirmation(false); // turn off exit dialog
+    settings.setIntroEnabled(false);      // turn off intro
+    settings.setMenuEnabled(false);       // turn off menus
 }
 ```
 
-As you can see all the settings are changed within `initSettings()`. Once they are set, the settings cannot be changed during runtime (we'll talk about them in more detail some other time). Since this is supposed to be a very basic game, we are going to turn off intro and menus. Ok, you can now click run in your IDE, which should start the game with a 600x600 window and Basic Game App as a title.
+As you can see all the settings are changed within `initSettings()`. Once they are set, the settings cannot be changed during runtime (we'll talk about them in more detail some other time). Since this is supposed to be a very basic game, we are going to turn off intro, menus and a few other things. Ok, you can now click run in your IDE, which should start the game with a 600x600 window and Basic Game App as a title.
 
 So we now achieved our requirement 1. Was easy, right?
 
@@ -124,9 +108,11 @@ protected void initGame() {
 }
 ```
 
+(**Note**: it is important for saving/loading systems that we don't initialize instance level fields on declaration but do it in 'initGame()'.)
+
 If you are not familiar with fluent API, then this might be quite a lot to take in one go.
 So we'll start slowly.
-There is an instance level field named player of type GameEntity.
+There is an instance level field named player of type `GameEntity`.
 A game entity is basically a game object. This is everything you need to know about it for now.
 Entities class contains a collection of convenience static methods to simplify dealing with entities.
 We first call `.builder()`, which gives us a new entity builder.
@@ -161,7 +147,7 @@ protected void initInput() {
     input.addAction(new UserAction("Move Right") {
         @Override
         protected void onAction() {
-            player.getPositionComponent().translateX(5); // move right 5 pixels
+            player.translateX(5); // move right 5 pixels
         }
     }, KeyCode.D);
 }
@@ -180,7 +166,7 @@ Once we've created the action, we override one of its methods (`onAction()` this
 That code will be called when the action happens.
 From the requirements we remember that we want to move the player,
 so when 'D' is pressed we want to move the player to the right.
-We call `player.getPositionComponent().translateX(5)`, (ignore the component bit for now, it just means we are interested in its position), which translates its X coordinate by 5 pixels.
+We call `player.translateX(5)`, which translates its X coordinate by 5 pixels.
 
 (**Note**: translate is a terminology used in computer graphics and basically means move.)
 
@@ -195,28 +181,28 @@ protected void initInput() {
     input.addAction(new UserAction("Move Right") {
         @Override
         protected void onAction() {
-            player.getPositionComponent().translateX(5); // move right 5 pixels
+            player.translateX(5); // move right 5 pixels
         }
     }, KeyCode.D);
 
     input.addAction(new UserAction("Move Left") {
         @Override
         protected void onAction() {
-            player.getPositionComponent().translateX(-5); // move left 5 pixels
+            player.translateX(-5); // move left 5 pixels
         }
     }, KeyCode.A);
 
     input.addAction(new UserAction("Move Up") {
         @Override
         protected void onAction() {
-            player.getPositionComponent().translateY(-5); // move up 5 pixels
+            player.translateY(-5); // move up 5 pixels
         }
     }, KeyCode.W);
 
     input.addAction(new UserAction("Move Down") {
         @Override
         protected void onAction() {
-            player.getPositionComponent().translateY(5); // move down 5 pixels
+            player.translateY(5); // move down 5 pixels
         }
     }, KeyCode.S);
 }
@@ -250,35 +236,28 @@ That's it for the requirement 4.
 
 ## Requirement 5 (Gameplay)
 
-In order to complete the last one we are going to use some JavaFX data binding.
-
-(**Note:** data binding in this case refers to view being bound to some data, so that to change the view, we change the data instead. In most cases this is the preferred way and it is very convenient too.)
-
-We start by creating an integer property named pixelsMoved:
-
-```java
-private IntegerProperty pixelsMoved;
-```
-
-JavaFX properties are very much like normal wrapped primitive data types, except they can be bound to other properties and other properties can bind to them.
-We now initialize it in `initGame()' right after our player creation.
+In order to complete the last one we are going to use a *game variable*.
+In FXGL, a game variable can be accessed and modified from any part of the game.
+In a sense it's a global variable with the scope being tied to FXGL game instance.
+In addition, such variables can be bound to (similar to JavaFX properties).
+We start by creating such a variable:
 
 ```java
-... player creation code
-pixelsMoved = new SimpleIntegerProperty();
+@Override
+protected void initGameVars(Map<String, Object> vars) {
+    vars.put("pixelsMoved", 0);
+}
 ```
 
-(**Note**: it is important for saving/loading systems that we don't initialize instance level fields on declaration but do it in 'initGame()'.)
-
-Then we need to let it know how far the player has moved.
+Then we need to let the variable know how far the player has moved.
 We can do this in the input handling section.
 
 ```java
 input.addAction(new UserAction("Move Right") {
     @Override
     protected void onAction() {
-        player.getPositionComponent().translateX(5);
-        pixelsMoved.set(pixelsMoved.get() + 5);       
+        player.translateX(5);
+        getGameState().increment("pixelsMoved", +5);    
     }
 }, KeyCode.D);
 ```
@@ -288,9 +267,9 @@ The last step (both for the requirement and the tutorial) is to bind our UI obje
 In `initUI()` once we've created the textPixels object, we can do the following:
 
 ```java
-textPixels.textProperty().bind(pixelsMoved.asString());
+textPixels.textProperty().bind(getGameState().intProperty("pixelsMoved").asString());
 ```
 
 After that the UI text will show how many pixels the player has moved automatically.
 
-You now have a basic FXGL game. Hopefully you've had fun. Here's the [link](https://github.com/AlmasB/FXGL/blob/0.2.5/samples/tutorials/com/almasb/mygame/BasicGameApp.java) to the full source code of this tutorial. Enjoy!
+You now have a basic FXGL game. Hopefully you've had fun. Here's the [link](https://github.com/AlmasB/FXGL/blob/master/fxgl-samples/src/main/java/tutorial/BasicGameApp.java) to the full source code of this tutorial. Enjoy!
