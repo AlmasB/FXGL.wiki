@@ -5,13 +5,13 @@ When it comes to graphics in general, there are two types of API: [retained and 
 
 This is the preferred way to display your game.
 In order to display an entity, you need to configure and attach its view.
-This is done via `MainViewComponent`, as follows:
+This is done via `ViewComponent`, as follows:
 
 ```java
 // this can be any JavaFX node or some custom graphics
 Node node = ...
 
-MainViewComponent viewComponent = new MainViewComponent();
+ViewComponent viewComponent = new ViewComponent();
 viewComponent.setView(node);
 ```
 
@@ -30,7 +30,7 @@ viewComponent.setTexture("player.png");
 ```
 
 It does the same as above, but simplifies the code.
-Then, you just attach `MainViewComponent` to an entity:
+Then, you just attach `ViewComponent` to an entity:
 
 ```java
 entity.addComponent(viewComponent);
