@@ -16,6 +16,7 @@
 1. [[Advanced Features]]
     * [[Typical FXGL Game Architecture]]
     * [[Events and Communication]]
+    * [[Annotations Metaprogramming]]
     * [[Achievements and Notifications]]
     * [[Customizing Menus]]
     * [[Saving and Loading]]
