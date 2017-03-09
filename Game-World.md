@@ -1,4 +1,4 @@
-Game world is responsible for registering, updating and removing entities. It also provides means of querying entities by various criteria. Entities that are registered in the game world are considered "live". Once an entity is removed from the world, it is no longer usable and is cleaned up. An instance of the active game world for a game application can be obtained by calling `getGameWorld()`, or if you are outside, then `FXGL.getApp().getGameWorld()`.
+Game world is responsible for registering, updating and removing entities. It also provides means of querying entities by various criteria. Entities that are registered in the game world are considered "live". Once an entity is removed from the world, it is no longer usable and is cleaned up. An instance of the active game world for a game application can be obtained by calling `getGameWorld()`, or if you are "outside", then `FXGL.getApp().getGameWorld()`.
 
 ## Registering & Removing Entities
 
@@ -10,19 +10,22 @@ Entity e = ...
 world.addEntity(e);
 ```
 
-This will place the entity in the "registration pending" queue. The entity will become active and part of the game in the next tick. This is done to avoid any concurrency issues that may arise during game world update. You can remove the entity that exists in the game world in a similar way:
+The entity will become active and part of the game.
+You can remove the entity that exists in the game world in a similar way:
 
 ```java
 world.removeEntity(e);
 ```
 
-Each entity knows about the world it is attached to. So, instead of the above, you can call a more convenient version:
+Each entity knows about the world it is attached to.
+So, instead of the above, you can call a more convenient version:
 
 ```java
 e.removeFromWorld();
 ```
 
-The two calls above are semantically equivalent. In fact, if you check out the source the latter simply delegates the call to the former. As with the "adding" operation, entity is only placed in the "removal pending" queue when called. The entity will become "not live" (dead) in the next tick.
+The two calls above are semantically equivalent.
+In fact, if you check out the source the latter simply delegates the call to the former.
 
 ## Queries
 
