@@ -1,4 +1,6 @@
-In this tutorial we are going to create a very basic game. I assume that you have completed [[Setting up FXGL]] one way or another and have a Java project in your IDE that has access to the latest version (`0.3.0+` of the FXGL library. If you get lost at any point during the tutorial, there's a link at the end of the page to the full source code.
+This tutorial works with FXGL `0.3.0+`.
+
+In this tutorial we are going to create a very basic game. I assume that you have completed [[Setting up FXGL]] one way or another and have a Java project in your IDE that has access to the latest version of the FXGL library. If you get lost at any point during the tutorial, there's a link at the end of the page to the full source code.
 
 ## Game Requirements
 First and foremost, let's define some requirements for our simple game:
