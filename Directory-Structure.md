@@ -1,5 +1,6 @@
-This matches a typical IDE directory structure. For Maven users source root is **"src/main/java"** and assets
-should be in **"src/main/resources"**.
+This matches a typical IDE directory structure.
+For Maven users the source root is **"src/main/java"** and assets
+are placed in **"src/main/resources"**.
 This allows easy packaging and deployment, as all assets packaged into jar will continue loading with
 exactly the same code.
 
