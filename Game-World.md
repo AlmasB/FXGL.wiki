@@ -1,8 +1,12 @@
-Game world is responsible for registering, updating and removing entities. It also provides means of querying entities by various criteria. Entities that are registered in the game world are considered "live". Once an entity is removed from the world, it is no longer usable and is cleaned up. An instance of the active game world for a game application can be obtained by calling `getGameWorld()`, or if you are "outside", then `FXGL.getApp().getGameWorld()`.
+The game world is responsible for adding, updating and removing entities.
+It also provides means of querying entities by various criteria.
+Entities that are in the game world are considered "live".
+Once an entity is removed from the world, it is no longer usable and is cleaned up.
+An instance of the active game world for a game application can be obtained by calling `getGameWorld()`, or if you are "outside", then `FXGL.getApp().getGameWorld()`.
 
-## Registering & Removing Entities
+## Adding & Removing Entities
 
-To register an entity means to add it to the game world, so it becomes part of the "live" game. To do so, simply call:
+To add an entity to the game world, so that it becomes part of the game, simply call:
 
 ```java
 GameWorld world = getGameWorld();
@@ -10,7 +14,6 @@ Entity e = ...
 world.addEntity(e);
 ```
 
-The entity will become active and part of the game.
 You can remove the entity that exists in the game world in a similar way:
 
 ```java
@@ -25,11 +28,13 @@ e.removeFromWorld();
 ```
 
 The two calls above are semantically equivalent.
-In fact, if you check out the source the latter simply delegates the call to the former.
 
 ## Queries
 
-The following snippets allow you to request specific entities from the world. It's worth noting that each query has certain preconditions on the entity components. For example, if you do a query based on `TypeComponent`, then all entities that don't have that component will be automatically filtered out from the search. Some queries return a list of entities, others `Optional<Entity>` signifying that such entity may not exist.
+The following snippets allow you to request specific entities from the world.
+Each query has certain preconditions on the entity components.
+For example, if you do a query based on `TypeComponent`, then all entities that don't have that component will be automatically filtered out from the search.
+Some queries return a list of entities, others - `Optional<Entity>` signifying that such entity may not exist.
 
 ### By Type
 
@@ -78,3 +83,9 @@ Example: you have your own specifications of entities that you want that do not 
 ```java
 List<Entity> items = world.getEntitiesFiltered(e -> e instanceof ItemEntity);
 ```
+
+## Performance
+
+You shouldn't experience any problems with up to 1000 `GameEntity` objects on a single screen.
+However, you might get varying results depending on the use case.
+If your game renders or computes less than `60` frames per second, let me know about your use case / example.
