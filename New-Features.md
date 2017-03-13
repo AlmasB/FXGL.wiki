@@ -19,7 +19,7 @@ This is a list of features that need to be tested/clarified/justified/answered b
 26. Efficient data structures for various use cases, e.g. for platformers - store adjacent platforms as a single continuous block, for RPGs - where an entity can be duplicated, store them efficiently, etc.
 27. Localization via .properties?
 28. Add native installer generation to deployment chain, possibly using [jfx-plugin](https://github.com/javafx-maven-plugin/javafx-maven-plugin)
-30. Quadtree for optimizing collision detection.
+30. Quadtree or other data structures for optimizing collision detection.
 31. JavaFX seems to allocate a 20 MB `int[]`(?) each time an `AudioClip` (.wav 118k file) is played. Interestingly this doesn't happen when using Java Sound API. Perhaps JavaFX 9 handles this better. Alternatively we can create a Java Sound API provider for `AudioPlayer` service.
 32. Can we make [dokka](https://github.com/Kotlin/dokka) generate javadoc from kotlin so it integrates with java's javadoc? It seems we need to set sourceDirs to src/main/java **and** src/main/kotlin, which maven doesn't like.
 33. Can we use [teavm](https://github.com/konsoletyper/teavm) to port to web? The system design will probably need some reworking.
