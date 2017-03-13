@@ -1,4 +1,5 @@
-FXGL, like many other 2D game frameworks, uses [jbox2d](https://github.com/jbox2d/jbox2d) to deal with physics. We will only cover how to use jbox2d within FXGL, since the library has its own documentation.
+FXGL, like many other 2D game frameworks, uses [jbox2d](https://github.com/jbox2d/jbox2d) to deal with physics.
+We will only cover how to use jbox2d within FXGL, since the library has its own documentation.
 
 ## Adding Physics to Entities
 
@@ -43,3 +44,9 @@ physics.setBodyLinearVelocity(10, 0);
 Here `10` means meters.
 To get a better feel for the API have a look at this [sample](https://github.com/AlmasB/FXGL/blob/master/samples/s10realphysics/RealPhysicsSample.java).
 It shows the basic code you are likely to need in your physics based games.
+
+## Using FXGL Physics
+
+FXGL comes with its own collision detection and reporting mechanism.
+It is not the most performant detection but it should be sufficient for most use cases.
+The API is easy to work with and provides means of identifying when the collision started, when the collision ended and whether the collision is still happening.
