@@ -1,4 +1,6 @@
 This tutorial works with FXGL `0.3.0+`.
+If you prefer a video tutorial, please click [here](https://www.youtube.com/watch?v=yrRfma4a_7U).
+The video tutorial is slightly more complex, but it covers similar concepts.
 
 In this tutorial we will create a very basic game.
 I assume that you have completed [[Setting up FXGL]] and have a Java project in your IDE with access to the latest version of FXGL.
@@ -289,4 +291,9 @@ After that the UI text will show how many pixels the player has moved automatica
 
 You now have a basic FXGL game.
 Hopefully you've had fun.
-Here's the [link](https://github.com/AlmasB/FXGL/blob/master/fxgl-samples/src/main/java/tutorial/BasicGameApp.java) to the full source code of this tutorial. Enjoy!
+Here's the [link](https://github.com/AlmasB/FXGL/blob/master/fxgl-samples/src/main/java/tutorial/BasicGameApp.java) to the full source code of this tutorial.
+Enjoy!
+
+Want some more?
+Follow a more complex video [tutorial](https://www.youtube.com/watch?v=yrRfma4a_7U).
+Explore [[Core Features]], or experiment with pre-made [games](https://github.com/AlmasB/FXGLGames).
