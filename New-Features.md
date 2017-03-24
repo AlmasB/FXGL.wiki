@@ -32,3 +32,4 @@ This is a list of features that need to be tested/clarified/justified/answered b
 1. Do we want an option in the menu to allow using less intensive effects, e.g. with/without blur?
 1. In our unit tests we have multiple calls to `FXGL.configure()`, can we have a single mocking point?
 1. Do we want to assign each `Entity` a unique non-reusable id?
+1. Prototype for data, e.g. json file containing enemy data, where each enemy can 'extend' a prototype.
