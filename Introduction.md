@@ -15,7 +15,7 @@ It is MIT licensed, so you are free to do anything you want with the code and th
 ## Philosophy
 
 FXGL endeavors to be simple and easy to use, while providing access to a range of real-world game development techniques.
-FXGL draws inspiration from the following game frameworks:
+FXGL draws inspiration from the following game engines:
 
 * [libGDX](https://github.com/libgdx/libgdx)
 * [jMonkey](https://github.com/jMonkeyEngine/jmonkeyengine)
@@ -23,3 +23,9 @@ FXGL draws inspiration from the following game frameworks:
 * [X-Ray](https://github.com/OpenXRay/xray-16)
 * [OpenJK](https://github.com/JACoders/OpenJK)
 * [Duality](https://github.com/AdamsLair/duality)
+
+The following books / resources also play an influential role in the FXGL development:
+
+* [Game Programming Patterns](http://gameprogrammingpatterns.com/contents.html) by Bob Nystrom
+* [Game Development Tuts+](https://gamedevelopment.tutsplus.com/)
+* Clean Code by Robert C. Martin
