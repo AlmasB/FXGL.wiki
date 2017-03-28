@@ -41,3 +41,11 @@ Level Parsers (.txt, .json [Tiled Map Editor Support](http://www.mapeditor.org/)
 Quest Tracker<br/><img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/quests.jpg" width="512" />|
 
 If you have a use case (feature) that FXGL doesn't cover, raise an issue, carefully describing the use case.
+
+FXGL, from its core to its shell, uses various JavaFX features and its programming model.
+This allows FXGL to seamlessly integrate into the JavaFX platform.
+However, such approach does have drawbacks.
+For example, we can't abstract away the core / framework and provide a different (non-JavaFX) back-end.
+Hence, supporting platforms that don't natively provide a JavaFX back-end is not trivial.
+Nevertheless, running on web or mobile was never a goal for FXGL, but rather an icing on the cake.
+The situation may change if and when Java 9 or Gluon provide a more straightforward way to run on mobile.
