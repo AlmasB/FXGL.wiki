@@ -1,6 +1,6 @@
 1. [[Introduction]]
 1. [[Getting Started]]
-    * [[Setting up FXGL]]
+    * [[Downloading FXGL]]
     * [[Basic Game Example]]
     * [[FXGL Maven Project]]
 1. [[Core Features]]
