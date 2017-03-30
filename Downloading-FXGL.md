@@ -22,7 +22,7 @@ dependencies {
 }
 ```
 
-## Setup Tutorials
+## Adding FXGL as a Library
 
 If you have never used an external library before, you can follow tutorials for:
 * [Eclipse](https://www.youtube.com/watch?v=2kLIXDhEGo0)
