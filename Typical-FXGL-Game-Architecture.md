@@ -20,3 +20,7 @@ For example, for a Space Invaders clone I used `SpaceInvadersType` name for the 
 It is recommended that you have a single class responsible for creating entities in your game.
 Such class is called an entity factory.
 To be consistent, you can name your factory `MyGameNameFactory`.
+
+## Game Config
+
+TODO
