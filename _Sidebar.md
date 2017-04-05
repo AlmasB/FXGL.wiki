@@ -1,5 +1,5 @@
 1. [[Introduction]]
-    * [[Review of Java Game Frameworks]]
+    * [[Java Game Frameworks]]
 1. [[Getting Started]]
     * [[Downloading FXGL]]
     * [[Basic Game Example]]
