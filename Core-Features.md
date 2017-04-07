@@ -4,7 +4,7 @@ Graphics & UI | Application Framework
 :---:    | :---:
 JavaFX 8  | Global / Scoped Event Bus
 Multi-Layer Rendering | Time Management System (in-game time + real time)
-Canvas Particle System | Multithreading
+Canvas Particle System | Multithreading / Async Tasks
 Dynamic Texture Manipulation | [Log4j2](http://logging.apache.org/log4j/2.x/) Logging
 Sprite Sheet Animations | Performance Monitor + Profiling
 Target Screen Resolution (+Fullscreen) | Global Services Framework
@@ -12,7 +12,7 @@ Customizable Intro Video / Animation | Developer Panel
 Customizable Main Menu / Game Menu (3 built-in menu styles) | GC-free Object Pooling
 Customizable UI elements (Dialogs, Bars, Buttons, etc)<br/><img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/progress_bar.jpg" width="512" /><br/><img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/profile.jpg" width="512" /> | 
 Customizable Global CSS for menus / UI elements | Annotations Metaprogramming
-Post-processing Effects (**alpha**) |
+Post-processing Effects |
 
 
 User Input | I/O
@@ -33,8 +33,8 @@ Gameplay | AI
 Entity Component Control System | [gdxAI](https://github.com/libgdx/gdx-ai) Integration
 Full Game Loop                              | A* Pathfinding
 Quick Time Events (QTE)<br/><img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/QTE.jpg" width="256" /> | JavaScript Behavior Injections (for entities) + JavaScript FXGL Environment Variables<br/><br/><img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/JS.jpg" width="768" />
-Achievement System| 
-Notification System<br/><img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/achievement.jpg" width="512" /> |
+Achievement System| GOAP
+Notification System<br/><img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/achievement.jpg" width="512" /> | FSM
 Saving / Loading System |
 User Profiles (Save/Load/Restore Game Settings) |
 Level Parsers (.txt, .json [Tiled Map Editor Support](http://www.mapeditor.org/) using [jackson](https://github.com/FasterXML/jackson-databind))|
