@@ -3,7 +3,7 @@ If you prefer a video tutorial, please click [here](https://www.youtube.com/watc
 The video tutorial is slightly more complex, but it covers similar concepts.
 
 In this tutorial we will create a very basic game.
-I assume that you have completed [[Setting up FXGL]] and have a Java project in your IDE with access to the latest version of FXGL.
+I assume that you have completed [[Downloading FXGL]] and have a Java project in your IDE with access to the latest version of FXGL.
 If you get lost at any point, there's a link at the end of the page to the full source code.
 
 ## Game Requirements
