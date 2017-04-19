@@ -17,6 +17,7 @@ It is MIT licensed, so you are free to do anything you want with the code and th
 FXGL endeavors to be simple and easy to use, while providing access to a range of real-world game development techniques.
 FXGL draws inspiration from the following game engines:
 
+* [Unity](https://unity3d.com/)
 * [libGDX](https://github.com/libgdx/libgdx)
 * [jMonkey](https://github.com/jMonkeyEngine/jmonkeyengine)
 * [CRYENGINE](https://github.com/CRYTEK-CRYENGINE/CRYENGINE)
