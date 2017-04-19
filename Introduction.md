@@ -30,3 +30,7 @@ The following books / resources also play an influential role in the FXGL develo
 * [Game Programming Patterns](http://gameprogrammingpatterns.com/contents.html) by Bob Nystrom
 * [Game Development Tuts+](https://gamedevelopment.tutsplus.com/)
 * Clean Code by Robert C. Martin
+
+## Get Started
+
+[[Getting Started]]
