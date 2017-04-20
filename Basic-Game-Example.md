@@ -31,7 +31,7 @@ At this point having "src" as the main source directory is sufficient.
 
 I'm going to use "**com.myname.mygame**" as the package name, where **myname** can optionally be replaced with your username and **mygame** with the game name.
 
-1. Create package "**com.myname.mygame**" in your IDE.
+1. Create package "**com.myname.mygame**" in your IDE. (Note `0.3.0-0.3.1` have a bug where if you don't have a package, FXGL crashes).
 2. Create a Java class with the name **BasicGameApp** in that package.
 
 It is common to append "App" to the class where your `main()` is.
