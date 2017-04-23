@@ -34,3 +34,4 @@ This is a list of features that need to be tested/clarified/justified/answered b
 1. Do we want to assign each `Entity` a unique non-reusable id?
 1. Prototype for data, e.g. json file containing enemy data, where each enemy can 'extend' a prototype.
 1. Pivot point for transformations on an entity with a view
+1. Can we split Display into a dialog service and a data structure? The goal is to hide things like `initAndShow()`, while giving access to dialogs.
