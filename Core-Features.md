@@ -12,7 +12,7 @@ Customizable Intro Video / Animation | Developer Panel
 Customizable Main Menu / Game Menu (3 built-in menu styles) | GC-free Object Pooling
 Customizable UI elements (Dialogs, Bars, Buttons, etc)<br/><img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/progress_bar.jpg" width="512" /><br/><img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/profile.jpg" width="512" /> | 
 Customizable Global CSS for menus / UI elements | Annotations Metaprogramming
-Post-processing Effects |
+Post-processing Effects | Application State Machine
 
 
 User Input | I/O
