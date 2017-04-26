@@ -1,6 +1,11 @@
 ## FXGL-ready POM
 
-The POM file below configures a typical FXGL game. All you need to do is replace _ALL CAPITALS_ with your own details. Also make sure that you replace the FXGL version with latest. By executing
+The POM file below configures a typical FXGL game.
+
+1. Replace `com.USERNAME`, `GAMENAME` and `PACKAGE.MAINCLASSNAME` with your details
+2. Use latest FXGL version
+
+By executing
 
 ```maven
 mvn package
@@ -17,7 +22,7 @@ the game will be compiled and packaged along with assets into a single executabl
 
     <groupId>com.USERNAME</groupId>
     <artifactId>GAMENAME</artifactId>
-    <version>GAMEVERSION</version>
+    <version>0.1</version>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -27,7 +32,7 @@ the game will be compiled and packaged along with assets into a single executabl
         <maven.compiler.version>3.3</maven.compiler.version>
         <maven.shade.version>2.4.2</maven.shade.version>
 
-        <fxgl.version>0.3.0</fxgl.version>
+        <fxgl.version>0.3.2</fxgl.version>
     </properties>
 
     <dependencies>
