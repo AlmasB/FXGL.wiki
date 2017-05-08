@@ -1,4 +1,4 @@
-## `@AddCollisionHandler`
+### `@AddCollisionHandler`
 
 Classes annotated with `@AddCollisionHandler` are automatically registered as collision handlers.
 
@@ -9,7 +9,7 @@ class PlayerPowerupHandler extends CollisionHandler {
 }
 ```
 
-## `@SetEntityFactory`
+### `@SetEntityFactory`
 
 The class annotated with `@SetEntityFactory` is set as the main entity factory.
 
@@ -20,7 +20,7 @@ class MyEntityFactory implements EntityFactory {
 }
 ```
 
-## '@OnUserAction'
+### `@OnUserAction`
 
 Indicates that a method is called when user triggers an action.
 The method signature must be `public void anyName()`.
@@ -32,6 +32,6 @@ public void moveLeft() {
 }
 ```
 
-## '@Handles'
-## '@Spawns'
-## '@SpawnSymbol'
+### `@Handles`
+### `@Spawns`
+### `@SpawnSymbol`
