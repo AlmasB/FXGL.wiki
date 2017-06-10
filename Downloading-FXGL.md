@@ -1,13 +1,13 @@
 The easiest way to get FXGL into your projects is via Maven or Gradle.
 Alternatively, you can get the latest uber-jar from [Releases](https://github.com/AlmasB/FXGL/releases).
-Version 0.3.0 is latest at the time of writing.
+Version 0.3.3 is latest at the time of writing.
 
 ### Maven
 ```maven
 <dependency>
     <groupId>com.github.almasb</groupId>
     <artifactId>fxgl</artifactId>
-    <version>0.3.0</version>
+    <version>0.3.3</version>
 </dependency>
 ```
 
@@ -18,7 +18,7 @@ repositories {
 }
 
 dependencies {
-    compile 'com.github.almasb:fxgl:0.3.0'
+    compile 'com.github.almasb:fxgl:0.3.3'
 }
 ```
 
