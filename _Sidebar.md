@@ -24,6 +24,8 @@
     * [[Scripting in JS]]
     * [[Level Parsing]]
     * [[Writing GC-friendly Code]]
+1. Misc
+    * [[Exception Handling]]
 1. [[New Features]]
 1. [[Code Snippets]]
 1. [[Sample Projects]]
