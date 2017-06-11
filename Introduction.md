@@ -15,6 +15,7 @@ It is MIT licensed, so you are free to do anything you want with the code and th
 ## Philosophy
 
 FXGL endeavors to be simple and easy to use, while providing access to a range of real-world game development techniques.
+Note that the framework is not meant to compete with libGDX or any other library, rather it's a stepping stone for those who wish to learn game development.
 FXGL draws inspiration from the following game engines:
 
 * [Unity](https://unity3d.com/)
