@@ -3,6 +3,7 @@ Alternatively, you can get the latest uber-jar from [Releases](https://github.co
 Version 0.3.4 is latest at the time of writing.
 
 ### Maven
+
 ```maven
 <dependency>
     <groupId>com.github.almasb</groupId>
@@ -12,9 +13,15 @@ Version 0.3.4 is latest at the time of writing.
 ```
 
 ### Gradle
+
+* [Gradle](https://github.com/AlmasB/FXGL-Gradle) project if you use Java
+* [Gradle](https://github.com/AlmasB/FXGL-GradleKt) project if you use Kotlin
+
+Already have `build.gradle`? Then add:
+
 ```gradle
 repositories {
-    mavenCentral()
+    jcenter()
 }
 
 dependencies {
