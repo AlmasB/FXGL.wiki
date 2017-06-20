@@ -5,7 +5,6 @@ Click on any link to get started.
 1. [[Getting Started]]
     * [[Downloading FXGL]]
     * [[Basic Game Example]]
-    * [[FXGL Maven Project]]
 1. [[Core Features]]
     * [[Directory Structure]]
     * [[Entity Component System]]
