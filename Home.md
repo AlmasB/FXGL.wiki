@@ -3,7 +3,7 @@ Click on any link to get started.
 
 1. [[Introduction]]
 1. [[Getting Started]]
-    * [[Downloading FXGL]]
+    * [[Get FXGL (Maven, Gradle, Uber)]]
     * [[Basic Game Example]]
 1. [[Core Features]]
     * [[Directory Structure]]
