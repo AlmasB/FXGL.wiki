@@ -21,6 +21,7 @@
     * [[Saving and Loading]]
     * [[Adding AI]]
     * [[Scripting in JS]]
+    * [[Cutscenes]]
     * [[Level Parsing]]
     * [[Writing GC-friendly Code]]
 1. Misc
