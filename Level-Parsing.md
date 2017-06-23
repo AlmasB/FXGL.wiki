@@ -57,3 +57,7 @@ Finally, we can spawn a new platform any time we want by calling:
 ```java
 getGameWorld().spawn("Platform", x, y);
 ```
+
+## Tiled Map Editor Support
+
+TODO
