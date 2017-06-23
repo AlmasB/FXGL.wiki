@@ -61,6 +61,8 @@ getGameWorld().spawn("Platform", x, y);
 ## Tiled Map Editor Support
 
 The editor can downloaded for free from [here](http://www.mapeditor.org/).
+Supported version: `1.0.1`.
+Note: make sure to "embed tilesets" into maps.
 Given a `.json` file, say `mario1.json` from Tiled Map Editor, you can parse it as follows:
 
 ```java
