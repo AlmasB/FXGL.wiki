@@ -60,4 +60,22 @@ getGameWorld().spawn("Platform", x, y);
 
 ## Tiled Map Editor Support
 
-TODO
+The editor can downloaded for free from [here](http://www.mapeditor.org/).
+Given a `.json` file, say `mario1.json` from Tiled Map Editor, you can parse it as follows:
+
+```java
+getGameWorld().setLevelFromMap("mario1.json");
+```
+
+The objects from the file will be parsed using their type.
+The parser will expect an `EntityFactory` with `@Spawns` annotation for each of the object types.
+So, if you have an object with type `Platform` in your `mario1.json`, then the factory's
+
+```java
+@Spawns("Platform")
+public Entity newPlatform(SpawnData data) {
+    return ...
+}
+```
+
+will be called.
