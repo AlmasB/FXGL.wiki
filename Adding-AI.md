@@ -18,7 +18,7 @@ class SensorControl extends Control {
     }
 
     private double distanceToPlayer(Entity player) {
-        return player.getComponent(PositionComponent.class).distance(entity.getComponent(PositionComponent.class));
+        return player.getComponent(PositionComponent.class).distance(getEntity().getComponent(PositionComponent.class));
     }
 }
 ```
