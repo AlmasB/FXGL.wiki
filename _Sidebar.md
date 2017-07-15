@@ -11,6 +11,7 @@
     * [[Game World]]
     * [[Physics World]]
     * [[Game Scene]]
+    * [[Timer Actions]]
     * [[Math Functions]]
 1. [[Advanced Features]]
     * [[Typical FXGL Game Architecture]]
