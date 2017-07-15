@@ -14,6 +14,7 @@ Click on any link to get started.
     * [[Game World]]
     * [[Physics World]]
     * [[Game Scene]]
+    * [[Timer Actions]]
     * [[Math Functions]]
 1. [[Advanced Features]]
     * [[Typical FXGL Game Architecture]]
@@ -24,6 +25,7 @@ Click on any link to get started.
     * [[Saving and Loading]]
     * [[Adding AI]]
     * [[Scripting in JS]]
+    * [[Cutscenes]]
     * [[Level Parsing]]
     * [[Writing GC-friendly Code]]
 1. Misc
