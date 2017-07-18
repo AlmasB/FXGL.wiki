@@ -52,7 +52,7 @@ entity.addComponent(new ColorComponent());
 entity.removeComponent(MoveSpeedComponent.class);
 
 // or change a component's value like a normal field
-entity.getComponent(ColorComponent.class).ifPresent(color -> {
+entity.getComponentOptional(ColorComponent.class).ifPresent(color -> {
     color.setValue(Color.RED);
 });
 ```
@@ -77,7 +77,7 @@ This is how a lift control can be potentially implemented (irrelevant code omitt
 
 ```java
 @Required(PositionComponent.class)
-public class LiftControl extends AbstractControl {
+public class LiftControl extends Control {
     @Override
     public void onUpdate(Entity entity, double tpf) {
         if (timer.elapsed(duration)) {
@@ -98,14 +98,10 @@ For example, a very simple player control:
 
 ```java
 @Required(PositionComponent.class)
-public class PlayerControl extends AbstractControl {
+public class PlayerControl extends Control {
 
+    // note that this component is injected automatically
     private PositionComponent position;
-
-    @Override
-    public void onAdded(Entity entity) {
-        position = Entities.getPosition(entity);
-    }
 
     private double speed = 0;
 
@@ -134,8 +130,6 @@ public class PlayerControl extends AbstractControl {
 
 So in the input handling section we can bind keys to methods `up`, `down`, etc.
 The user will then be able to move the player entity via its control.
-Notice how we obtain a reference to `PositionComponent` of the entity in `onAdded`, which is fired when a control is added
-to an entity.
 The check for required components happens during control addition, so it is important to ensure that all required components are added first.
 This is again similar to how a class is designed.
 We first add fields and only then methods that work on those fields.
