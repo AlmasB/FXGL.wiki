@@ -2,7 +2,7 @@ Welcome to the FXGL wiki!
 Click on any link to get started.
 
 1. [[Introduction]]
-1. [[Getting Started]]
+1. Getting Started
     * [[Get FXGL (Maven, Gradle, Uber)]]
     * [[Basic Game Example]]
 1. [[Core Features]]
