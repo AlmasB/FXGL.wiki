@@ -1,5 +1,5 @@
 1. [[Introduction]]
-1. Getting Started
+1. **Getting Started**
     * [[Get FXGL (Maven, Gradle, Uber)]]
     * [[Basic Game Example]]
 1. [[Core Features]]
@@ -13,7 +13,7 @@
     * [[Game Scene]]
     * [[Timer Actions]]
     * [[Math Functions]]
-1. [[Advanced Features]]
+1. **Advanced Features**
     * [[Typical FXGL Game Architecture]]
     * [[Events and Communication]]
     * [[Annotations Metaprogramming]]
