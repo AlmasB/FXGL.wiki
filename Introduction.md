@@ -34,4 +34,4 @@ The following books / resources also play an influential role in the FXGL develo
 
 ## Get Started
 
-[[Getting Started]]
+[[Get FXGL (Maven, Gradle, Uber)]]
