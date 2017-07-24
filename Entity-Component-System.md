@@ -1,8 +1,7 @@
 If you are unfamiliar with the term `ECS`, have a look at [this](https://en.wikipedia.org/wiki/Entity_component_system) first.
 Just don't forget to come back 😄.
 
-In FXGL we use the [fxgl-ecs](https://github.com/AlmasB/FXGL/tree/master/fxgl-ecs) module to handle entities.
-The main difference between a standard `ECS` model and `fxgl-ecs` is how the `System` is implemented.
+The main difference between a standard `ECS` model and FXGL ECS is how the `System` is implemented.
 In FXGL we call it `Control`.
 A `System` works on a group of entities, while `Control` is associated with an individual entity.
 Nevertheless, both define entity behavior.
@@ -59,6 +58,13 @@ entity.getComponentOptional(ColorComponent.class).ifPresent(color -> {
 
 In addition, this approach isolates each component.
 This means we can attach it to _any_ entity and modify it on its own.
+
+Note that it is preferred to add any components that you know an entity is going to possess during entity creation.
+Then you can enable / disable components as necessary.
+For example, `CollidableComponent` signifies that an entity can collide with something.
+Say we don't want our entity to be collidable when created.
+Instead of adding the component when the entity becomes collidable, it is easier to add the component at creation and disable it.
+By doing so we avoid using `getComponentOptional()` and use `getComponent()`.
 
 ## Control
 
@@ -133,6 +139,8 @@ The user will then be able to move the player entity via its control.
 The check for required components happens during control addition, so it is important to ensure that all required components are added first.
 This is again similar to how a class is designed.
 We first add fields and only then methods that work on those fields.
+
+As with components, you can attach a control and disable it if you don't need it straight away but will need it at some later point.
 
 ## Action
 
