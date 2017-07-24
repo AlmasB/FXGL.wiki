@@ -1,11 +1,9 @@
-Welcome to the FXGL wiki!
-Click on any link to get started.
-
 1. [[Introduction]]
-1. Getting Started
+1. **Getting Started**
     * [[Get FXGL (Maven, Gradle, Uber)]]
     * [[Basic Game Example]]
-1. [[Core Features]]
+1. **Basics**
+    * [[Core Features]]
     * [[Directory Structure]]
     * [[Entity Component System]]
     * [[Input]]
@@ -16,7 +14,7 @@ Click on any link to get started.
     * [[Game Scene]]
     * [[Timer Actions]]
     * [[Math Functions]]
-1. [[Advanced Features]]
+1. **Advanced**
     * [[Typical FXGL Game Architecture]]
     * [[Events and Communication]]
     * [[Annotations Metaprogramming]]
@@ -28,7 +26,7 @@ Click on any link to get started.
     * [[Cutscenes]]
     * [[Level Parsing]]
     * [[Writing GC-friendly Code]]
-1. Misc
+1. **Misc**
     * [[Exception Handling]]
 1. [[Code Snippets]]
 1. [[Sample Projects]]
