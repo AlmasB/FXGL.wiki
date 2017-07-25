@@ -28,6 +28,8 @@
     * [[Writing GC-friendly Code]]
 1. **Misc**
     * [[Exception Handling]]
+1. **Translations**
+    * [[Russian]]
 1. [[Code Snippets]]
 1. [[Sample Projects]]
 1. [[Known Issues]]
