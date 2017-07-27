@@ -1,10 +1,10 @@
 Page author: [Konstantin Haupt](https://github.com/hauptDev)
 
-##Was ist FXGL?
+## Was ist FXGL?
 
 FXGL (FX Game Library) ist ein auf JavaFX 8 basierendes Framework für die 2D-Spieleentwicklung.
 
-##Wo kann FXGL eingesetzt werden? 
+## Wo kann FXGL eingesetzt werden? 
 
 Das Ziel von FXGL ist, ohne zusätzlichen Aufwand, Werkzeuge und Techniken für die Spieleentwicklung in JavaFX bereitzustellen. 
 Füge FXGL einfach deinem Projekt als Bibliothek hinzu und du bist startklar. FXGL braucht keine zusätzlichen nativen Bibliotheken.
@@ -12,7 +12,7 @@ Also kannst du jede Kombination von IDE und OS benutzen. Daher eignet sich FXGL 
 Es ist außerdem robust genug, um einige kommerzielle Projekte zu unterstützen. Es ist MIT lizensiert, also bist du frei, alles zu tun,
 was du mit dem Code oder Framework tun willst. 
 
-##Was ist die Philosophie hinter FXGL?
+## Was ist die Philosophie hinter FXGL?
 
 FXGL bemüht sich schlicht und einfach benutzbar zu sein, während es Zugang zu einer Reihe von realen Techniken der
 Spieleentwicklung anbietet. Beachte, dass das Framework nicht dazu gedacht ist, mit libGDX oder irgendeiner anderen Bibliothek
@@ -32,11 +32,11 @@ Die folgenden Bücher/Quellen spielen ebenso eine einflussreiche Rolle in der FX
 * [Game Development Tuts+](https://gamedevelopment.tutsplus.com/)
 * Clean Code by Robert C. Martin <sub>***ISBN-13:*** 978-0132350884</sub>
 
-##Wie kann ich starten?
+## Wie kann ich starten?
 
-[FXGL holen (Maven, Gradle, Uber)](Get FXGL (Maven, Gradle, Uber))
+[FXGL holen (Maven, Gradle, Uber)](https://github.com/AlmasB/FXGL/wiki/Get-FXGL-%28Maven%2C-Gradle%2C-Uber%29)
 
-##Mehr Übersetzung gewünscht?
+## Mehr Übersetzung gewünscht?
 
 Lass es uns wissen, wenn du weitere Wiki-Seiten, Tutorials und Beispiele übersetzt haben möchtest.
 Wenn du möchtest, kannst du diese auch selbst bereitstellen oder dich anderweitig an dem Projekt
