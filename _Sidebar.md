@@ -30,6 +30,7 @@
     * [[Exception Handling]]
 1. **Translations**
     * [[Russian]]
+    * [[German]]
 1. [[Code Snippets]]
 1. [[Sample Projects]]
 1. [[Known Issues]]
