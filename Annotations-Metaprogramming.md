@@ -1,3 +1,5 @@
+For the annotation processor to work properly the package name must be present and it must not contain uppercase letters.
+
 ### `@AddCollisionHandler`
 
 Classes annotated with `@AddCollisionHandler` are automatically registered as collision handlers.
