@@ -35,5 +35,5 @@
 1. [[Sample Projects]]
 1. [[Known Issues]]
 1. [[FAQ]]
-1. [[Contribution]]
+1. [Contribution](https://github.com/AlmasB/FXGL/blob/master/CONTRIBUTING.md)
 1. [[Contact]]
