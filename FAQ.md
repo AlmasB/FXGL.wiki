@@ -15,6 +15,13 @@ A: No. You do not need any environment variables or native libraries. You can al
 ### Q: There are libraries like LibGDX, JMonkey, why use FXGL?
 A: If you are serious about game development I would suggest that you use LibGDX or JMonkey as they will provide you with better support both in terms of tools and performance. FXGL was not meant to compete with any other existing game library. It started off as a collection of code snippets to help me run JavaFX tutorials on YouTube, so that I don't type the same code across tutorials. As the codebase grew I decided to make a library out of it and share with everyone who is interested in learning JavaFX and/or game development.
 
+### Q: Will FXGL support mobile / web?
+A: FXGL, from its core to its shell, uses various JavaFX features and its programming model.
+This allows FXGL to seamlessly integrate into the JavaFX platform.
+However, such approach does have drawbacks.
+For example, we can't abstract away the core / framework and provide a different (non-JavaFX) back-end.
+Hence, supporting platforms that don't natively provide a JavaFX back-end is not trivial.
+
 ### Q: What can I do with FXGL?
 A: You can build a variet of 2D and UI based games. I think you should be able to rewrite most of existing 2D games, but it also depends on the complexity of the game itself. In addition, as FXGL is a superset of JavaFX, you can do everything you could previously do in JavaFX, but hopefully easier and/or faster.
 
