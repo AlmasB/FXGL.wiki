@@ -9,6 +9,10 @@ Works with ![fxgl](https://img.shields.io/badge/fxgl-0.3.8+-blue.svg)
 2. Add an image to the game UI.
 3. Play a sound when pixels moved is divisible by 100.
 
+By end of this tutorial you will have:
+
+<img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/fxgl_tut2.jpg" width="600" height="600" />
+
 ## Preparation
 
 Using the previous tutorial's project, create the `assets` directory in:
