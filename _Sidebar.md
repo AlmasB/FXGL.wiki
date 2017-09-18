@@ -2,6 +2,7 @@
 1. **Getting Started**
     * [[Get FXGL (Maven, Gradle, Uber)]]
     * [[Basic Game Example]]
+    * [[Adding Images and Sounds]]
 1. **Basics**
     * [[Core Features]]
     * [[Directory Structure]]
