@@ -292,8 +292,7 @@ After that the UI text will show how many pixels the player has moved automatica
 You now have a basic FXGL game.
 Hopefully you've had fun.
 Here's the [link](https://github.com/AlmasB/FXGL/blob/master/fxgl-samples/src/main/java/tutorial/BasicGameApp.java) to the full source code of this tutorial.
-Enjoy!
 
 Want some more?
-Follow a more complex video [tutorial](https://www.youtube.com/watch?v=yrRfma4a_7U).
-Explore [[Core Features]], or experiment with pre-made [games](https://github.com/AlmasB/FXGLGames).
+Follow [[Adding Images and Sounds]], a quick tutorial that builds on this one.
+Enjoy!
