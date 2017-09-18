@@ -3,8 +3,8 @@ If you prefer a video tutorial, please click [here](https://www.youtube.com/watc
 The video tutorial is slightly more complex, but it covers similar concepts.
 
 In this tutorial we will create a very basic game.
-I assume that you have completed [[Downloading FXGL]] and have a Java project in your IDE with access to the latest version of FXGL.
-If you get lost at any point, there's a link at the end of the page to the full source code.
+I assume that you have completed [Get FXGL](https://github.com/AlmasB/FXGL/wiki/Get-FXGL-%28Maven%2C-Gradle%2C-Uber%29) and have a Java project in your IDE with access to the latest version of FXGL.
+If you get lost at any point, you can follow the full [source code](https://github.com/AlmasB/FXGL/blob/master/fxgl-samples/src/main/java/tutorial/BasicGameApp.java) of this tutorial.
 
 ## Game Requirements
 First, let's define some requirements for our simple game:
@@ -16,7 +16,7 @@ First, let's define some requirements for our simple game:
 5. When the player moves, the UI text updates to show how many pixels the player has moved during his lifetime.
 
 At the end of this tutorial you should have something like this:
-![Screenshot](https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/tutorials/basic_game_example.jpg)
+<img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/tutorials/basic_game_example.jpg" width="600" height="600" />
 
 Although it may not look like a game, it will help you understand the basic features of FXGL.
 After you have finished this tutorial, you can build a variety of simple games.
