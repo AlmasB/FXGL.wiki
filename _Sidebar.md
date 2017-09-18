@@ -1,9 +1,9 @@
 1. [[Introduction]]
-1. **Getting Started**
+1. **Getting Started Tutorials**
     * [[Get FXGL (Maven, Gradle, Uber)]]
     * [[Basic Game Example]]
     * [[Adding Images and Sounds]]
-1. **Basics**
+1. **Documentation (Basics)**
     * [[Core Features]]
     * [[Directory Structure]]
     * [[Entity Component System]]
@@ -15,7 +15,7 @@
     * [[Game Scene]]
     * [[Timer Actions]]
     * [[Math Functions]]
-1. **Advanced**
+1. **Documentation (Advanced)**
     * [[Typical FXGL Game Architecture]]
     * [[Events and Communication]]
     * [[Annotations Metaprogramming]]
