@@ -1,8 +1,9 @@
 1. [[Introduction]]
-1. **Getting Started**
+1. **Getting Started Tutorials**
     * [[Get FXGL (Maven, Gradle, Uber)]]
     * [[Basic Game Example]]
-1. **Basics**
+    * [[Adding Images and Sounds]]
+1. **Documentation (Basics)**
     * [[Core Features]]
     * [[Directory Structure]]
     * [[Entity Component System]]
@@ -14,7 +15,7 @@
     * [[Game Scene]]
     * [[Timer Actions]]
     * [[Math Functions]]
-1. **Advanced**
+1. **Documentation (Advanced)**
     * [[Typical FXGL Game Architecture]]
     * [[Events and Communication]]
     * [[Annotations Metaprogramming]]
@@ -35,5 +36,5 @@
 1. [[Sample Projects]]
 1. [[Known Issues]]
 1. [[FAQ]]
-1. [[Contribution]]
+1. [Contribution](https://github.com/AlmasB/FXGL/blob/master/CONTRIBUTING.md)
 1. [[Contact]]
