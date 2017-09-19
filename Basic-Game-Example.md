@@ -1,4 +1,3 @@
-This tutorial works with FXGL `0.3.0+`.
 If you prefer a video tutorial, please click [here](https://www.youtube.com/watch?v=yrRfma4a_7U).
 The video tutorial is slightly more complex, but it covers similar concepts.
 
@@ -7,6 +6,9 @@ I assume that you have completed [Get FXGL](https://github.com/AlmasB/FXGL/wiki/
 If you get lost at any point, you can follow the full [source code](https://github.com/AlmasB/FXGL/blob/master/fxgl-samples/src/main/java/tutorial/BasicGameApp.java) of this tutorial.
 
 ## Game Requirements
+
+Works with ![fxgl](https://img.shields.io/badge/fxgl-0.3.8+-blue.svg)
+
 First, let's define some requirements for our simple game:
 
 1. A 600x600 window.
@@ -31,7 +33,7 @@ At this point having "src" as the main source directory is sufficient.
 
 I'm going to use "**com.myname.mygame**" as the package name, where **myname** can optionally be replaced with your username and **mygame** with the game name.
 
-1. Create package "**com.myname.mygame**" in your IDE. (Note `0.3.0-0.3.1` have a bug where if you don't have a package, FXGL crashes).
+1. Create package "**com.myname.mygame**" in your IDE.
 2. Create a Java class with the name **BasicGameApp** in that package.
 
 It is common to append "App" to the class where your `main()` is.
@@ -42,8 +44,8 @@ To make your next steps a lot easier I suggest that you open your `BasicGameApp`
 import com.almasb.fxgl.app.GameApplication;
 import com.almasb.fxgl.entity.Entities;
 import com.almasb.fxgl.entity.GameEntity;
+import com.almasb.fxgl.input.Input;
 import com.almasb.fxgl.input.UserAction;
-import com.almasb.fxgl.service.Input;
 import com.almasb.fxgl.settings.GameSettings;
 import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
