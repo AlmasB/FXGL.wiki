@@ -3,6 +3,7 @@
     * [[Get FXGL (Maven, Gradle, Uber)]]
     * [[Basic Game Example]]
     * [[Adding Images and Sounds]]
+    * [[Timer Actions]]
 1. **Documentation (Basics)**
     * [[Core Features]]
     * [[Directory Structure]]
@@ -13,7 +14,6 @@
     * [[Game World]]
     * [[Physics World]]
     * [[Game Scene]]
-    * [[Timer Actions]]
     * [[Math Functions]]
 1. **Documentation (Advanced)**
     * [[Typical FXGL Game Architecture]]
