@@ -5,11 +5,12 @@ A reference to `GameState` can be obtained as follows:
 GameState state = getGameState();
 ```
 
-There are four types of supported values:
+There are five types of used values:
 * `boolean`
 * `int`
 * `double`
 * `String`
+* `Object` (anything not from above falls under this category)
 
 Each value has a name associated with it.
 A raw value can be accessed by:
