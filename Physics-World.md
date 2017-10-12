@@ -30,7 +30,7 @@ Say you want to move a physics supported entity.
 You can do that as follows:
 
 ```java
-PhysicsComponent physics = entity.getComponentUnsafe(PhysicsComponent.class);
+PhysicsComponent physics = entity.getComponent(PhysicsComponent.class);
 physics.setLinearVelocity(10, 0);
 ```
 
