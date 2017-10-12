@@ -25,6 +25,7 @@ FXGL draws inspiration from the following game engines:
 * [X-Ray](https://github.com/OpenXRay/xray-16)
 * [OpenJK](https://github.com/JACoders/OpenJK)
 * [Duality](https://github.com/AdamsLair/duality)
+* [Phaser](https://github.com/photonstorm/phaser)
 
 The following books / resources also play an influential role in the FXGL development:
 
