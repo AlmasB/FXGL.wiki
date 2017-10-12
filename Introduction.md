@@ -1,6 +1,6 @@
 ## FXGL
 
-FXGL (FX Game Library) is a 2D game development framework based on JavaFX 8.
+FXGL (FX Game Library) is a 2D game development framework based on JavaFX 9.
 
 ## Use Case
 
