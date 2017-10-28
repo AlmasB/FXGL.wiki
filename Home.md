@@ -3,6 +3,7 @@
     * [[Get FXGL (Maven, Gradle, Uber)]]
     * [[Basic Game Example]]
     * [[Adding Images and Sounds]]
+    * [[Adding Collisions]]
 1. **Documentation (Basics)**
     * [[Core Features]]
     * [[Directory Structure]]
