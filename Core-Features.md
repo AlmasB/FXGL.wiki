@@ -13,7 +13,7 @@
 * Customizable UI elements (Dialogs, Bars, Buttons, etc)<br/><img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/progress_bar.jpg" width="512" /><br/><img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/profile.jpg" width="512" />
 * Customizable Global CSS for menus / UI elements
 * Voronoi Tessellation
-* Post-render Effects
+* Post-render Effects<br/><img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/fxgl_color.jpg" width="512" />
 
 ### Application Framework
 
