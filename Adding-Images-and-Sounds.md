@@ -24,6 +24,7 @@ Using the previous tutorial's project, create the `assets` directory in:
 
 Create `textures` and `sounds` directories in `assets`.
 I will use this [image](https://github.com/AlmasB/FXGL/blob/master/fxgl-samples/src/main/resources/assets/textures/brick.png) and this [sound](https://github.com/AlmasB/FXGL/blob/master/fxgl-samples/src/main/resources/assets/sounds/drop.wav).
+To download, click on the link and then click "Download".
 You can use your own or download these ones.
 Then place the image and the sound you want to use in your game in `textures` and `sounds` respectively.
 
