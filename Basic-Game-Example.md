@@ -1,13 +1,10 @@
-If you prefer a video tutorial, please click [here](https://www.youtube.com/watch?v=yrRfma4a_7U).
-The video tutorial is slightly more complex, but it covers similar concepts.
-
 In this tutorial we will create a very basic game.
 I assume that you have completed [Get FXGL](https://github.com/AlmasB/FXGL/wiki/Get-FXGL-%28Maven%2C-Gradle%2C-Uber%29) and have a Java project in your IDE with access to the latest version of FXGL.
 If you get lost at any point, you can follow the full [source code](https://github.com/AlmasB/FXGL/blob/master/fxgl-samples/src/main/java/tutorial/BasicGameApp.java) of this tutorial.
 
 ## Game Requirements
 
-Works with ![fxgl](https://img.shields.io/badge/fxgl-0.3.8+-blue.svg)
+Works with ![fxgl](https://img.shields.io/badge/fxgl-0.4.0+-blue.svg)
 
 First, let's define some requirements for our simple game:
 
@@ -43,7 +40,7 @@ To make your next steps a lot easier I suggest that you open your `BasicGameApp`
 ```java
 import com.almasb.fxgl.app.GameApplication;
 import com.almasb.fxgl.entity.Entities;
-import com.almasb.fxgl.entity.GameEntity;
+import com.almasb.fxgl.entity.Entity;
 import com.almasb.fxgl.input.Input;
 import com.almasb.fxgl.input.UserAction;
 import com.almasb.fxgl.settings.GameSettings;
@@ -92,16 +89,11 @@ protected void initSettings(GameSettings settings) {
     settings.setHeight(600);
     settings.setTitle("Basic Game App");
     settings.setVersion("0.1");
-    settings.setProfilingEnabled(false);  // turn off fps
-    settings.setCloseConfirmation(false); // turn off exit dialog
-    settings.setIntroEnabled(false);      // turn off intro
-    settings.setMenuEnabled(false);       // turn off menus
 }
 ```
 
 As you can see, all the settings are changed within `initSettings()`.
 Once they are set, the settings cannot be changed during runtime.
-Since this is supposed to be a very basic game, we are going to turn off intro, menus and a few other things.
 You can now click "run" in your IDE, which should start the game with a 600x600 window and "Basic Game App" as a title.
 
 We now achieved our requirement 1. Was easy, right?
@@ -113,7 +105,7 @@ We are going to do this in `initGame()`.
 In short, this is where you set up all the stuff that needs to be ready before the game starts.
 
 ```java
-private GameEntity player;
+private Entity player;
 
 @Override
 protected void initGame() {
@@ -128,7 +120,7 @@ protected void initGame() {
 
 If you are not familiar with fluent API, then this is a lot to take in one go.
 So we'll start slowly.
-There is an instance level field named `player` of type `GameEntity`.
+There is an instance level field named `player` of type `Entity`.
 A game entity is basically a game object.
 This is everything you need to know about it for now.
 `Entities` class contains a collection of static methods to simplify dealing with entities.
@@ -159,7 +151,7 @@ We put the input handling code in `initInput()`.
 ```java
 @Override
 protected void initInput() {
-    Input input = getInput(); // get input service
+    Input input = getInput();
 
     input.addAction(new UserAction("Move Right") {
         @Override
@@ -171,10 +163,10 @@ protected void initInput() {
 ```
 
 Let's go through this snippet line by line.
-We first get the input service.
+We first get the input object.
 Then we add an action, followed by a key code.
 Again, if you've used JavaFX before then you'll know that these are exactly the same key codes used in event handlers.
-We are basically saying: when 'D' is pressed, do the action I've created.
+We are basically saying: when 'D' is pressed, do the action we've created.
 Now let's look at the action itself.
 When we create an action, we also give it a name - "Move Right".
 It is important, as this is fed directly to the controls and menu systems where the user can change them anytime.
@@ -193,7 +185,7 @@ You can probably guess what the rest of the input code will look like, but just 
 ```java
 @Override
 protected void initInput() {
-    Input input = getInput(); // get input service
+    Input input = getInput();
 
     input.addAction(new UserAction("Move Right") {
         @Override
