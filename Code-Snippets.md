@@ -12,10 +12,7 @@ getGameScene().addGameView(bg);
 ## Looping background music
 
 ```java
-Music music = FXGL.getAssetLoader().loadMusic("music.mp3");
-music.setCycleCount(Integer.MAX_VALUE);
-
-FXGL.getAudioPlayer().playMusic(music);
+FXGL.getAudioPlayer().loopBGM("music.mp3");
 ```
 
 ## Passing references around in your game
