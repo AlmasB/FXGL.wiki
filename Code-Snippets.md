@@ -50,10 +50,8 @@ e.setOnNotActive(() -> ...);
 An entity view is a JavaFX node and that's everything you need to know to get going.
 ```java
 Entity e = ...
-e.getComponentOptional(MainViewComponent.class).ifPresent(viewComponent -> {
-    EntityView view = viewComponent.getView();
-    view.setOnMouseClicked(e -> ...);
-});
+EntityView view = e.getView();
+view.setOnMouseClicked(e -> ...);
 ```
 
 ## Rebinding system actions
