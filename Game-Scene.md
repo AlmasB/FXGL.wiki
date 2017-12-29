@@ -98,3 +98,35 @@ The graphics context is placed on top of all elements present in the game view.
 Therefore, anything you draw with it will be drawn on top of existing game views.
 
 **Note:** you should use `GraphicsContext` only if your game requires more performance and / or you have many entities to display, otherwise use the scene graph.
+
+## Viewport
+
+Viewport in FXGL takes on the responsibility of a camera.
+You can obtain the reference to the viewport as follows:
+
+```
+Viewport viewport = getGameScene().getViewport();
+```
+
+You can change the `x` and `y` values of the viewport manually by calling:
+
+```
+viewport.setX(...);
+viewport.setY(...);
+```
+
+One of the most useful functions is to bind the viewport to follow an entity:
+
+```
+Entity player = ...;
+
+// distX and distY is how far the viewport origin should be from the entity
+viewport.bindToEntity(player, distX, distY);
+```
+
+As the viewport follows the player, it may go off the level bounds.
+You can set the bounds to how far the viewport can "wander off":
+
+```
+viewport.setBounds(minX, minY, maxX, maxY);
+```
