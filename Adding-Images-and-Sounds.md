@@ -76,32 +76,24 @@ Almost done 😃
 
 ## Feature 3 (Sound)
 
-We want to play a sound but we want to do it when the number of pixels moved by the player is divisible by 100.
-You know, just to keep things interesting.
-We _could_ do it the old school way and keep checking how far the player's travelled in the update loop.
-However, the modern approach, which is listening for the changes, is much neater.
-In `initGame()` we can do:
+We want to play a sound.
+We can do that by calling `getAudioPlayer().playSound("drop.wav")`.
+To keep things interesting in `initInput()` we can add:
 
 ```java
-getGameState().<Integer>addListener("pixelsMoved", (prev, now) -> {
-    // code here gets called whenever "pixelsMoved" global variable changes
-});
-```
-
-You can listen for changes in any global variable.
-Better still you also get the previous value in your callback (as can be seen above).
-Right, the final piece of the puzzle is:
-
-```java
-getGameState().<Integer>addListener("pixelsMoved", (prev, now) -> {
-    if (now % 100 == 0) {
+input.addAction(new UserAction("Play Sound") {
+    @Override
+    protected void onActionBegin() {
         getAudioPlayer().playSound("drop.wav");
     }
-});
+}, KeyCode.F);      
 ```
 
-As discussed, we check if current value of `pixelsMoved` (accessed via `now`) is divisible by 100.
-If it is, then play the sound file, which in my case is called `drop.wav`.
+You should be able to guess what it does.
+When `F` is pressed the sound will be played.
+Note the `onActionBegin` as opposed to `onAction`.
+The former means to execute the action only once, in the same frame when the key is pressed.
+
 We could, as with `Texture`, call `getAssetLoader().loadSound("drop.wav")`, apply some settings and then play it.
 However, if you just want to play a sound once with default settings, then `getAudioPlayer().playSound("drop.wav")` is much more concise.
 
