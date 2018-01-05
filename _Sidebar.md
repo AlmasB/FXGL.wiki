@@ -4,6 +4,7 @@
     * [[Basic Game Example]]
     * [[Adding Images and Sounds]]
     * [[Adding Collisions]]
+    * [[Adding Sprite Animations]]
 1. **Documentation (Basics)**
     * [[Core Features]]
     * [[Directory Structure]]
