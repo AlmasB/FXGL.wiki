@@ -60,6 +60,16 @@ Although most of the scene and game view will consist of entities, it is possibl
 
 ```java
 Node node = ...
+
+// you can position the node using layout or translate methods (as you normally would in JavaFX)
+node.setLayoutX(100);
+node.setLayoutY(100);
+
+// OR
+
+node.setTranslateX(100);
+node.setTranslateY(100);
+
 EntityView view = new EntityView(node);
 
 getGameScene().addGameView(view);
@@ -75,6 +85,8 @@ To add a node into the UI layer you call a method similar to above:
 
 ```java
 Node node = ...
+
+// again, position the node using setLayout / setTranslate methods
 
 getGameScene().addUINode(node);
 ```
