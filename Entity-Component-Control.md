@@ -1,15 +1,6 @@
-If you are unfamiliar with the term `ECS`, have a look at [this](https://en.wikipedia.org/wiki/Entity_component_system) first.
-Just don't forget to come back 😄.
-
-The main difference between a standard `ECS` model and FXGL ECS is how the `System` is implemented.
-In FXGL we call it `Control`.
-A `System` works on a group of entities, while `Control` is associated with an individual entity.
-Nevertheless, both define entity behavior.
-
 ## Entity
 
 Any game object that you can think of (player, coin, power-up, wall, dirt, particle, weapon, etc.) is an entity.
-Similar to how any (non-primitive) type in Java is a subclass of `Object`, your game objects will be instances of `Entity` or more specialized `GameEntity`.
 By itself an entity is nothing but a generic object.
 Components and controls allow us to shape that entity to be anything we like.
 
@@ -70,7 +61,7 @@ By doing so we avoid using `getComponentOptional()` and use `getComponent()`.
 
 We talked about how adding a component is like adding a field.
 Well, adding a control is similar to adding a method.
-Controls allow us to make an entity do something.
+Controls allow us to make an entity do something, essentially defining entity behavior.
 Usually this is done via a control modifying some component.
 Let's say we want an entity to be a lift, so that it can carry the player to the top of a mountain.
 
