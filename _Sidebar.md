@@ -8,7 +8,7 @@
 1. **Documentation (Basics)**
     * [[Core Features]]
     * [[Directory Structure]]
-    * [[Entity Component System]]
+    * [[Entity Component Control]]
     * [[Input]]
     * [[Assets]]
     * [[Game State]]
