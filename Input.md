@@ -86,6 +86,9 @@ public void hitEnd() {
 
 As you can see the rest is very similar to what we've already used with UserAction. In order for input bindings to work properly, methods must be `public void` and must not take any arguments. The name of the method is irrelevant, but the annotation's `name` field must be exactly the same as the action name you used when registering an input mapping. In this case it's "Hit". Finally the action type marks the method for execution at a specific state: when action begun, during or when ended.
 
+By default, only the App instance is searched for these annotations.
+You can call `input.scanForUserActions()` and pass an instance of any other class to search that instance for the mentioned annotations.
+
 ## Querying Keyboard/Mouse State
 
 Sometimes it is not convenient to use callbacks: maybe because you don't have access to them, or maybe the code needs to be executed some place else. In those cases you can query various details directly. For example, you can ask the input service whether a key or a mouse button is held (being pressed) at this moment in time:
