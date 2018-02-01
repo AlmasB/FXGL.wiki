@@ -50,3 +50,13 @@ It shows the basic code you are likely to need in your physics based games.
 FXGL comes with its own collision detection and reporting mechanism.
 It is not the most performant detection but it should be sufficient for most use cases.
 The API is easy to work with and provides means of identifying when the collision started, when the collision ended and whether the collision is still happening.
+
+## Repositioning an Entity with Physics
+
+When an entity has a physics component, it is a part of the physics world.
+Hence, we cannot use `setPosition` to changes the entity's position.
+Instead, we can use:
+
+```
+entity.getControl(PhysicsControl.class).reposition(...);
+```
