@@ -3,7 +3,7 @@
 The following formats are supported by FXGL:
 
 * `.tmx`, `.json` - Tiled Map Editor
-* `.txt` - 2d grid of data, where each symbol is mapped to an entity
+* `.txt` - 2d grid of data, where each character (symbol) is mapped to an entity
 
 ## Tiled Map Editor
 
