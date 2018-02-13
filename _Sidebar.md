@@ -27,7 +27,7 @@
     * [[Adding AI]]
     * [[Scripting in JS]]
     * [[Cutscenes]]
-    * [[Level Parsing]]
+    * [[Building Levels]]
     * [[Writing GC-friendly Code]]
 1. **Misc**
     * [[Exception Handling]]
