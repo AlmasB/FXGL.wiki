@@ -1,4 +1,48 @@
-Currently there is only one supported level format - `.txt`. The corresponding parser is `TextLevelParser`. There are two ways to set up level parsing. The recommended approach is to create an entity factory class. If you are developing a game called RocketPower, then `RocketPowerFactory` is the recommended name for that class.
+## Formats
+
+The following formats are supported by FXGL:
+
+* `.tmx`, `.json` - Tiled Map Editor
+* `.txt` - 2d grid of data, where each symbol is mapped to an entity
+
+## Tiled Map Editor
+
+A video tutorial is available on [YouTube](https://www.youtube.com/watch?v=37wfF9GW1vQ).
+
+The editor can downloaded for free from [here](http://www.mapeditor.org/).
+Supported version: `1.1.2` (both `.tmx` and `.json`).
+Note: make sure to "embed tilesets" into maps.
+Given a `.json` file, say `mario1.json` from Tiled Map Editor, you can parse it as follows:
+
+```java
+getGameWorld().setLevelFromMap("mario1.json");
+
+// OR
+
+getGameWorld().setLevelFromMap("mario1.tmx");
+```
+
+The objects from the file will be parsed using their type.
+The parser will expect an `EntityFactory` with `@Spawns` annotation for each of the object types.
+So, if you have an object with type `Platform` in your `mario1.json`, then the factory's
+
+```java
+@Spawns("Platform")
+public Entity newPlatform(SpawnData data) {
+    return ...
+}
+```
+
+will be called.
+
+
+
+## Text Format
+
+The corresponding parser is `TextLevelParser`.
+There are two ways to set up level parsing.
+The recommended approach is to create an entity factory class.
+If you are developing a game called RocketPower, then `RocketPowerFactory` is the recommended name for that class.
 
 ```java
 public class RocketPowerFactory implements EntityFactory {
@@ -6,7 +50,8 @@ public class RocketPowerFactory implements EntityFactory {
 }
 ```
 
-Generally, this is going to be the only class responsible for creating entities in your game. Now, imagine you have a level file called `level1.txt`, where you have a bunch of characters that represent level data. Say you use `P` for platforms. Let's create a method in the class above that will take care of platform creation.
+Generally, this is going to be the only class responsible for creating entities in your game.
+Now, imagine you have a level file called `level1.txt`, where you have a bunch of characters that represent level data. Say you use `P` for platforms. Let's create a method in the class above that will take care of platform creation.
 
 ```java
 @SpawnSymbol('P')
@@ -57,27 +102,3 @@ Finally, we can spawn a new platform any time we want by calling:
 ```java
 getGameWorld().spawn("Platform", x, y);
 ```
-
-## Tiled Map Editor Support
-
-The editor can downloaded for free from [here](http://www.mapeditor.org/).
-Supported version: `1.0.1`.
-Note: make sure to "embed tilesets" into maps.
-Given a `.json` file, say `mario1.json` from Tiled Map Editor, you can parse it as follows:
-
-```java
-getGameWorld().setLevelFromMap("mario1.json");
-```
-
-The objects from the file will be parsed using their type.
-The parser will expect an `EntityFactory` with `@Spawns` annotation for each of the object types.
-So, if you have an object with type `Platform` in your `mario1.json`, then the factory's
-
-```java
-@Spawns("Platform")
-public Entity newPlatform(SpawnData data) {
-    return ...
-}
-```
-
-will be called.
