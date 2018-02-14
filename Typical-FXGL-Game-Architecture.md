@@ -23,4 +23,28 @@ To be consistent, you can name your factory `MyGameNameFactory`.
 
 ## Game Config
 
-TODO
+Game config is a file `config.kv` that contains values that affect the game / gameplay.
+For example, the config may contain values of type `int`, `double`, `boolean` and `String`:
+
+```
+maxEnemies = 50
+bulletSpeed = 1.5
+spawnPowerups = true
+defaultName = some string text here
+```
+You will then need to create a data structure class as follows:
+
+```
+@SetGameConfig
+class Config {
+    private int maxEnemies;
+
+    public int getMaxEnemies() {
+        return maxEnemies;
+    }
+
+    ...
+}
+```
+
+Finally, you can access your data object (with all the fields appropriately populated) by calling `FXGL.getGameConfig()`.
