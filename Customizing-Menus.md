@@ -1,40 +1,40 @@
-## Providing own menu implementations
+## Custom Menus
 
-```java
-    protected void initSettings(GameSettings settings) {
-        settings.setWidth(800);
-        settings.setHeight(600);
-        settings.setTitle("MenuStyleSample");
-        settings.setVersion("0.1");
-        settings.setFullScreen(false);
-        settings.setIntroEnabled(false);
-        settings.setMenuEnabled(true);
-        settings.setProfilingEnabled(true);
-        settings.setApplicationMode(ApplicationMode.DEVELOPER);
+FXGL uses the factory pattern to deal with menu objects.
+To provide your own menu implementation, there are two things of note:
 
-        settings.addServiceType(new ServiceType<SceneFactory>() {
-            @Override
-            public Class<SceneFactory> service() {
-                return SceneFactory.class;
-            }
+1. Create your menu class that extends `FXGLMenu`
+2. Create your factory class that extend `SceneFactory`
 
-            @Override
-            public Class<? extends SceneFactory> serviceProvider() {
-                return MySceneFactory.class;
-            }
-        });
+### Menu class
+
+See [FXGLDefaultMenu](https://github.com/AlmasB/FXGL/blob/master/fxgl/src/main/java/com/almasb/fxgl/scene/menu/FXGLDefaultMenu.java) for sample code.
+
+```
+public class MyMenu extends FXGLMenu {
+    public MyMenu (GameApplication app, MenuType type) {
+        super(app, type);
+
+        // code to customize the view of your menu
     }
+}
+```
 
-    public static class MySceneFactory extends SceneFactory {
+### Factory class
+
+See [this](https://github.com/AlmasB/FXGL/blob/master/fxgl-samples/src/main/java/s05uimenus/CustomMenuBackgroundSample.java) for sample code.
+
+```
+public class MySceneFactory extends SceneFactory {
 
         @Override
-        public FXGLMenu newMainMenu(@NotNull GameApplication app) {
-            return new GTAVMenu(app, MenuType.MAIN_MENU);
+        public FXGLMenu newMainMenu(GameApplication app) {
+            return ...
         }
 
         @Override
-        public FXGLMenu newGameMenu(@NotNull GameApplication app) {
-            return new GTAVMenu(app, MenuType.GAME_MENU);
+        public FXGLMenu newGameMenu(GameApplication app) {
+            return ...
         }
-    }
+}
 ```
