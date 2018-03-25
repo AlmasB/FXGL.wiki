@@ -6,7 +6,6 @@
     * [[Adding Collisions]]
     * [[Adding Sprite Animations]]
 1. **Documentation (Basics)**
-    * [[Core Features]]
     * [[Directory Structure]]
     * [[Game Architecture and Workflow]]
     * [[Entity Component Control]]
@@ -19,6 +18,7 @@
     * [[Timer Actions]]
     * [[Math Functions]]
 1. **Documentation (Advanced)**
+    * [[Core Features]]
     * [[Events and Communication]]
     * [[Annotations Metaprogramming]]
     * [[Achievements and Notifications]]
