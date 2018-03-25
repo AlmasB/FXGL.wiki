@@ -29,13 +29,11 @@
     * [[Cutscenes]]
     * [[Building Levels]]
     * [[Writing GC-friendly Code]]
-1. **Translations**
-    * [[Russian]]
-    * [[German]]
 1. **Misc**
     * [[Code Snippets]]
     * [[Sample Projects]]
     * [[Known Issues]]
     * [[FAQ]]
+    * [[Translations]]
     * [Contribution](https://github.com/AlmasB/FXGL/blob/master/CONTRIBUTING.md)
     * [Contact](https://github.com/AlmasB/FXGL#contact)
