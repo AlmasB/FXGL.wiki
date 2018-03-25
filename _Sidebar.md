@@ -37,4 +37,4 @@
 1. [[Known Issues]]
 1. [[FAQ]]
 1. [Contribution](https://github.com/AlmasB/FXGL/blob/master/CONTRIBUTING.md)
-1. [[Contact]]
+1. [Contact](https://github.com/AlmasB/FXGL#contact)
