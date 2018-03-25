@@ -29,8 +29,6 @@
     * [[Cutscenes]]
     * [[Building Levels]]
     * [[Writing GC-friendly Code]]
-1. **Misc**
-    * [[Exception Handling]]
 1. **Translations**
     * [[Russian]]
     * [[German]]
