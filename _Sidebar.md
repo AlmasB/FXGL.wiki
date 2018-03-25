@@ -32,9 +32,10 @@
 1. **Translations**
     * [[Russian]]
     * [[German]]
-1. [[Code Snippets]]
-1. [[Sample Projects]]
-1. [[Known Issues]]
-1. [[FAQ]]
-1. [Contribution](https://github.com/AlmasB/FXGL/blob/master/CONTRIBUTING.md)
-1. [Contact](https://github.com/AlmasB/FXGL#contact)
+1. **Misc**
+    * [[Code Snippets]]
+    * [[Sample Projects]]
+    * [[Known Issues]]
+    * [[FAQ]]
+    * [Contribution](https://github.com/AlmasB/FXGL/blob/master/CONTRIBUTING.md)
+    * [Contact](https://github.com/AlmasB/FXGL#contact)
