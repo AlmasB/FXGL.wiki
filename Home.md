@@ -6,8 +6,8 @@
     * [[Adding Collisions]]
     * [[Adding Sprite Animations]]
 1. **Documentation (Basics)**
-    * [[Core Features]]
     * [[Directory Structure]]
+    * [[Game Architecture and Workflow]]
     * [[Entity Component Control]]
     * [[Input]]
     * [[Assets]]
@@ -18,7 +18,7 @@
     * [[Timer Actions]]
     * [[Math Functions]]
 1. **Documentation (Advanced)**
-    * [[Typical FXGL Game Architecture]]
+    * [[Core Features]]
     * [[Events and Communication]]
     * [[Annotations Metaprogramming]]
     * [[Achievements and Notifications]]
@@ -30,13 +30,10 @@
     * [[Building Levels]]
     * [[Writing GC-friendly Code]]
 1. **Misc**
-    * [[Exception Handling]]
-1. **Translations**
-    * [[Russian]]
-    * [[German]]
-1. [[Code Snippets]]
-1. [[Sample Projects]]
-1. [[Known Issues]]
-1. [[FAQ]]
-1. [Contribution](https://github.com/AlmasB/FXGL/blob/master/CONTRIBUTING.md)
-1. [[Contact]]
+    * [[Code Snippets]]
+    * [[Sample Projects]]
+    * [[Known Issues]]
+    * [[FAQ]]
+    * [[Translations]]
+    * [Contribution](https://github.com/AlmasB/FXGL/blob/master/CONTRIBUTING.md)
+    * [Contact](https://github.com/AlmasB/FXGL#contact)
