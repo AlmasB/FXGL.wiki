@@ -18,7 +18,7 @@
     * [[Timer Actions]]
     * [[Math Functions]]
 1. **Documentation (Advanced)**
-    * [[Typical FXGL Game Architecture]]
+    * [[Game Architecture and Workflow]]
     * [[Events and Communication]]
     * [[Annotations Metaprogramming]]
     * [[Achievements and Notifications]]
