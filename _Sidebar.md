@@ -8,6 +8,7 @@
 1. **Documentation (Basics)**
     * [[Core Features]]
     * [[Directory Structure]]
+    * [[Game Architecture and Workflow]]
     * [[Entity Component Control]]
     * [[Input]]
     * [[Assets]]
@@ -18,7 +19,6 @@
     * [[Timer Actions]]
     * [[Math Functions]]
 1. **Documentation (Advanced)**
-    * [[Game Architecture and Workflow]]
     * [[Events and Communication]]
     * [[Annotations Metaprogramming]]
     * [[Achievements and Notifications]]
