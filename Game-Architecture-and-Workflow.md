@@ -35,8 +35,7 @@ defaultName = some string text here
 You will then need to create a data structure class as follows:
 
 ```
-@SetGameConfig
-class Config {
+public class Config {
     private int maxEnemies;
 
     public int getMaxEnemies() {
@@ -47,4 +46,14 @@ class Config {
 }
 ```
 
-Finally, you can access your data object (with all the fields appropriately populated) by calling `FXGL.getGameConfig()`.
+Set your class as follows:
+
+```
+settings.setConfigClass(Config.class);
+```
+
+Finally, you can access your data object (with all the fields appropriately populated) by calling `(Config) FXGL.getGameConfig()`.
+
+## Level Building
+
+[[Building Levels]] - in short, use .txt for very simple levels, use Tiled editor for anything else.
