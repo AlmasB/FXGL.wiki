@@ -53,12 +53,7 @@ Although most of the scene and game view will consist of entities, it is possibl
 ```java
 Node node = ...
 
-// you can position the node using layout or translate methods (as you normally would in JavaFX)
-node.setLayoutX(100);
-node.setLayoutY(100);
-
-// OR
-
+// you can position the node using translate methods (as you normally would in JavaFX)
 node.setTranslateX(100);
 node.setTranslateY(100);
 
