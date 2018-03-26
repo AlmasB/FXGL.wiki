@@ -86,6 +86,6 @@ List<Entity> items = world.getEntitiesFiltered(e -> e instanceof ItemEntity);
 
 ## Performance
 
-You shouldn't experience any problems with up to 1000 `GameEntity` objects on a single screen.
-However, you might get varying results depending on the use case.
+You shouldn't experience any problems with up to 1000 `Entity` objects on a single screen.
+However, you might get varying results depending on the use case (especially on mobile).
 If your game renders or computes less than `60` frames per second, let me know about your use case / example.
