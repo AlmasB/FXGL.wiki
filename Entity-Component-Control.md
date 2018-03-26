@@ -87,14 +87,10 @@ public class LiftControl extends Control {
 }
 ```
 
-As you can see, with `@Required()` we can force a check for a particular component on an entity.
-In this case, it's `PositionComponent`, since it doesn't make sense to add a lift control to an entity that is not aware of its position in the game world.
-
 Certain controls will have methods that need to be triggered manually.
 For example, a very simple player control:
 
 ```java
-@Required(PositionComponent.class)
 public class PlayerControl extends Control {
 
     // note that this component is injected automatically
@@ -132,7 +128,3 @@ This is again similar to how a class is designed.
 We first add fields and only then methods that work on those fields.
 
 As with components, you can attach a control and disable it if you don't need it straight away but will need it at some later point.
-
-## Action
-
-TODO
