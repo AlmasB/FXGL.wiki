@@ -1,9 +1,7 @@
 This page covers how high-level rendering is done in FXGL (technically in JavaFX since we use it as the graphics framework). You can also read [this](http://docs.oracle.com/javase/8/javafx/get-started-tutorial/jfx-architecture.htm#A1106328) for in-depth coverage of the JavaFX architecture, including the graphics aspect.
-When it comes to graphics in general, there are two types of API: [retained and immediate](https://msdn.microsoft.com/en-us/library/windows/desktop/ff684178(v=vs.85).aspx). 
 
-## Scene Graph (Retained Mode)
+## Scene Graph
 
-This is the preferred way to display your game.
 In order to display an entity, you need to configure and attach its view.
 This is done via `ViewComponent`, as follows:
 
@@ -30,12 +28,6 @@ viewComponent.setTexture("player.png");
 ```
 
 It does the same as above, but simplifies the code.
-Then, you just attach `ViewComponent` to an entity:
-
-```java
-entity.addComponent(viewComponent);
-```
-
 Alternatively, `Entities` class contains some static methods to make entity building easier, including setting the view:
 
 ```java
@@ -50,7 +42,7 @@ Finally, add the entity to the game world:
 getGameWorld().addEntity(entity);
 ```
 
-This will automatically make the game scene to pick up the view and show it in the game view.
+This will automatically make the game scene pick up the view and show it in the game view.
 
 #### Scene Graph - Game View
 
@@ -86,30 +78,12 @@ To add a node into the UI layer you call a method similar to above:
 ```java
 Node node = ...
 
-// again, position the node using setLayout / setTranslate methods
+// again, position the node using setTranslate()
 
 getGameScene().addUINode(node);
 ```
 
 **Note:** Most of the FXGL API is symmetric, i.e. where there is an `add`, you can also expect a `remove`. So to remove a UI node, you call `removeUINode(node)`.
-
-## Graphics Context (Immediate Mode (almost))
-
-If you've tried running some FXGL examples, or just skimmed through code, you have probably noticed that there is no explicit `render()` to override in order to provide your own rendering routines. The reason for this is partially because FXGL is meant to be very high-level in its API and hide most of the low-level code behind the engine curtains. The _actual_ reason is the fact that JavaFX only gives access to retained graphics mode, meaning we don't get to draw objects ourselves but rather say _what_ to draw. However, there is a `GraphicsContext` object we can use to imitate the drawing if there is a need for that. It can be obtained by the following call:
-
-```java
-@Override
-protected void onUpdate(double tpf) {
-    GraphicsContext g = getGameScene().getGraphicsContext();
-    // draw manually on g
-}
-```
-
-You can then draw on `g` as if you are drawing directly to screen (no you are not).
-The graphics context is placed on top of all elements present in the game view.
-Therefore, anything you draw with it will be drawn on top of existing game views.
-
-**Note:** you should use `GraphicsContext` only if your game requires more performance and / or you have many entities to display, otherwise use the scene graph.
 
 ## Viewport
 
