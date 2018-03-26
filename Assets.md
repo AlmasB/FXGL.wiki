@@ -2,7 +2,7 @@ This page will familiarize you with what, where, when and how regarding game ass
 
 ## Directory
 
-There is a special directory called `assets` placed under `src` if you are not following the Maven directory structure. If you are, then it is placed under `src/main/resources`. This is necessary for the build process to easily pick up assets and package them when you distribute your game in an executable. This also works when you are developing or debugging your game in the IDE.
+There is a special directory called `assets` placed under `src` if you are not following the Maven directory structure. If you are, then it is placed under `src/main/resources`. This is necessary for the build process to easily pick up assets and package them when you distribute your game in an executable. This also works when you are developing or debugging your game in the IDE. Check [[Directory Structure]].
 
 ## Loading
 
@@ -35,6 +35,18 @@ Description: very short audio files, e.g. sound effects that commonly occur.
 Directory: `assets/text/`  
 Format: `txt`  
 Description: anything in textual format, e.g. text dialogues, in-game item names.
+
+## JSON
+
+Directory: `assets/json/`  
+Format: `json`  
+Description: any valid json data, e.g. Tiled map, some custom format.
+
+## TMX
+
+Directory: `assets/tmx/`  
+Format: `tmx`  
+Description: Tiled map data.
 
 ## Scripts
 
