@@ -50,6 +50,7 @@ It shows the basic code you are likely to need in your physics based games.
 FXGL comes with its own collision detection and reporting mechanism.
 It is not the most performant detection but it should be sufficient for most use cases.
 The API is easy to work with and provides means of identifying when the collision started, when the collision ended and whether the collision is still happening.
+See [this sample](https://github.com/AlmasB/FXGL/blob/master/fxgl-samples/src/main/java/s04physics/PhysicsSample.java#L119) for info on usage.
 
 ## Repositioning an Entity with Physics
 
