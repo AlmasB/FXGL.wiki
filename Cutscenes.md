@@ -19,5 +19,5 @@ Player: How are you?
 NPC: I'm fine. Bye.
 ```
 
-Each line consists of line **owner**, a **semi-colon** and the **line** itself, in this order.
+Each line consists of line **owner**, a **colon** and the **line** itself, in this order.
 This can be used for storytelling.
