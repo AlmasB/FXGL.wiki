@@ -50,11 +50,3 @@ Entity e = ...
 EntityView view = e.getView();
 view.setOnMouseClicked(e -> ...);
 ```
-
-## Rebinding system actions
-
-You can rebind the screenshot action (or any other) to your own trigger.
-In `initInput()`:
-```java
-getInput().rebind(getInput().getActionByName("Screenshot"), KeyCode.F11);
-```
