@@ -139,6 +139,14 @@ input.mockKeyRelease(KeyCode.W);
 Mocking mouse events can be done in a similar way.
 It is given that the input bindings, i.e. actions that you've registered, will be fired accordingly.
 
+## Rebinding system actions
+
+You can rebind the screenshot action (or any other) to your own trigger.
+In `initInput()`:
+```java
+getInput().rebind(getInput().getActionByName("Screenshot"), KeyCode.F11);
+```
+
 ## Things to Remember
 
 * Actions must have unique and meaningful names.
