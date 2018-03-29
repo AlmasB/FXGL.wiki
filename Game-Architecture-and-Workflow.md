@@ -17,9 +17,25 @@ For example, for a Space Invaders clone I used `SpaceInvadersType` name for the 
 
 ## Entity Factory
 
-It is recommended that you have a single class responsible for creating entities in your game.
-Such class is called an entity factory.
-To be consistent, you can name your factory `MyGameNameFactory`.
+It is recommended that you have a single class responsible for creating entities per collective types in your game.
+For example, you might create a class for creating enemies only, then a class to create powerups only, and maybe another class for creating specifically background and decor entities.
+Such a class for creating entities is called an entity factory.
+
+```
+public class MyBlockFactory implements EntityFactory {
+
+    @Spawns("block")
+    public Entity newBlock(SpawnData data) {
+        return Entities.builder()
+                .from(data)
+                .viewFromNode(new Rectangle(70, 70))
+                .build();
+    }
+}
+```
+
+You can add a factory to the game world as follows: `getGameWorld().addEntityFactory(new MyBlockFactory());`.
+Then you can spawn an entity, using `getGameWorld().spawn("block");`, which in turn calls your factory method annotated with `@Spawns("block")`.
 
 ## Game Config
 
