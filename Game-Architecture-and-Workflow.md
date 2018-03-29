@@ -23,7 +23,7 @@ To be consistent, you can name your factory `MyGameNameFactory`.
 
 ## Game Config
 
-Game config is a file `config.kv` that contains values that affect the game / gameplay.
+Game config is a file `config.kv` (placed under `/assets/kv/`) that contains values that affect the game / gameplay.
 For example, the config may contain values of type `int`, `double`, `boolean` and `String`:
 
 ```
