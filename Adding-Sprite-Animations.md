@@ -3,7 +3,7 @@ If you get lost, there's a link to the full source code at the very end.
 
 ## Tutorial Brief
 
-Works with ![fxgl](https://img.shields.io/badge/fxgl-0.4.0+-blue.svg)
+Works with ![fxgl](https://img.shields.io/badge/fxgl-0.5.0+-blue.svg)
 
 1. Add a player whose view is an animated sprite loaded from a sprite sheet.
 
@@ -49,14 +49,14 @@ protected void initGame() {
 }
 ```
 
-You can read about `Control` in FXGL ECS wiki but in short, a control defines / adds a behavior to an entity.
+You can read about `Component` in FXGL wiki but in short, a component defines / adds a behavior to an entity.
 
 ## Add DudeControl
 
 Here's the full source of DudeControl, which we will discuss line by line.
 
 ```
-class DudeControl extends Control {
+class DudeControl extends Component {
 
     private int speed = 0;
 
@@ -71,18 +71,18 @@ class DudeControl extends Control {
     }
 
     @Override
-    public void onAdded(Entity entity) {
+    public void onAdded() {
         entity.setView(texture);
     }
 
     @Override
-    public void onUpdate(Entity entity, double tpf) {
+    public void onUpdate(double tpf) {
         entity.translateX(speed * tpf);
 
         if (speed == 0) {
-            texture.setAnimationChannel(animIdle);
+            texture.loopAnimationChannel(animIdle);
         } else {
-            texture.setAnimationChannel(animWalk);
+            texture.loopAnimationChannel(animWalk);
 
             speed = (int) (speed * 0.9);
 
@@ -106,7 +106,7 @@ class DudeControl extends Control {
 }
 ```
 
-First, `class DudeControl extends Control`, any control extends `Control`.
+First, `class DudeControl extends Component`, any component extends `Component`.
 
 ```
 private int speed = 0;
@@ -131,26 +131,26 @@ public DudeControl() {
 }
 
 @Override
-public void onAdded(Entity entity) {
+public void onAdded() {
     entity.setView(texture);
 }
 ```
 
 Note that `entity.setView(texture);` is called in `onAdded()` and not in the constructor.
-In the constructor we don't know what entity the control will be attached to,
+In the constructor we don't know what entity the component will be attached to,
 whereas in `onAdded()` we do.
 
 Let's consider the update method:
 
 ```
 @Override
-public void onUpdate(Entity entity, double tpf) {
+public void onUpdate(double tpf) {
     entity.translateX(speed * tpf);
 
     if (speed == 0) {
-        texture.setAnimationChannel(animIdle);
+        texture.loopAnimationChannel(animIdle);
     } else {
-        texture.setAnimationChannel(animWalk);
+        texture.loopAnimationChannel(animWalk);
 
         speed = (int) (speed * 0.9);
 
@@ -191,14 +191,14 @@ protected void initInput() {
     getInput().addAction(new UserAction("Right") {
         @Override
         protected void onAction() {
-            player.getControl(DudeControl.class).moveRight();
+            player.getComponent(DudeControl.class).moveRight();
         }
     }, KeyCode.D);
 
     getInput().addAction(new UserAction("Left") {
         @Override
         protected void onAction() {
-            player.getControl(DudeControl.class).moveLeft();
+            player.getComponent(DudeControl.class).moveLeft();
         }
     }, KeyCode.A);
 }
