@@ -59,5 +59,5 @@ Hence, we cannot use `setPosition` to changes the entity's position.
 Instead, we can use:
 
 ```
-entity.getControl(PhysicsControl.class).reposition(...);
+entity.getComponent(PhysicsComponent.class).reposition(...);
 ```
