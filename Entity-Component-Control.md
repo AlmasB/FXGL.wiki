@@ -2,9 +2,9 @@
 
 Any game object that you can think of (player, coin, power-up, wall, dirt, particle, weapon, etc.) is an entity.
 By itself an entity is nothing but a generic object.
-Components and controls allow us to shape that entity to be anything we like.
+Components allow us to shape that entity to be anything we like.
 
-## Component
+## Component as Data
 
 From Google:
 >a part or element of a larger whole, especially a part of a machine or vehicle.
@@ -57,41 +57,40 @@ Say we don't want our entity to be collidable when created.
 Instead of adding the component when the entity becomes collidable, it is easier to add the component at creation and disable it.
 By doing so we avoid using `getComponentOptional()` and use `getComponent()`.
 
-## Control
+## Component as Behavior
 
 We talked about how adding a component is like adding a field.
-Well, adding a control is similar to adding a method.
-Controls allow us to make an entity do something, essentially defining entity behavior.
-Usually this is done via a control modifying some component.
+Well, adding a component is also similar to adding a method.
+Components allow us to make an entity do something, essentially defining entity behavior.
 Let's say we want an entity to be a lift, so that it can carry the player to the top of a mountain.
 
 ```java
-entity.addControl(new LiftControl());
+entity.addComponent(new LiftComponent());
 ```
 
-A `Control` has `onUpdate()` method that can be implemented to provide functionality.
-This is how a lift control can be potentially implemented (irrelevant code omitted):
+A `Component` has `onUpdate()` method that can be implemented to provide functionality.
+This is how a lift component can be potentially implemented (irrelevant code omitted):
 
 ```java
 @Required(PositionComponent.class)
-public class LiftControl extends Control {
+public class LiftComponent extends Component {
     @Override
-    public void onUpdate(Entity entity, double tpf) {
+    public void onUpdate(double tpf) {
         if (timer.elapsed(duration)) {
             goingUp = !goingUp;
             timer.capture();
         }
 
-        position.translateY(goingUp ? -speed * tpf : speed * tpf);
+        entity.translateY(goingUp ? -speed * tpf : speed * tpf);
     }
 }
 ```
 
-Certain controls will have methods that need to be triggered manually.
-For example, a very simple player control:
+Certain components will have methods that need to be triggered manually.
+For example, a very simple player component:
 
 ```java
-public class PlayerControl extends Control {
+public class PlayerComponent extends Component {
 
     // note that this component is injected automatically
     private PositionComponent position;
@@ -99,7 +98,7 @@ public class PlayerControl extends Control {
     private double speed = 0;
 
     @Override
-    public void onUpdate(Entity entity, double tpf) {
+    public void onUpdate(double tpf) {
         speed = tpf * 60;
     }
 
@@ -122,9 +121,5 @@ public class PlayerControl extends Control {
 ```
 
 So in the input handling section we can bind keys to methods `up`, `down`, etc.
-The user will then be able to move the player entity via its control.
-The check for required components happens during control addition, so it is important to ensure that all required components are added first.
-This is again similar to how a class is designed.
-We first add fields and only then methods that work on those fields.
-
-As with components, you can attach a control and disable it if you don't need it straight away but will need it at some later point.
+The user will then be able to move the player entity via its component.
+The check for required components happens during component addition, so it is important to ensure that all required components are added first.
