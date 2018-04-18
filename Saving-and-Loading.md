@@ -15,8 +15,14 @@ In essence, we capture the state of the game that needs to be saved into a seria
 ```java
 @Override
 public DataFile saveState() {
+    
+    // you can add a bundle to another bundle if you need more complex data structures
+    Bundle bundle = new Bundle("Root");
+    bundle.put("playerHP", 30.5);
+    bundle.put("playerGold", 100);
+
     // save state into `data`
-    Serializable data = ...
+    Serializable data = bundle;
 
     return new DataFile(data);
 }
@@ -36,9 +42,12 @@ As you might've guessed, this is the same object that you returned in the previo
 public void loadState(DataFile dataFile) {
     // SomeType is the actual type of the object serialized
     // e.g. String, Bundle, HashMap, etc.
-    SomeType data = (SomeType) dataFile.getData();
+    // SomeType data = (SomeType) dataFile.getData();
 
     // do something with `data`
+    Bundle bundle = (Bundle) dataFile.getData();
+    double hp = bundle.get("playerHP");
+    int gold = bundle.get("playerGold");
 }
 ```
 
