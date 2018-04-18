@@ -16,13 +16,11 @@ In essence, we capture the state of the game that needs to be saved into a seria
 @Override
 public DataFile saveState() {
     
-    // you can add a bundle to another bundle if you need more complex data structures
-    Bundle bundle = new Bundle("Root");
-    bundle.put("playerHP", 30.5);
-    bundle.put("playerGold", 100);
-
     // save state into `data`
-    Serializable data = bundle;
+    // you can add a bundle to another bundle if you need more complex data structures
+    Bundle data = new Bundle("Root");
+    data.put("playerHP", 30.5);
+    data.put("playerGold", 100);
 
     return new DataFile(data);
 }
