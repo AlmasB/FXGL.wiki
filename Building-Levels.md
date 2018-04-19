@@ -94,7 +94,7 @@ public Entity newPlatform(SpawnData data) {
 Then, we can set the main factory to our game world as follows (in `initGame()`):
 
 ```java
-getGameWorld().setEntityFactory(new RocketPowerFactory());
+getGameWorld().addEntityFactory(new RocketPowerFactory());
 ```
 
 Finally, we can spawn a new platform any time we want by calling:
