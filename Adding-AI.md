@@ -1,14 +1,14 @@
 There are multiple ways of adding AI to your enemy entities.
 
-## Control (ECS)
+## Component
 
-The most basic AI can be added by attaching a `Control` to an entity.
+The most basic AI can be added by attaching a `Component` to an entity.
 An example of a simple "sensor" AI as follows:
 
 ```java
-class SensorControl extends Control {
+class SensorComponent extends Component {
     @Override
-    public void onUpdate(Entity entity, double tpf) {
+    public void onUpdate(double tpf) {
         Entity player = FXGL.getApp().getGameWorld() ...
         if (distanceToPlayer(player) < 100) {
             // constantly signal other AI that player is close
