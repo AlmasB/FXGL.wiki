@@ -1,5 +1,10 @@
 This page contains various useful code snippets. Note that if you are calling `FXGL.` methods within your `GameApplication` class, then in most cases `FXGL.` can be omitted (`getAssetLoader()` instead of `FXGL.getAssetLoader()`).
 
+## Custom App Icon
+
+1. place your `icon.png` in `/assets/textures`
+2. `settings.setAppIcon("icon.png");`
+
 ## Scrolling background image
 
 ```java
