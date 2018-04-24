@@ -8,7 +8,7 @@ To provide your own menu implementation, there are two things of note:
 
 ### Menu class
 
-See [FXGLDefaultMenu](https://github.com/AlmasB/FXGL/blob/master/fxgl/src/main/java/com/almasb/fxgl/scene/menu/FXGLDefaultMenu.java) for sample code.
+See [FXGLDefaultMenu](https://github.com/AlmasB/FXGL/blob/master/fxgl-base/src/main/java/com/almasb/fxgl/scene/menu/FXGLDefaultMenu.java) for sample code.
 
 ```
 public class MyMenu extends FXGLMenu {
