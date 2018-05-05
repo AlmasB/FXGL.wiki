@@ -24,12 +24,11 @@ A: If you are serious about game development I would suggest that you use LibGDX
 ### Q: How many people use the framework?
 A: The framework does not have any tracking code built in, so the only way I can know that it's being used if someone contacts me. So far I've been contacted by a number of academic institutions across the world, who let me know that they are using FXGL. You can see notable FXGL users [here](https://github.com/AlmasB/FXGL#community).
 
-### Q: Will FXGL support mobile?
-A: Yes. The work has recently started on the "mobile" branch.
+### Q: Does FXGL support mobile?
+A: Yes. Both Android and iOS via JavaFXPorts.
 
-### Q: Will FXGL support web?
-A: Supporting web is currently not considered.
-This will change as more JavaFX-friendly frameworks will be available for the web.
+### Q: Does FXGL support web?
+A: Yes, via JPro.
 
 ### Q: What's FXGL written in?
 A: The high-level classes & interfaces are written in Java, while the low-level implementations are in Kotlin.
