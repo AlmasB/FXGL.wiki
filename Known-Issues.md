@@ -8,7 +8,14 @@ Run the JVM with `-Dquantum.mutithreaded=false`
 
 ## Q: I get an error `X` when I run my game.
 
-A: FXGL has a relatively robust exception handling mechanism. First, read what the error type is, then read what the error message is. It is highly likely that you can fix the issue given that information. If not, contact details are below.
+A: FXGL has a relatively robust exception handling mechanism.
+
+<img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/error_reporter.jpg" width="480" height="250" />
+
+First, read what the error message is, then read what the error type is.
+The method where the error occurred and the line number in the file are also given.
+It is likely that you can fix the issue given that information.
+If not, contact details are below.
 
 ## Contact Details
 
