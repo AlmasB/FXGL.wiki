@@ -55,3 +55,13 @@ Entity e = ...
 EntityView view = e.getView();
 view.setOnMouseClicked(e -> ...);
 ```
+
+## Locking Screen Orientation on Mobiles
+
+#### Android
+
+As per [Android dev guide](https://developer.android.com/guide/topics/manifest/activity-element#screen) in AndroidManifest.xml update `android:screenOrientation=""` as necessary - [example](https://github.com/AlmasB/FXGL-MobileApp/blob/master/src/android/AndroidManifest.xml#L11)
+
+#### iOS
+
+In Default-info.plist update `<key>UISupportedInterfaceOrientations</key>` as necessary - [example](https://github.com/AlmasB/FXGL-MobileApp/blob/master/src/ios/Default-Info.plist#L32)
