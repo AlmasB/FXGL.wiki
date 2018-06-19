@@ -118,9 +118,6 @@ However, imagine a platformer like Mario, where you move horizontally and the wo
 Then the cursor in the world might be somewhere like x = 3400, y = 450, while the cursor in the UI coordinates will be x = 400, y = 450.
 It's very useful when your game world layer needs to interact with the UI layer.
 Say, you pick up a coin and then the coin slowly moves towards the UI object that counts the coins you've collected, subsequently merging with that object to create a slick animation.
-You are limited only by your imagination here (well, and maybe by the lack of shader support but that's besides the point).
-
-For the whole list of methods you can use with the input service check out the javadoc for the [Input](http://almasb.github.io/FXGL/javadoc/com/almasb/fxgl/input/Input.html) interface.
 
 ## Mocking User Input
 
