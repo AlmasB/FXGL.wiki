@@ -214,3 +214,4 @@ The [link](https://github.com/AlmasB/FXGL/blob/master/fxgl-samples/src/main/java
 
 Want some more?
 Explore [[Core Features]], or experiment with pre-made [games](https://github.com/AlmasB/FXGLGames).
+Alternatively, try another [tutorial](https://github.com/AlmasB/FXGL/wiki/Simple-Game---Pong) on making a clone of Pong
