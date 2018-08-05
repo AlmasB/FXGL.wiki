@@ -8,7 +8,7 @@ Many advanced FXGL features are not used, as they require understanding of more 
 ## Imports
 
 Create a file `PongApp.java` and
-let's imports all of these and forget about them for the rest of the tutorial:
+let's import all of these and forget about them for the rest of the tutorial:
 
 ```
 import com.almasb.fxgl.app.GameApplication;
