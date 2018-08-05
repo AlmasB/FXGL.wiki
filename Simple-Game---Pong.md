@@ -5,6 +5,10 @@ The full source code is available at the end of this page.
 Please note that the code used here is, for simplicity, deliberately monolithic and repetitive.
 Many advanced FXGL features are not used, as they require understanding of more complex concepts covered elsewhere in the Wiki.
 
+The game will look like this:
+
+<img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/fxgl_pong.png" width="400" height="300" />
+
 ## Imports
 
 Create a file `PongApp.java` and
