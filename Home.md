@@ -5,6 +5,7 @@
     * [[Adding Images and Sounds]]
     * [[Adding Collisions]]
     * [[Adding Sprite Animations]]
+    * [[Simple Game - Pong]]
 1. **Documentation (Basics)**
     * [[Directory Structure]]
     * [[Game Architecture and Workflow]]
