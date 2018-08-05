@@ -28,7 +28,7 @@ import java.util.Map;
 
 This section will go through each method and explain the major parts of the code.
 By default FXGL sets the game size to 800x600, which works for our game.
-You can change these are various other settings via `settings.setXXX()`.
+You can change these and various other settings via `settings.setXXX()`.
 For now, we will just set the title and add the entry point - `main()`.
 
 ```
@@ -132,13 +132,6 @@ We will later see how powerful these variables are compared to primitive Java ty
 
 We now consider creation of our entities.
 If you completed previous tutorials, this should be straightforward.
-We ask the `Entities` builder to:
-
-1. create a new entity at given x, y
-2. use the view we provide
-3. generate a bounding box from the view
-4. add the created entity to the game world.
-5. (in the case of `ball`) we also add a new entity property called "velocity" of type Point2D
 
 ```
 @Override
@@ -164,6 +157,13 @@ private Entity spawnBall(double x, double y) {
             .buildAndAttach();
 }
 ```
+We ask the `Entities` builder to:
+
+1. create a new entity at given x, y
+2. use the view we provide
+3. generate a bounding box from the view
+4. add the created entity to the game world.
+5. (in the case of `ball`) we also add a new entity property called "velocity" of type Point2D
 
 Thereafter, we design our UI, which consists of two `Text` objects.
 Importantly, we bind the text property of these objects to the two variables we created earlier.
@@ -192,7 +192,7 @@ protected void initUI() {
 The last piece of this game is the update tick.
 Typically, FXGL games will use `Component`s to provide functionality for entities on each frame.
 So the update code may not be required at all.
-In this case, being a simple example, we will the traditional update method, seen below:
+In this case, being a simple example, we will use the traditional update method, seen below:
 
 ```
 @Override
