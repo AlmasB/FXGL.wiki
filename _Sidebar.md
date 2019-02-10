@@ -1,6 +1,6 @@
 1. [[Introduction]]
 1. **Getting Started Tutorials**
-    * [[FXGL 11 (Java 11 + modular)]]
+    * [[FXGL 11 (Java 11 modules)]]
     * [[Get FXGL (Maven, Gradle, Uber)]]
     * [[Basic Game Example]]
     * [[Adding Images and Sounds]]
