@@ -1,6 +1,6 @@
 In this tutorial we will create a very basic game.
 I assume that you have completed [Get FXGL](https://github.com/AlmasB/FXGL/wiki/Get-FXGL-%28Maven%2C-Gradle%2C-Uber%29) and have a Java project in your IDE with access to the latest version of FXGL.
-If you get lost at any point, you can follow the full [source code](https://github.com/AlmasB/FXGL/blob/master/fxgl-samples/src/main/java/tutorial/BasicGameApp.java) of this tutorial.
+If you get lost at any point, there is full source code at the bottom of the page.
 
 ## Game Requirements
 
@@ -285,7 +285,98 @@ After that the UI text will show how many pixels the player has moved automatica
 
 You now have a basic FXGL game.
 Hopefully you've had fun.
-Here's the [link](https://github.com/AlmasB/FXGL/blob/master/fxgl-samples/src/main/java/tutorial/BasicGameApp.java) to the full source code of this tutorial.
+Here's the full source code of this tutorial:
+
+```
+import com.almasb.fxgl.app.GameApplication;
+import com.almasb.fxgl.app.GameSettings;
+import com.almasb.fxgl.dsl.FXGL;
+import com.almasb.fxgl.entity.Entity;
+import com.almasb.fxgl.input.Input;
+import com.almasb.fxgl.input.UserAction;
+import javafx.scene.input.KeyCode;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Text;
+import java.util.Map;
+
+public class BasicGameApp extends GameApplication {
+    @Override
+    protected void initSettings(GameSettings settings) {
+        settings.setWidth(600);
+        settings.setHeight(600);
+        settings.setTitle("Basic Game App");
+        settings.setVersion("0.1");
+    }
+
+    @Override
+    protected void initInput() {
+        Input input = FXGL.getInput();
+
+        input.addAction(new UserAction("Move Right") {
+            @Override
+            protected void onAction() {
+                player.translateX(5); // move right 5 pixels
+                FXGL.getGameState().increment("pixelsMoved", +5);
+            }
+        }, KeyCode.D);
+
+        input.addAction(new UserAction("Move Left") {
+            @Override
+            protected void onAction() {
+                player.translateX(-5); // move left 5 pixels
+                FXGL.getGameState().increment("pixelsMoved", +5);
+            }
+        }, KeyCode.A);
+
+        input.addAction(new UserAction("Move Up") {
+            @Override
+            protected void onAction() {
+                player.translateY(-5); // move up 5 pixels
+                FXGL.getGameState().increment("pixelsMoved", +5);
+            }
+        }, KeyCode.W);
+
+        input.addAction(new UserAction("Move Down") {
+            @Override
+            protected void onAction() {
+                player.translateY(5); // move down 5 pixels
+                FXGL.getGameState().increment("pixelsMoved", +5);
+            }
+        }, KeyCode.S);
+    }
+
+    @Override
+    protected void initGameVars(Map<String, Object> vars) {
+        vars.put("pixelsMoved", 0);
+    }
+
+    private Entity player;
+
+    @Override
+    protected void initGame() {
+        player = FXGL.entityBuilder()
+                .at(300, 300)
+                .view(new Rectangle(25, 25, Color.BLUE))
+                .buildAndAttach();
+    }
+
+    @Override
+    protected void initUI() {
+        Text textPixels = new Text();
+        textPixels.setTranslateX(50); // x = 50
+        textPixels.setTranslateY(100); // y = 100
+
+        textPixels.textProperty().bind(FXGL.getGameState().intProperty("pixelsMoved").asString());
+
+        FXGL.getGameScene().addUINode(textPixels); // add to the scene graph
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
+```
 
 Want some more?
 Follow [[Adding Images and Sounds]], a quick tutorial that builds on this one.
