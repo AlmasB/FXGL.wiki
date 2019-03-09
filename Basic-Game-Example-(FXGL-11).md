@@ -1,5 +1,6 @@
 In this tutorial we will create a very basic game.
 I assume that you have completed [Get FXGL](https://github.com/AlmasB/FXGL/wiki/Get-FXGL-%28Maven%2C-Gradle%2C-Uber%29) and have a Java project in your IDE with access to the latest version of FXGL.
+Please note this tutorial is for **FXGL 11.0+** and **Java 11+**.
 If you get lost at any point, there is full source code at the bottom of the page.
 
 ## Game Requirements
@@ -28,9 +29,9 @@ Now that we have a rough idea of what we are expecting from the game, we can go 
 We will cover the structure at a later stage.
 At this point having "src" as the main source directory is sufficient. 
 
-I'm going to use "**com.myname.mygame**" as the package name, where **myname** can optionally be replaced with your username and **mygame** with the game name.
+I'm going to use "**tutorial**" as the package name.
 
-1. Create package "**com.myname.mygame**" in your IDE.
+1. Create package "**tutorial**" in your IDE.
 2. Create a Java class with the name **BasicGameApp** in that package.
 
 It is common to append "App" to the class where your `main()` is.
@@ -55,7 +56,7 @@ We are now ready to do some coding.
 
 ## Coding Stage
 
-In order to use the FXGL library your `App` class needs to extend `GameApplication` and override the `initSettings()` method:
+In order to use FXGL your `App` class needs to extend `GameApplication` and override the `initSettings()` method:
 
 ```java
 public class BasicGameApp extends GameApplication {
@@ -121,23 +122,21 @@ protected void initGame() {
 If you are not familiar with fluent API, then this is a lot to take in one go.
 So we'll start slowly.
 There is an instance level field named `player` of type `Entity`.
-A game entity is basically a game object.
+An entity is basically a game object.
 This is everything you need to know about it for now.
-`Entities` class contains a collection of static methods to simplify dealing with entities.
-We first call `.builder()`, which gives us a new entity builder.
+`FXGL.entityBuilder()` is a preferred way to build entities.
 By calling `.at()` we position the entity where we want.
 In this case it's `x = 300`, `y = 300`.
 
-(**Note**: a position of an entity in FXGL is it's top-left point, akin to the JavaFX convention.)
+(**Note**: a position of an entity in FXGL is its top-left point, like in JavaFX.)
 
 We then tell the builder to create the view of the entity by using the UI node we pass in as the parameter.
 Here it's a standard JavaFX `Rectangle` with `width = 25`, `height = 25` and color blue.
 
 (**Note**: you can use any JavaFX node based object, which is pretty cool 😄)
 
-Finally, we call `.buildAndAttach()` and pass `getGameWorld()`.
-The method `getGameWorld()` returns the reference to our game world.
-By calling build we can obtain the reference to the game entity that we were building.
+Finally, we call `.buildAndAttach()`.
+By calling build we can obtain the reference to the entity that we were building.
 As for the "attach" part, it conveniently allows to attach the built entity straight to the game world.
 If you run the game you should now see a blue rectangle near the center of the screen.
 
@@ -164,7 +163,8 @@ protected void initInput() {
 
 Let's go through this snippet line by line.
 We first get the input object.
-Then we add an action, followed by a key code.
+As you've noticed to use most of the FXGL functionality all you need to do is call `FXGL.***` and your IDE will show you all the functions you can call.
+Next, we add an action, followed by a key code.
 Again, if you've used JavaFX before then you'll know that these are exactly the same key codes used in event handlers.
 We are basically saying: when 'D' is pressed, do the action we've created.
 Now let's look at the action itself.
@@ -236,7 +236,7 @@ protected void initUI() {
 ```
 
 For most UI objects we simply use JavaFX objects, since there is no need to re-invent the wheel.
-You should note that when we added a game entity to the world, the game scene
+You should note that when we added an entity to the world, the game scene
 picked up the fact that the entity had a view associated with it.
 Hence, the game scene _magically_ added the entity to the scene graph.
 With UI objects **we** are responsible for their additions to the scene graph and we can do so
@@ -247,10 +247,10 @@ Keep it up!
 
 ## Requirement 5 (Gameplay)
 
-In order to complete the last one we are going to use a *game variable*.
+In order to complete the last requirement we are going to use a *game variable*.
 In FXGL, a game variable can be accessed and modified from any part of the game.
 In a sense it's a global variable with the scope being tied to the FXGL game instance.
-In addition, such variables can be bound to (similar to JavaFX properties).
+In addition, such variables can be bound _to_ (similar to JavaFX properties).
 We start by creating such a variable:
 
 ```java
@@ -260,7 +260,7 @@ protected void initGameVars(Map<String, Object> vars) {
 }
 ```
 
-Then we need to let the variable know how far the player has moved.
+Then we need to update the variable when the player moves.
 We can do this in the input handling section.
 
 ```java
@@ -274,7 +274,7 @@ input.addAction(new UserAction("Move Right") {
 ```
 
 I'll let you do the same with the rest of movement actions (left, up and down).
-The last step (both for the requirement and the tutorial) is to bind our UI object to the data object.
+The last step (both for the requirement and the tutorial) is to bind our UI text object to the variable `pixelsMoved`.
 In `initUI()` once we've created the `textPixels` object, we can do the following:
 
 ```java
