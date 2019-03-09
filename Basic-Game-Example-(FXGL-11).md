@@ -4,7 +4,7 @@ If you get lost at any point, you can follow the full [source code](https://gith
 
 ## Game Requirements
 
-Works with ![fxgl](https://img.shields.io/badge/fxgl-0.4.0+-blue.svg)
+Works with ![fxgl](https://img.shields.io/badge/fxgl-11.0alpha-blue.svg)
 
 First, let's define some requirements for our simple game:
 
@@ -39,11 +39,11 @@ To make your next steps a lot easier I suggest that you open your `BasicGameApp`
 
 ```java
 import com.almasb.fxgl.app.GameApplication;
+import com.almasb.fxgl.app.GameSettings;
 import com.almasb.fxgl.entity.Entities;
 import com.almasb.fxgl.entity.Entity;
 import com.almasb.fxgl.input.Input;
 import com.almasb.fxgl.input.UserAction;
-import com.almasb.fxgl.settings.GameSettings;
 import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -109,10 +109,10 @@ private Entity player;
 
 @Override
 protected void initGame() {
-    player = Entities.builder()
-                     .at(300, 300)
-                     .viewFromNode(new Rectangle(25, 25, Color.BLUE))
-                     .buildAndAttach(getGameWorld());
+    player = FXGL.entityBuilder()
+            .at(300, 300)
+            .view(new Rectangle(25, 25, Color.BLUE))
+            .buildAndAttach();
 }
 ```
 
@@ -151,7 +151,7 @@ We put the input handling code in `initInput()`.
 ```java
 @Override
 protected void initInput() {
-    Input input = getInput();
+    Input input = FXGL.getInput();
 
     input.addAction(new UserAction("Move Right") {
         @Override
@@ -185,7 +185,7 @@ You can probably guess what the rest of the input code will look like, but just 
 ```java
 @Override
 protected void initInput() {
-    Input input = getInput();
+    Input input = FXGL.getInput();
 
     input.addAction(new UserAction("Move Right") {
         @Override
@@ -231,7 +231,7 @@ protected void initUI() {
     textPixels.setTranslateX(50); // x = 50
     textPixels.setTranslateY(100); // y = 100
 
-    getGameScene().addUINode(textPixels); // add to the scene graph
+    FXGL.getGameScene().addUINode(textPixels); // add to the scene graph
 }
 ```
 
@@ -268,7 +268,7 @@ input.addAction(new UserAction("Move Right") {
     @Override
     protected void onAction() {
         player.translateX(5);
-        getGameState().increment("pixelsMoved", +5);    
+        FXGL.getGameState().increment("pixelsMoved", +5);    
     }
 }, KeyCode.D);
 ```
@@ -278,7 +278,7 @@ The last step (both for the requirement and the tutorial) is to bind our UI obje
 In `initUI()` once we've created the `textPixels` object, we can do the following:
 
 ```java
-textPixels.textProperty().bind(getGameState().intProperty("pixelsMoved").asString());
+textPixels.textProperty().bind(FXGL.getGameState().intProperty("pixelsMoved").asString());
 ```
 
 After that the UI text will show how many pixels the player has moved automatically.
