@@ -1,42 +1,4 @@
-1. [[Introduction]]
-1. **Getting Started Tutorials**
-    * [[FXGL 11 Migration Guide]]
-    * [[Get FXGL (Maven, Gradle, Uber)]]
-    * [[Basic Game Example]]
-    * [[Adding Images and Sounds]]
-    * [[Adding Collisions]]
-    * [[Adding Sprite Animations]]
-    * [[Simple Game - Pong]]
-1. **Documentation (Basics)**
-    * [[Directory Structure]]
-    * [[Game Architecture and Workflow]]
-    * [[Entity-Component]]
-    * [[Input]]
-    * [[Assets]]
-    * [[Game State]]
-    * [[Game World]]
-    * [[Physics World]]
-    * [[Game Scene]]
-    * [[Timer Actions]]
-    * [[Math Functions]]
-1. **Documentation (Advanced)**
-    * [[Core Features]]
-    * [[Events and Communication]]
-    * [[Annotations Metaprogramming]]
-    * [[Achievements and Notifications]]
-    * [[Customizing Menus]]
-    * [[Saving and Loading]]
-    * [[Adding AI]]
-    * [[Scripting in JS]]
-    * [[Cutscenes]]
-    * [[Building Levels]]
-    * [[Writing GC-friendly Code]]
-1. **Misc**
-    * [[Migration to 0.5.0]]
-    * [[Code Snippets]]
-    * [[Sample Projects]]
-    * [[Known Issues]]
-    * [[FAQ]]
-    * [[Translations]]
-    * [Contribution](https://github.com/AlmasB/FXGL/blob/master/CONTRIBUTING.md)
-    * [Contact](https://github.com/AlmasB/FXGL#contact)
+There are two major versions of FXGL. Please choose one of the wikis below:
+
+1. [[FXGL 0.5.4]] - For Java 8/9/10
+2. [[FXGL 11]] - For Java 11+
