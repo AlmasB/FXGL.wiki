@@ -1,5 +1,3 @@
-Please note that FXGL runs on OracleJDK, which you can get from [here](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
-
 ## Using Maven / Gradle
 
 The easiest way to get FXGL into your projects is via Maven or Gradle.
