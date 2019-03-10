@@ -3,7 +3,7 @@
     * [[FXGL 11 Migration Guide]]
     * [[FXGL 11 Customizing Menus]]
     * [[Get FXGL (Maven, Gradle, Uber)]]
-    * [[Basic Game Example]]
+    * [[Basic Game Example (FXGL 11)]]
     * [[Adding Images and Sounds]]
     * [[Adding Collisions]]
     * [[Adding Sprite Animations]]
