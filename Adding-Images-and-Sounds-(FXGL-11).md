@@ -210,5 +210,5 @@ public class BasicGameApp extends GameApplication {
 
 Enjoy!
 
-Want some more?
+Want some more? Next tutorial - [[Adding Collisions (FXGL 11)]].
 Explore [[Core Features]], or experiment with pre-made [games](https://github.com/AlmasB/FXGLGames).
