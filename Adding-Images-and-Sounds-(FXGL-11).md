@@ -99,6 +99,8 @@ However, if you just want to play a sound once with default settings, then `FXGL
 
 You now know how to add images and sounds to your game. Yay! The full source code is below:
 
+## Full Source Code
+
 ```
 package tutorial;
 
