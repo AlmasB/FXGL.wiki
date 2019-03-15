@@ -66,7 +66,7 @@ brickTexture.setTranslateY(450);
 FXGL.getGameScene().addUINode(brickTexture);
 ```
 
-It should pretty straightforward just by reading the code.
+It should be pretty straightforward just by reading the code.
 We can load any asset by calling `FXGL.getAssetLoader().load ...`.
 We are loading from `textures/`, so it's `loadTexture()`.
 You can find the full list of asset types that FXGL supports in [[Assets]].
