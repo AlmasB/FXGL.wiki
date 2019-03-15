@@ -3,7 +3,7 @@ Please complete it first if you haven't done so.
 
 ## Tutorial Brief
 
-Works with ![fxgl](https://img.shields.io/badge/fxgl-0.3.8+-blue.svg)
+Works with ![fxgl](https://img.shields.io/badge/fxgl-11.0alpha-blue.svg)
 
 1. Replace player view by an image.
 2. Add an image to the game UI.
