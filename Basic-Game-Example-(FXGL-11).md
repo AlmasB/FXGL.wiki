@@ -381,5 +381,5 @@ public class BasicGameApp extends GameApplication {
 ```
 
 Want some more?
-Follow [[Adding Images and Sounds]], a quick tutorial that builds on this one.
+Follow [[Adding Images and Sounds (FXGL 11)]], a quick tutorial that builds on this one.
 Enjoy!
