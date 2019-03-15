@@ -114,12 +114,8 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
-
 import java.util.Map;
 
-/**
- * @author Almas Baimagambetov (almaslvl@gmail.com)
- */
 public class BasicGameApp extends GameApplication {
     @Override
     protected void initSettings(GameSettings settings) {
