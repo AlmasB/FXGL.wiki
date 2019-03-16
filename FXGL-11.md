@@ -5,7 +5,7 @@
     * [[Get FXGL (Maven, Gradle, Uber)]]
     * [[Basic Game Example (FXGL 11)]]
     * [[Adding Images and Sounds (FXGL 11)]]
-    * [[Adding Collisions]]
+    * [[Adding Collisions (FXGL 11)]]
     * [[Adding Sprite Animations]]
     * [[Simple Game - Pong]]
 1. **Documentation (Basics)**
