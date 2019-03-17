@@ -10,7 +10,7 @@ Works with ![fxgl](https://img.shields.io/badge/fxgl-11.0alpha-blue.svg)
 
 By end of this tutorial you will have:
 
-<img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/fxgl11_tut3.jpg" width="600" height="600" />
+<img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/fxgl11_tut3_1.jpg" width="600" height="600" />
 
 ## Preparation
 
