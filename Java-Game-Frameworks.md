@@ -1,5 +1,4 @@
 This is a comparison of Java game frameworks that are actively being developed / maintained.
-It should help you quickly decide what framework to use for your game.
 
 Features | [JMonkey](https://github.com/jMonkeyEngine/jmonkeyengine) | [libGDX](https://github.com/libgdx/libgdx) | [PlayN](https://github.com/playn/playn) | [FXGL](https://github.com/AlmasB/FXGL)
 :---:           | :---:            | :---:                  | :---:                  | :---:
