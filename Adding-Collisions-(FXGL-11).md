@@ -8,6 +8,10 @@ Works with ![fxgl](https://img.shields.io/badge/fxgl-11.0alpha-blue.svg)
 1. Add a coin entity.
 2. Add a collision handler between the player and the coin.
 
+By end of this tutorial you will have:
+
+<img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/fxgl11_tut3.jpg" width="600" height="600" />
+
 ## Preparation
 
 For our collisions to work we first need to let FXGL know about entity types.
