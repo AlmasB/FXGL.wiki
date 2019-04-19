@@ -6,7 +6,7 @@
     * [[Basic Game Example (FXGL 11)]]
     * [[Adding Images and Sounds (FXGL 11)]]
     * [[Adding Collisions (FXGL 11)]]
-    * [[Adding Sprite Animations]]
+    * [[Adding Sprite Animations (FXGL 11)]]
     * [[Simple Game - Pong]]
 1. **Documentation (Basics)**
     * [[Directory Structure]]
