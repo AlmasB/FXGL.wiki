@@ -125,7 +125,7 @@ In the AnimationComponent constructor we set up the channels with the following 
 private AnimatedTexture texture;
 private AnimationChannel animIdle, animWalk;
 
-public DudeControl() {
+public AnimationComponent() {
     animIdle = new AnimationChannel(FXGL.image("newdude.png"), 4, 32, 42, Duration.seconds(1), 1, 1);
     animWalk = new AnimationChannel(FXGL.image("newdude.png"), 4, 32, 42, Duration.seconds(1), 0, 3);
 
@@ -187,7 +187,7 @@ public void moveLeft() {
 
 ## Adding Input
 
-The following is straightforward: we bind "A" and "D" to call DudeControl's left and right movement methods.
+The following is straightforward: we bind "A" and "D" to call AnimationComponent's left and right movement methods.
 
 ```
 @Override
