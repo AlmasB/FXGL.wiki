@@ -215,16 +215,10 @@ You should now be able to use a simple sprite sheet animation in your games!
 ```
 import com.almasb.fxgl.app.GameApplication;
 import com.almasb.fxgl.app.GameSettings;
-import com.almasb.fxgl.core.math.FXGLMath;
 import com.almasb.fxgl.dsl.FXGL;
 import com.almasb.fxgl.entity.Entity;
-import com.almasb.fxgl.entity.component.Component;
 import com.almasb.fxgl.input.UserAction;
-import com.almasb.fxgl.texture.AnimatedTexture;
-import com.almasb.fxgl.texture.AnimationChannel;
-import javafx.geometry.Point2D;
 import javafx.scene.input.KeyCode;
-import javafx.util.Duration;
 
 public class SpriteSheetAnimationApp extends GameApplication {
 
@@ -261,57 +255,67 @@ public class SpriteSheetAnimationApp extends GameApplication {
     public static void main(String[] args) {
         launch(args);
     }
+}
+```
 
-    private static class AnimationComponent extends Component {
+```
+import com.almasb.fxgl.core.math.FXGLMath;
+import com.almasb.fxgl.dsl.FXGL;
+import com.almasb.fxgl.entity.component.Component;
+import com.almasb.fxgl.texture.AnimatedTexture;
+import com.almasb.fxgl.texture.AnimationChannel;
+import javafx.geometry.Point2D;
+import javafx.util.Duration;
 
-        private int speed = 0;
+public class AnimationComponent extends Component {
 
-        private AnimatedTexture texture;
-        private AnimationChannel animIdle, animWalk;
+    private int speed = 0;
 
-        public AnimationComponent() {
-            animIdle = new AnimationChannel(FXGL.image("newdude.png"), 4, 32, 42, Duration.seconds(1), 1, 1);
-            animWalk = new AnimationChannel(FXGL.image("newdude.png"), 4, 32, 42, Duration.seconds(1), 0, 3);
+    private AnimatedTexture texture;
+    private AnimationChannel animIdle, animWalk;
 
-            texture = new AnimatedTexture(animIdle);
-        }
+    public AnimationComponent() {
+        animIdle = new AnimationChannel(FXGL.image("newdude.png"), 4, 32, 42, Duration.seconds(1), 1, 1);
+        animWalk = new AnimationChannel(FXGL.image("newdude.png"), 4, 32, 42, Duration.seconds(1), 0, 3);
 
-        @Override
-        public void onAdded() {
-            entity.getTransformComponent().setScaleOrigin(new Point2D(16, 21));
-            entity.setView(texture);
-        }
+        texture = new AnimatedTexture(animIdle);
+    }
 
-        @Override
-        public void onUpdate(double tpf) {
-            entity.translateX(speed * tpf);
+    @Override
+    public void onAdded() {
+        entity.getTransformComponent().setScaleOrigin(new Point2D(16, 21));
+        entity.setView(texture);
+    }
 
-            if (speed != 0) {
+    @Override
+    public void onUpdate(double tpf) {
+        entity.translateX(speed * tpf);
 
-                if (texture.getAnimationChannel() == animIdle) {
-                    texture.loopAnimationChannel(animWalk);
-                }
+        if (speed != 0) {
 
-                speed = (int) (speed * 0.9);
+            if (texture.getAnimationChannel() == animIdle) {
+                texture.loopAnimationChannel(animWalk);
+            }
 
-                if (FXGLMath.abs(speed) < 1) {
-                    speed = 0;
-                    texture.loopAnimationChannel(animIdle);
-                }
+            speed = (int) (speed * 0.9);
+
+            if (FXGLMath.abs(speed) < 1) {
+                speed = 0;
+                texture.loopAnimationChannel(animIdle);
             }
         }
+    }
 
-        public void moveRight() {
-            speed = 150;
+    public void moveRight() {
+        speed = 150;
 
-            getEntity().setScaleX(1);
-        }
+        getEntity().setScaleX(1);
+    }
 
-        public void moveLeft() {
-            speed = -150;
+    public void moveLeft() {
+        speed = -150;
 
-            getEntity().setScaleX(-1);
-        }
+        getEntity().setScaleX(-1);
     }
 }
 ```
