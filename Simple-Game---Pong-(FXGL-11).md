@@ -12,20 +12,21 @@ The game will look like this:
 ## Imports
 
 Create a file `PongApp.java` and
-let's import all of these and forget about them for the rest of the tutorial:
+let's import all of these and forget about them for the rest of the tutorial. **Note:** the last import (which is static) allows us to write `getInput()` instead of `FXGL.getInput()`, which makes the code concise.
 
 ```
 import com.almasb.fxgl.app.GameApplication;
-import com.almasb.fxgl.entity.Entities;
+import com.almasb.fxgl.app.GameSettings;
 import com.almasb.fxgl.entity.Entity;
 import com.almasb.fxgl.input.UserAction;
-import com.almasb.fxgl.settings.GameSettings;
 import javafx.geometry.Point2D;
 import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 import java.util.Map;
+
+import static com.almasb.fxgl.dsl.FXGL.*;
 ```
 
 ## Code
@@ -140,28 +141,28 @@ If you completed previous tutorials, this should be straightforward.
 ```
 @Override
 protected void initGame() {
-    paddle1 = spawnBat(0, getHeight() / 2 - PADDLE_HEIGHT / 2);
-    paddle2 = spawnBat(getWidth() - PADDLE_WIDTH, getHeight() / 2 - PADDLE_HEIGHT / 2);
+    paddle1 = spawnBat(0, getAppHeight() / 2 - PADDLE_HEIGHT / 2);
+    paddle2 = spawnBat(getAppWidth() - PADDLE_WIDTH, getAppHeight() / 2 - PADDLE_HEIGHT / 2);
 
-    ball = spawnBall(getWidth() / 2 - BALL_SIZE / 2, getHeight() / 2 - BALL_SIZE / 2);
+    ball = spawnBall(getAppWidth() / 2 - BALL_SIZE / 2, getAppHeight() / 2 - BALL_SIZE / 2);
 }
 
 private Entity spawnBat(double x, double y) {
-    return Entities.builder()
+    return entityBuilder()
             .at(x, y)
-            .viewFromNodeWithBBox(new Rectangle(PADDLE_WIDTH, PADDLE_HEIGHT))
+            .viewWithBBox(new Rectangle(PADDLE_WIDTH, PADDLE_HEIGHT))
             .buildAndAttach();
 }
 
 private Entity spawnBall(double x, double y) {
-    return Entities.builder()
+    return entityBuilder()
             .at(x, y)
-            .viewFromNodeWithBBox(new Rectangle(BALL_SIZE, BALL_SIZE))
+            .viewWithBBox(new Rectangle(BALL_SIZE, BALL_SIZE))
             .with("velocity", new Point2D(BALL_SPEED, BALL_SPEED))
             .buildAndAttach();
 }
 ```
-We ask the `Entities` builder to:
+We ask the `entityBuilder()` to:
 
 1. create a new entity at given x, y
 2. use the view we provide
@@ -169,7 +170,7 @@ We ask the `Entities` builder to:
 4. add the created entity to the game world.
 5. (in the case of `ball`) we also add a new entity property called "velocity" of type Point2D
 
-Thereafter, we design our UI, which consists of two `Text` objects.
+Next, we design our UI, which consists of two `Text` objects.
 Importantly, we bind the text property of these objects to the two variables we created earlier.
 This is one of the powerful features that FXGL variables provide.
 More specifically, when `score1` is updated, the `textScore1` UI object's text will be updated automatically.
@@ -183,7 +184,7 @@ protected void initUI() {
     textScore1.setTranslateX(10);
     textScore1.setTranslateY(50);
 
-    textScore2.setTranslateX(getWidth() - 30);
+    textScore2.setTranslateX(getAppWidth() - 30);
     textScore2.setTranslateY(50);
 
     textScore1.textProperty().bind(getGameState().intProperty("score1").asString());
@@ -221,7 +222,7 @@ protected void onUpdate(double tpf) {
         resetBall();
     }
 
-    if (ball.getRightX() >= getWidth()) {
+    if (ball.getRightX() >= getAppWidth()) {
         getGameState().increment("score1", +1);
         resetBall();
     }
@@ -231,8 +232,8 @@ protected void onUpdate(double tpf) {
         ball.setProperty("velocity", new Point2D(velocity.getX(), -velocity.getY()));
     }
 
-    if (ball.getBottomY() >= getHeight()) {
-        ball.setY(getHeight() - BALL_SIZE);
+    if (ball.getBottomY() >= getAppHeight()) {
+        ball.setY(getAppHeight() - BALL_SIZE);
         ball.setProperty("velocity", new Point2D(velocity.getX(), -velocity.getY()));
     }
 }
@@ -247,31 +248,30 @@ The reset method is as follows:
 
 ```
 private void resetBall() {
-    ball.setPosition(getWidth() / 2 - BALL_SIZE / 2, getHeight() / 2 - BALL_SIZE / 2);
+    ball.setPosition(getAppWidth() / 2 - BALL_SIZE / 2, getAppHeight() / 2 - BALL_SIZE / 2);
     ball.setProperty("velocity", new Point2D(BALL_SPEED, BALL_SPEED));
 }
 ```
 
 That is all!
 You've now got a simple clone of Pong.
-You can get the full source code from the next section.
+You can get the full source code below.
 
 ## Full source code
 
 ```
-package tutorial;
-
 import com.almasb.fxgl.app.GameApplication;
-import com.almasb.fxgl.entity.Entities;
+import com.almasb.fxgl.app.GameSettings;
 import com.almasb.fxgl.entity.Entity;
 import com.almasb.fxgl.input.UserAction;
-import com.almasb.fxgl.settings.GameSettings;
 import javafx.geometry.Point2D;
 import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 import java.util.Map;
+
+import static com.almasb.fxgl.dsl.FXGL.*;
 
 public class PongApp extends GameApplication {
 
@@ -329,10 +329,10 @@ public class PongApp extends GameApplication {
 
     @Override
     protected void initGame() {
-        paddle1 = spawnBat(0, getHeight() / 2 - PADDLE_HEIGHT / 2);
-        paddle2 = spawnBat(getWidth() - PADDLE_WIDTH, getHeight() / 2 - PADDLE_HEIGHT / 2);
+        paddle1 = spawnBat(0, getAppHeight() / 2 - PADDLE_HEIGHT / 2);
+        paddle2 = spawnBat(getAppWidth() - PADDLE_WIDTH, getAppHeight() / 2 - PADDLE_HEIGHT / 2);
 
-        ball = spawnBall(getWidth() / 2 - BALL_SIZE / 2, getHeight() / 2 - BALL_SIZE / 2);
+        ball = spawnBall(getAppWidth() / 2 - BALL_SIZE / 2, getAppHeight() / 2 - BALL_SIZE / 2);
     }
 
     @Override
@@ -343,7 +343,7 @@ public class PongApp extends GameApplication {
         textScore1.setTranslateX(10);
         textScore1.setTranslateY(50);
 
-        textScore2.setTranslateX(getWidth() - 30);
+        textScore2.setTranslateX(getAppWidth() - 30);
         textScore2.setTranslateY(50);
 
         textScore1.textProperty().bind(getGameState().intProperty("score1").asString());
@@ -374,7 +374,7 @@ public class PongApp extends GameApplication {
             resetBall();
         }
 
-        if (ball.getRightX() >= getWidth()) {
+        if (ball.getRightX() >= getAppWidth()) {
             getGameState().increment("score1", +1);
             resetBall();
         }
@@ -384,29 +384,29 @@ public class PongApp extends GameApplication {
             ball.setProperty("velocity", new Point2D(velocity.getX(), -velocity.getY()));
         }
 
-        if (ball.getBottomY() >= getHeight()) {
-            ball.setY(getHeight() - BALL_SIZE);
+        if (ball.getBottomY() >= getAppHeight()) {
+            ball.setY(getAppHeight() - BALL_SIZE);
             ball.setProperty("velocity", new Point2D(velocity.getX(), -velocity.getY()));
         }
     }
 
     private Entity spawnBat(double x, double y) {
-        return Entities.builder()
+        return entityBuilder()
                 .at(x, y)
-                .viewFromNodeWithBBox(new Rectangle(PADDLE_WIDTH, PADDLE_HEIGHT))
+                .viewWithBBox(new Rectangle(PADDLE_WIDTH, PADDLE_HEIGHT))
                 .buildAndAttach();
     }
 
     private Entity spawnBall(double x, double y) {
-        return Entities.builder()
+        return entityBuilder()
                 .at(x, y)
-                .viewFromNodeWithBBox(new Rectangle(BALL_SIZE, BALL_SIZE))
+                .viewWithBBox(new Rectangle(BALL_SIZE, BALL_SIZE))
                 .with("velocity", new Point2D(BALL_SPEED, BALL_SPEED))
                 .buildAndAttach();
     }
 
     private void resetBall() {
-        ball.setPosition(getWidth() / 2 - BALL_SIZE / 2, getHeight() / 2 - BALL_SIZE / 2);
+        ball.setPosition(getAppWidth() / 2 - BALL_SIZE / 2, getAppHeight() / 2 - BALL_SIZE / 2);
         ball.setProperty("velocity", new Point2D(BALL_SPEED, BALL_SPEED));
     }
 
