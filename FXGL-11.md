@@ -8,7 +8,7 @@
     * [[Adding Images and Sounds (FXGL 11)]]
     * [[Adding Collisions (FXGL 11)]]
     * [[Adding Sprite Animations (FXGL 11)]]
-    * [[Simple Game - Pong]]
+    * [[Simple Game - Pong (FXGL 11)]]
 1. **Documentation (Basics)**
     * [[Directory Structure]]
     * [[Game Architecture and Workflow]]
