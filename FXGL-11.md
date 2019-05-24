@@ -1,6 +1,7 @@
 1. [[Introduction]]
 1. **Getting Started Tutorials**
     * [[FXGL 11 Eclipse]]
+    * [[FXGL 11 Kotlin]]
     * [[FXGL 11 Migration Guide]]
     * [[FXGL 11 Customizing Menus]]
     * [[Get FXGL (Maven, Gradle, Uber)]]
