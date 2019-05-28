@@ -1,3 +1,7 @@
+## Class file has wrong version (55.0 / 52.0)
+
+If you use Java 8-10, you need FXGL 0.5.4. If you use Java 11, you need FXGL 11+.
+
 ## Linux
 
 If you are running into a `MediaException` that says `Could not create player!`, then it is highly likely that you are missing `libavcodec.so` and `libavformat.so` or their versions are not supported. This can be fixed by following the instructions [here](https://github.com/AlmasB/FXGLGames/issues/1).
