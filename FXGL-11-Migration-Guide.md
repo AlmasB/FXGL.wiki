@@ -8,6 +8,6 @@ For modular, please define `module-info.java` as follows:
 
 ```
 open module app.name {
-    requires fxgl.all;
+    requires com.almasb.fxgl.all;
 }
 ```
