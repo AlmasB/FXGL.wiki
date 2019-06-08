@@ -35,6 +35,7 @@
     * [[Building Levels]]
     * [[Writing GC-friendly Code]]
 1. **Misc**
+    * [[Latest Builds]]
     * [[Migration to 0.5.0]]
     * [[Code Snippets]]
     * [[Sample Projects]]
