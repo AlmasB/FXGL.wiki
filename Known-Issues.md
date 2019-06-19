@@ -1,6 +1,16 @@
 ## Class file has wrong version (55.0 / 52.0)
 
-If you use Java 8-10, you need FXGL 0.5.4. If you use Java 11, you need FXGL 11+.
+If you use Java 8-10, you need FXGL 0.5.4. If you use Java 11, you need FXGL 11+ and let the maven-compiler know:
+
+```
+            <plugin>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.8.0</version>
+                <configuration>
+                    <release>11</release>
+                </configuration>
+            </plugin>
+```
 
 ## Linux
 
