@@ -49,12 +49,12 @@ We are going to slightly modify our player entity creation.
 You should now have enough knowledge to understand all following method calls.
 
 ```
-player = Entities.builder()
+player = FXGL.entityBuilder()
         .type(EntityType.PLAYER)
         .at(300, 300)
-        .viewFromTextureWithBBox("brick.png")
+        .viewWithBBox("brick.png")
         .with(new CollidableComponent(true))
-        .buildAndAttach(getGameWorld());
+        .buildAndAttach();
 ```
 
 Now, both player and coin are ready to participate in collision detection.
