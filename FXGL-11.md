@@ -26,7 +26,7 @@
     * [[Core Features]]
     * [[Events and Communication]]
     * [[Annotations Metaprogramming]]
-    * [[Achievements and Notifications]]
+    * [[Achievements and Notifications (FXGL 11)]]
     * [[Customizing Menus]]
     * [[Saving and Loading]]
     * [[Adding AI]]
