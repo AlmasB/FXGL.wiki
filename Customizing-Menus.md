@@ -8,12 +8,12 @@ To provide your own menu implementation, there are two things of note:
 
 ### Menu class
 
-See [FXGLDefaultMenu](https://github.com/AlmasB/FXGL/blob/master/fxgl-base/src/main/java/com/almasb/fxgl/scene/menu/FXGLDefaultMenu.java) for sample code.
+See [FXGLDefaultMenu](https://github.com/AlmasB/FXGL/blob/master/fxgl/src/main/kotlin/com/almasb/fxgl/app/FXGLDefaultMenu.kt) for sample code.
 
 ```
 public class MyMenu extends FXGLMenu {
-    public MyMenu (GameApplication app, MenuType type) {
-        super(app, type);
+    public MyMenu(MenuType type) {
+        super(type);
 
         // code to customize the view of your menu
     }
@@ -22,19 +22,24 @@ public class MyMenu extends FXGLMenu {
 
 ### Factory class
 
-See [this](https://github.com/AlmasB/FXGL/blob/master/fxgl-samples/src/main/java/s05uimenus/CustomMenuBackgroundSample.java) for sample code.
-
 ```
 public class MySceneFactory extends SceneFactory {
 
         @Override
-        public FXGLMenu newMainMenu(GameApplication app) {
-            return ...
+        public FXGLMenu newMainMenu() {
+            return new MyMenu(MenuType.MAIN_MENU);
         }
 
         @Override
-        public FXGLMenu newGameMenu(GameApplication app) {
-            return ...
+        public FXGLMenu newGameMenu() {
+            return new MyMenu(MenuType.GAME_MENU);
         }
 }
+```
+
+### Usage of your factory
+
+```
+...
+settings.setSceneFactory(new MySceneFactory());
 ```
