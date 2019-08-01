@@ -96,7 +96,7 @@ protected void initPhysics() {
 }
 ```
 
-We specify in order, what types collides with what type (`BreakoutType.BALL, BreakoutType.BRICK`) and we get a callback (`(ball, brick) -> {}`) when a collision occurs, where the order of entities passed in is the order of types we specified.
+The `onCollisionBegin()` method can be used to handle collisions during the first frame of their occurrence. There are other similar methods `onCollision()` and `onCollisionEnd()`, which are fired during and at the end of collisions respectively. We specify in order, what types collides with what type (`BreakoutType.BALL, BreakoutType.BRICK`) and we get a callback (`(ball, brick) -> {}`) when a collision occurs, where the order of entities passed in is the order of types we specified.
 
 
 ## Full source code
