@@ -42,6 +42,7 @@ private enum BreakoutType {
 Most FXGL games will have a similar enum to define all entity types in the game. This is typically used by the physics engine to properly handle collisions. A major change in this tutorial is how we specify entity construction. Previously, we used methods, such as `spawnSomething()`. A recommended approach is to use a factory that `implements EntityFactory`:
 
 ```
+// remove the "static" modifier if the class is in a separate file than BreakoutApp.java
 public static class BreakoutFactory implements EntityFactory {
 
     @Spawns("bat")
@@ -75,7 +76,7 @@ public static class BreakoutFactory implements EntityFactory {
 }
 ```
 
-Usually, it's the only class responsible for creating entities in the game. Let's focus on the method that spawns a brick. The `@Spawns("brick")` annotation tells FXGL what informal entity name is that we are going to use when spawning an entity. For example, we can now use `spawn("brick")` to spawn an entity of type BRICK. The method signature has to match `public Entity anyMethodName(SpawnData data)`, so that extra spawning arguments can be passed in through the `SpawnData` object. The call to `.from(data)` allows FXGL to automatically set X and Y that were used to spawn the entity. For example, `spawn("brick", 100, 150)` will spawn an entity of type BRICK at (100, 150). By using `.type(BreakoutType.BRICK)` we can assign a type to our entity. Finally, use `.collidable()` to mark the entity as collidable. Other entity spawn methods are of similar format.
+Usually, it's the only class responsible for creating entities in the game. Let's focus on the method that spawns a brick. The `@Spawns("brick")` annotation tells FXGL what informal entity name we are going to use when spawning this entity. For example, we can now use `spawn("brick")` to spawn an entity of type BRICK. The method signature has to match `public Entity anyMethodName(SpawnData data)`, so that extra spawning arguments can be passed in through the `SpawnData` object. The call to `.from(data)` allows FXGL to automatically set X and Y that were used to spawn the entity. For example, `spawn("brick", 100, 150)` will spawn an entity of type BRICK at (100, 150). By using `.type(BreakoutType.BRICK)` we can assign a type to our entity. Finally, use `.collidable()` to mark the entity as collidable. Other entity spawn methods are of similar format.
 
 The last addition in this tutorial is collision handling, which is straightforward:
 
