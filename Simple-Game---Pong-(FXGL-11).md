@@ -1,5 +1,5 @@
 In this tutorial we will make a clone of the classic Pong game.
-To complete this tutorial you first need to [get FXGL](https://github.com/AlmasB/FXGL/wiki/Get-FXGL-%28Maven%2C-Gradle%2C-Uber%29) either via Maven / Gradle, or as an uber-jar.
+To complete this tutorial you first need to [get FXGL](https://github.com/AlmasB/FXGL/wiki/Get-FXGL-%28Maven%2C-Gradle%2C-Uber%29) either via Maven / Gradle, or as an uber-jar. Ensure you use FXGL 11 (e.g. `11.3`).
 This tutorial is mostly standalone, but completing previous basic tutorials will be very helpful for general understanding.
 The full source code is available at the end of this page.
 Please note that the code used here is, for simplicity, deliberately monolithic and repetitive.
