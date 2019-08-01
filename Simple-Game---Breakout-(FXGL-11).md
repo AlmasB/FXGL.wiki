@@ -31,14 +31,7 @@ import static com.almasb.fxgl.dsl.FXGL.*;
 
 This section will only explain code that is specific to this tutorial since the rest was explained in an earlier [Pong example](https://github.com/AlmasB/FXGL/wiki/Simple-Game---Pong-%28FXGL-11%29).
 
-We've added two more constants:
-
-```
-private static final int BRICK_WIDTH = 50;
-private static final int BRICK_HEIGHT = 25;
-```
-
-We also added an enum:
+We added an enum:
 
 ```
 private enum BreakoutType {
@@ -82,11 +75,27 @@ public static class BreakoutFactory implements EntityFactory {
 }
 ```
 
-Usually, it's the only class responsible for creating entities in the game. Let's focus on the method that spawns a brick.
+Usually, it's the only class responsible for creating entities in the game. Let's focus on the method that spawns a brick. The `@Spawns("brick")` annotation tells FXGL what informal entity name is that we are going to use when spawning an entity. For example, we can now use `spawn("brick")` to spawn an entity of type BRICK. The method signature has to match `public Entity anyMethodName(SpawnData data)`, so that extra spawning arguments can be passed in through the `SpawnData` object. The call to `.from(data)` allows FXGL to automatically set X and Y that were used to spawn the entity. For example, `spawn("brick", 100, 150)` will spawn an entity of type BRICK at (100, 150). By using `.type(BreakoutType.BRICK)` we can assign a type to our entity. Finally, use `.collidable()` to mark the entity as collidable. Other entity spawn methods are of similar format.
 
+The last addition in this tutorial is collision handling, which is straightforward:
 
+```
+@Override
+protected void initPhysics() {
+    onCollisionBegin(BreakoutType.BALL, BreakoutType.BRICK, (ball, brick) -> {
+        brick.removeFromWorld();
+        Point2D velocity = ball.getObject("velocity");
 
+        if (FXGLMath.randomBoolean()) {
+            ball.setProperty("velocity", new Point2D(-velocity.getX(), velocity.getY()));
+        } else {
+            ball.setProperty("velocity", new Point2D(velocity.getX(), -velocity.getY()));
+        }
+    });
+}
+```
 
+We specify in order, what types collides with what type (`BreakoutType.BALL, BreakoutType.BRICK`) and we get a callback (`(ball, brick) -> {}`) when a collision occurs, where the order of entities passed in is the order of types we specified.
 
 
 ## Full source code
