@@ -72,7 +72,7 @@ public class AnimationComponent extends Component {
     @Override
     public void onAdded() {
         entity.getTransformComponent().setScaleOrigin(new Point2D(16, 21));
-        entity.setView(texture);
+        entity.getViewComponent().addChild(texture);
     }
 
     @Override
@@ -135,12 +135,12 @@ public AnimationComponent() {
 @Override
 public void onAdded() {
     entity.getTransformComponent().setScaleOrigin(new Point2D(16, 21));
-    entity.setView(texture);
+    entity.getViewComponent().addChild(texture);
 }
 ```
 
 We set the scale origin so that when we flip the player view, it perfectly mirrors the image.
-Note that `entity.setView(texture);` is called in `onAdded()` and not in the constructor.
+Note that `entity.getViewComponent().addChild(texture);` is called in `onAdded()` and not in the constructor.
 In the constructor we don't know what entity the component will be attached to,
 whereas in `onAdded()` we do.
 
@@ -284,7 +284,7 @@ public class AnimationComponent extends Component {
     @Override
     public void onAdded() {
         entity.getTransformComponent().setScaleOrigin(new Point2D(16, 21));
-        entity.setView(texture);
+        entity.getViewComponent().addChild(texture);
     }
 
     @Override
