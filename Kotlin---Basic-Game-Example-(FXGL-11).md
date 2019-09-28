@@ -3,9 +3,14 @@ I assume that you have completed [Get FXGL](https://github.com/AlmasB/FXGL/wiki/
 Please note this tutorial is for **FXGL 11.0+** and **Java 11+**.
 If you get lost at any point, there is full source code at the bottom of the page.
 
+Works with ![fxgl](https://img.shields.io/badge/fxgl-11.5-blue.svg)
+
 ## Set up
 
 Our game is called "Target Practice". The game constantly spawns rectangles that move from left to right and our task is to shoot them.
+
+At the end of this tutorial you should have something like this:
+<img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/fxgl_kt.jpg" width="607" height="540" />
 
 I will use `package tutorial`, create a Kotlin class `KotlinGameApp` and add the following imports:
 
