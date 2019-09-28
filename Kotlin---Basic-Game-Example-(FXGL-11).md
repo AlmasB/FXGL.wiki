@@ -78,6 +78,43 @@ Next, we want to be able to spawn them:
 
 You will find that the two spawn methods are quite similar. We call an entity builder to set the type of the entity to spawn, the position (`at`), the view it's going to use (`viewWithBBox`), which is a rectangle and also we ask the view to generate a bounding box for collisions. We also set the entity to be collidable and to have a projectile component. Components define data and behaviour for each entity. The projectile component will move the entity in the given direction with given speed.
 
+## User Input
+
+The following code should be straightforward. When the `F` key is pressed, call `shoot()`.
+
+```
+    override fun initInput() {
+        onKeyDown(KeyCode.F, "Shoot") {
+            shoot()
+        }
+    }
+```
+
+## Spawning Targets
+
+In FXGL, `initGame()` can be overridden to call code before the game starts. In this game, we want to set up a timer action which fires every second to spawn a target. We can do that as follows:
+
+```
+    override fun initGame() {
+        run({
+            spawnTarget()
+        }, Duration.seconds(1.0))
+    }
+```
+
+## Collisions
+
+The last bit of code is related to adding a collision handler between bullets and targets. Essentially, we want both entities to be removed from the game world when they collide. The following code implements this logic.
+
+```
+    override fun initPhysics() {
+        onCollisionBegin(Type.BULLET, Type.TARGET) { bullet, target ->
+            bullet.removeFromWorld()
+            target.removeFromWorld()
+        }
+    }
+```
+
 ## Full Source Code
 
 ```
