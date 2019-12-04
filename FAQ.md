@@ -1,7 +1,7 @@
 If you've read the whole wiki and still got questions, you've come to the right place. Below you can see a list of questions that I have been commonly asked and their respective answers.
 
 ### Q: What is FXGL again?
-A: FXGL (FX Game Library) is a 2D game development framework based on JavaFX 8.
+A: FXGL (FX Game Library) is a 2D game development framework based on JavaFX.
 
 ### Q: What can I do with FXGL?
 A: You can build a variety of 2D and UI based games. You should be able to rewrite most of existing 2D games, but it also depends on the complexity of the game itself. In addition, as FXGL is a superset of JavaFX, you can do everything you could previously do in JavaFX, but hopefully easier and/or faster.
@@ -25,7 +25,7 @@ A: If you are serious about game development I would suggest that you use LibGDX
 A: The framework does not have any tracking code built in, so the only way I can know that it's being used if someone contacts me. So far I've been contacted by a number of academic institutions across the world, who let me know that they are using FXGL. You can see notable FXGL users [here](https://github.com/AlmasB/FXGL#community).
 
 ### Q: Does FXGL support mobile?
-A: Yes. Both Android and iOS via JavaFXPorts.
+A: Yes. Both Android and iOS via JavaFXPorts / javafx client plugin.
 
 ### Q: Does FXGL support web?
 A: Yes, via JPro.
