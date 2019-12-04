@@ -33,10 +33,7 @@
     * [[Customizing Menus]]
     * [[Saving and Loading]]
     * [[Adding AI]]
-    * [[Scripting in JS]]
-    * [[Cutscenes]]
     * [[Building Levels]]
-    * [[Writing GC-friendly Code]]
 1. **Misc**
     * [[Latest Builds]]
     * [[Code Snippets]]
