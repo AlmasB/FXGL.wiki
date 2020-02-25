@@ -83,6 +83,14 @@ The only thing we call in this example is `coin.removeFromWorld()`, which remove
 You now have the knowledge to make two entities collide with each other and listen for their collision events.
 Well done!
 
+## Summary
+
+For collisions between two entities `e1` and `e2` to work four things need to be satisfied:
+1. both `e1` and `e2` have types
+2. both `e1` and `e2` are set to collidable (have a `CollidableComponent` with value `true`)
+3. both `e1` and `e2` have at least one hit box each
+4. there is a collision handler between type of `e1` and type of `e2`
+
 ## Full Source Code
 
 ```
