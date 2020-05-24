@@ -8,9 +8,11 @@ getGameTimer().runOnceAfter(() -> {
 }, Duration.seconds(1));
 ```
 
-Note the above is equivalent to FXGL DSL (which is imported via `import static com.almasb.fxgl.dsl.FXGL.*;`):
+Note the above is equivalent to FXGL DSL:
 
 ```
+import static com.almasb.fxgl.dsl.FXGL.*;
+
 runOnce(() -> {
     // code to run once after 1 second
 }, Duration.seconds(1))
