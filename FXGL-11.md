@@ -35,6 +35,8 @@
     * [[Adding AI]]
     * [[Building Levels (FXGL 11)]]
 1. **Misc**
+    * [[Mobile Support (FXGL 11)]]
+    * [[Web Support (FXGL 11)]]
     * [[Latest Builds]]
     * [[Code Snippets]]
     * [[Sample Projects]]
