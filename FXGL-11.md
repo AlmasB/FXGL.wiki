@@ -24,7 +24,7 @@
     * [[Game World]]
     * [[Physics World]]
     * [[Game Scene]]
-    * [[Timer Actions]]
+    * [[Timer Actions (FXGL 11)]]
     * [[Math Functions]]
 1. **Documentation (Advanced)**
     * [[Core Features]]
