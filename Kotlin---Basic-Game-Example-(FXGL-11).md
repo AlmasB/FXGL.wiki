@@ -1,5 +1,5 @@
 In this tutorial we will create a very basic game.
-I assume that you have completed [Get FXGL](https://github.com/AlmasB/FXGL/wiki/Get-FXGL-%28Maven%2C-Gradle%2C-Uber%29) and have a Kotlin project in your IDE with access to the latest version of FXGL (tested with 11.5).
+I assume that you have completed [Get FXGL](https://github.com/AlmasB/FXGL/wiki/Get-FXGL-%28Maven%2C-Gradle%2C-Uber%29) and have a Kotlin project in your IDE with access to the latest version of FXGL.
 Please note this tutorial is for **FXGL 11.0+** and **Java 11+**.
 If you get lost at any point, there is full source code at the bottom of the page.
 
