@@ -3,7 +3,7 @@ I assume that you have completed [Get FXGL](https://github.com/AlmasB/FXGL/wiki/
 Please note this tutorial is for **FXGL 11.0+** and **Java 11+**.
 If you get lost at any point, there is full source code at the bottom of the page.
 
-Works with ![fxgl](https://img.shields.io/badge/fxgl-11.5-blue.svg)
+Works with ![fxgl](https://img.shields.io/badge/fxgl-11.9-blue.svg)
 
 ## Set up
 
