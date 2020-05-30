@@ -27,7 +27,7 @@ The pages with "(FXGL 11)" suffix have been updated. If the page you seek has no
     * [[Physics World]]
     * [[Game Scene]]
     * [[Timer Actions (FXGL 11)]]
-    * [[Math Functions]]
+    * [[Math Functions (FXGL 11)]]
 1. **Documentation (Advanced)**
     * [[Core Features]]
     * [[Events and Communication]]
