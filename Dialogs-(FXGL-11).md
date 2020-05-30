@@ -19,16 +19,49 @@ getDialogService().showMessageBox("This is a simple message box", () -> {
 
 ## Input Dialog
 
+```
+getDialogService().showInputBox("This is an input box. You can type stuff...", answer -> {
+    System.out.println("You typed: "+ answer);
+});
+```
+
 <img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/dialog_input.png" width="500" />
 
 ## Error Dialog
+
+```
+getDialogService().showErrorBox("This is a scary error box!", () -> {
+    // code to run after dialog is dismissed
+});
+```
 
 <img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/dialog_error.png" width="500" />
 
 ## Confirmation Dialog
 
+```
+getDialogService().showConfirmationBox("This is a confirmation box. Agree?", answer -> {
+    System.out.println("You pressed yes? " + answer);
+});
+```
+
 <img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/dialog_confirm.png" width="500" />
 
 ## Custom Dialog
+
+```
+VBox content = new VBox(
+        getUIFactoryService().newText("Line 1"),
+        getUIFactoryService().newText("Line 2"),
+        getAssetLoader().loadTexture("brick.png"),
+        getUIFactoryService().newText("Line 3"),
+        getUIFactoryService().newText("Line 4")
+);
+
+Button btnClose = getUIFactoryService().newButton("Press me to close");
+btnClose.setPrefWidth(300);
+
+getDialogService().showBox("This is a customizable box", content, btnClose);
+```
 
 <img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/dialog_custom.png" width="500" />
