@@ -1,3 +1,5 @@
+The pages with "(FXGL 11)" suffix have been updated. If the page you seek has not been updated, please [join our chat](https://gitter.im/AlmasB/FXGL) to report.
+
 1. [[Introduction]]
 1. **Getting Started Tutorials**
     * [[FXGL 11 Eclipse]]
@@ -15,9 +17,9 @@
     * --
     * [[Kotlin - Basic Game Example (FXGL 11)]]
 1. **Documentation (Basics)**
-    * [[Directory Structure]]
-    * [[Game Architecture and Workflow]]
-    * [[Entity-Component]]
+    * [[Directory Structure (FXGL 11)]]
+    * [[Game Architecture and Workflow (FXGL 11)]]
+    * [[Entity-Component (FXGL 11)]]
     * [[Input]]
     * [[Assets]]
     * [[Game State]]
