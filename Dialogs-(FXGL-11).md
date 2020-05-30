@@ -8,12 +8,27 @@ If you want a quick sample with all of these dialogs, try out [Dialogs Sample](h
 
 ## Message Dialog
 
+```
+getDialogService().showMessageBox("This is a simple message box", () -> {
+    // code to run after dialog is dismissed
+});
+```
+
+<img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/dialog_message.png" width="500" />
 
 
 ## Input Dialog
 
+<img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/dialog_input.png" width="500" />
+
 ## Error Dialog
+
+<img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/dialog_error.png" width="500" />
 
 ## Confirmation Dialog
 
+<img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/dialog_confirm.png" width="500" />
+
 ## Custom Dialog
+
+<img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/dialog_custom.png" width="500" />
