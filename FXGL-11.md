@@ -40,8 +40,6 @@ The pages with "(FXGL 11)" suffix have been updated. If the page you seek has no
     * [[Mobile Support (FXGL 11)]]
     * [[Web Support (FXGL 11)]]
     * [[Latest Builds]]
-    * [[Code Snippets]]
-    * [[Sample Projects]]
     * [[Known Issues]]
     * [[FAQ]]
     * [[Translations]]
