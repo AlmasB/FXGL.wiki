@@ -20,7 +20,7 @@ The pages with "(FXGL 11)" suffix have been updated. If the page you seek has no
     * [[Directory Structure (FXGL 11)]]
     * [[Game Architecture and Workflow (FXGL 11)]]
     * [[Entity-Component (FXGL 11)]]
-    * [[Input]]
+    * [[Input (FXGL 11)]]
     * [[Assets]]
     * [[Game State]]
     * [[Game World]]
