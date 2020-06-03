@@ -34,7 +34,8 @@ The pages with "(FXGL 11)" suffix have been updated. If the page you seek has no
     * [[Dialogs (FXGL 11)]]
     * [[Achievements and Notifications (FXGL 11)]]
     * [[Customizing Menus]]
-    * [[Saving and Loading]]
+    * [[Saving and Loading (FXGL 11)]]
+    * [[Entity States and StateComponent API (FXGL 11)]]
     * [[Adding AI]]
     * [[Building Levels (FXGL 11)]]
 1. **Misc**
