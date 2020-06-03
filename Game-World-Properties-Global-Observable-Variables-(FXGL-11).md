@@ -1,3 +1,13 @@
+You can declare game vars in your application class as follows:
+
+```
+    @Override
+    protected void initGameVars(Map<String, Object> vars) {
+        // this creates an observable integer variable with value 3
+        vars.put("lives", 3);
+    }
+```
+
 ```
 PropertyMap state = FXGL.getWorldProperties();
 ```
