@@ -23,9 +23,9 @@ The pages with "(FXGL 11)" suffix have been updated. If the page you seek has no
     * [[Input (FXGL 11)]]
     * [[Assets]]
     * [[Game State]]
-    * [[Game World]]
-    * [[Physics World]]
-    * [[Game Scene]]
+    * [[Game World (FXGL 11)]]
+    * [[Physics World (FXGL 11)]]
+    * [[Game Scene (FXGL 11)]]
     * [[Timer Actions (FXGL 11)]]
     * [[Math Functions (FXGL 11)]]
 1. **Documentation (Advanced)**
