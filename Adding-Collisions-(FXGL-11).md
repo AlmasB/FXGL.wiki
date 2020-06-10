@@ -34,7 +34,7 @@ In `initGame()`:
 FXGL.entityBuilder()
         .type(EntityType.COIN)
         .at(500, 200)
-        .viewWithBBox(new Circle(15, Color.YELLOW))
+        .viewWithBBox(new Circle(15, 15, 15, Color.YELLOW))
         .with(new CollidableComponent(true))
         .buildAndAttach();
 ```
@@ -189,7 +189,7 @@ public class BasicGameApp extends GameApplication {
         FXGL.entityBuilder()
                 .type(EntityType.COIN)
                 .at(500, 200)
-                .viewWithBBox(new Circle(15, Color.YELLOW))
+                .viewWithBBox(new Circle(15, 15, 15, Color.YELLOW))
                 .with(new CollidableComponent(true))
                 .buildAndAttach();
     }
