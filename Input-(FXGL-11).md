@@ -72,23 +72,26 @@ getInput().addTriggerListener(new TriggerListener() {
 });
 ```
 
-## Querying Keyboard/Mouse State
+Using the above listener, you can also which key / button is being pressed in this frame. For example, in `onAction()` you could add:
 
-Sometimes it is not convenient to use callbacks: maybe because you don't have access to them, or maybe the code needs to be executed some place else. In those cases you can query various details directly. For example, you can ask the input service whether a key or a mouse button is held (being pressed) at this moment in time:
+```
+if (trigger.isKey()) {
+    var keyTrigger = (KeyTrigger) trigger;
 
-```java
-if (input.isHeld(KeyCode.W)) {
-    System.out.println("W is currently held");
-}
+    // key is being pressed now
+    var key = keyTrigger.getKey();
 
-if (input.isHeld(MouseButton.PRIMARY)) {
-    System.out.println("Left mouse button is currently held");
+} else {
+    var mouseTrigger = (MouseTrigger) trigger;
+
+    // btn is being pressed now
+    var btn = mouseTrigger.getButton();
 }
 ```
 
-**Note:** because these keys / buttons are not registered as bindings, they cannot be changed by the user in the control settings. So, this should be used for very special cases and not typical user input.
+## Querying Mouse State
 
-You can also check the cursor position at any time:
+You can check the cursor position at any time:
 
 ```java
 Point2D cursorPointInWorld = input.getMouseXYWorld();
