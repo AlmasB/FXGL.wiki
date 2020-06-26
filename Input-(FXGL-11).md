@@ -72,7 +72,7 @@ getInput().addTriggerListener(new TriggerListener() {
 });
 ```
 
-Using the above listener, you can also which key / button is being pressed in this frame. For example, in `onAction()` you could add:
+Using the above listener, you can also check which key / button is being pressed in this frame. For example, in `onAction()` you could add:
 
 ```
 if (trigger.isKey()) {
