@@ -268,7 +268,7 @@ input.addAction(new UserAction("Move Right") {
     @Override
     protected void onAction() {
         player.translateX(5);
-        FXGL.getGameState().increment("pixelsMoved", +5);    
+        FXGL.getWorldProperties().increment("pixelsMoved", +5);    
     }
 }, KeyCode.D);
 ```
@@ -278,7 +278,7 @@ The last step (both for the requirement and the tutorial) is to bind our UI text
 In `initUI()` once we've created the `textPixels` object, we can do the following:
 
 ```java
-textPixels.textProperty().bind(FXGL.getGameState().intProperty("pixelsMoved").asString());
+textPixels.textProperty().bind(FXGL.getWorldProperties().intProperty("pixelsMoved").asString());
 ```
 
 After that the UI text will show how many pixels the player has moved automatically.
@@ -319,7 +319,7 @@ public class BasicGameApp extends GameApplication {
             @Override
             protected void onAction() {
                 player.translateX(5); // move right 5 pixels
-                FXGL.getGameState().increment("pixelsMoved", +5);
+                FXGL.getWorldProperties().increment("pixelsMoved", +5);
             }
         }, KeyCode.D);
 
@@ -327,7 +327,7 @@ public class BasicGameApp extends GameApplication {
             @Override
             protected void onAction() {
                 player.translateX(-5); // move left 5 pixels
-                FXGL.getGameState().increment("pixelsMoved", +5);
+                FXGL.getWorldProperties().increment("pixelsMoved", +5);
             }
         }, KeyCode.A);
 
@@ -335,7 +335,7 @@ public class BasicGameApp extends GameApplication {
             @Override
             protected void onAction() {
                 player.translateY(-5); // move up 5 pixels
-                FXGL.getGameState().increment("pixelsMoved", +5);
+                FXGL.getWorldProperties().increment("pixelsMoved", +5);
             }
         }, KeyCode.W);
 
@@ -343,7 +343,7 @@ public class BasicGameApp extends GameApplication {
             @Override
             protected void onAction() {
                 player.translateY(5); // move down 5 pixels
-                FXGL.getGameState().increment("pixelsMoved", +5);
+                FXGL.getWorldProperties().increment("pixelsMoved", +5);
             }
         }, KeyCode.S);
     }
@@ -369,7 +369,7 @@ public class BasicGameApp extends GameApplication {
         textPixels.setTranslateX(50); // x = 50
         textPixels.setTranslateY(100); // y = 100
 
-        textPixels.textProperty().bind(FXGL.getGameState().intProperty("pixelsMoved").asString());
+        textPixels.textProperty().bind(FXGL.getWorldProperties().intProperty("pixelsMoved").asString());
 
         FXGL.getGameScene().addUINode(textPixels); // add to the scene graph
     }
