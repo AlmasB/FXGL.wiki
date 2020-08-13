@@ -61,3 +61,7 @@ FXGL comes with its own collision detection and reporting mechanism.
 The API is easy to work with and provides means of identifying when the collision started, when the collision ended and whether the collision is still happening.
 See [this sample](https://github.com/AlmasB/FXGL/blob/master/fxgl-samples/src/main/java/basics/PhysicsSample.java) for info on usage.
 
+## Making HitBoxes Visible
+
+1. Enable `settings.setDeveloperMenuEnabled(true)`.
+2. When running in `ApplicationMode.DEVELOPER` or `ApplicationMode.DEBUG`, press key `1` to open developer menu where you can turn on hit boxes.
