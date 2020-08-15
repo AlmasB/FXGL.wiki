@@ -37,7 +37,7 @@ The pages with "(FXGL 11)" suffix have been updated. If the page you seek has no
     * [[Saving and Loading (FXGL 11)]]
     * [[Entity States and StateComponent API (FXGL 11)]]
     * [[Adding AI]]
-    * [[Building Levels (FXGL 11)]]
+    * [[Building Levels Using Tiled Map Editor (FXGL 11)]]
     * [[Multiplayer and Networking (FXGL 11)]]
 1. **Misc**
     * [[Mobile Support (FXGL 11)]]
