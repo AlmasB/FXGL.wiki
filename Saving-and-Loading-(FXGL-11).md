@@ -3,101 +3,33 @@ TODO:
 #### Full source code
 
 ```
+
 import com.almasb.fxgl.app.GameApplication;
 import com.almasb.fxgl.app.GameSettings;
 import com.almasb.fxgl.app.MenuItem;
 import com.almasb.fxgl.core.serialization.Bundle;
-import com.almasb.fxgl.entity.Entity;
-import com.almasb.fxgl.input.Input;
-import com.almasb.fxgl.input.UserAction;
 import com.almasb.fxgl.profile.DataFile;
 import com.almasb.fxgl.profile.SaveLoadHandler;
-import javafx.geometry.Point2D;
 import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
+import javafx.util.Duration;
 
 import java.util.EnumSet;
+import java.util.Map;
 
 import static com.almasb.fxgl.dsl.FXGL.*;
 
-/**
- * Shows how to save and load game state.
- */
-public class SaveSample extends GameApplication {
 
-    private enum Type {
-        PLAYER, ENEMY
-    }
-
-    private Entity player, enemy;
-    private PlayerControl playerControl;
-
-    // 1. the data to save/load
-    private Point2D playerPosition, enemyPosition;
-
+public class SaveLoadSample extends GameApplication {
     @Override
     protected void initSettings(GameSettings settings) {
-        settings.setWidth(800);
-        settings.setHeight(600);
-        settings.setTitle("SaveSample");
-        settings.setVersion("0.1");
         settings.setMainMenuEnabled(true);
-        settings.setUserProfileEnabled(true);
         settings.setEnabledMenuItems(EnumSet.allOf(MenuItem.class));
     }
 
     @Override
-    protected void initInput() {
-        Input input = getInput();
-
-        input.addAction(new UserAction("Move Left") {
-            @Override
-            protected void onAction() {
-                playerControl.left();
-            }
-        }, KeyCode.A);
-
-        input.addAction(new UserAction("Move Right") {
-            @Override
-            protected void onAction() {
-                playerControl.right();
-            }
-        }, KeyCode.D);
-
-        input.addAction(new UserAction("Move Up") {
-            @Override
-            protected void onAction() {
-                playerControl.up();
-            }
-        }, KeyCode.W);
-
-        input.addAction(new UserAction("Move Down") {
-            @Override
-            protected void onAction() {
-                playerControl.down();
-            }
-        }, KeyCode.S);
-
-        input.addAction(new UserAction("Rotate") {
-            @Override
-            protected void onAction() {
-                player.rotateBy(1);
-            }
-        }, KeyCode.F);
-
-        input.addAction(new UserAction("Switch Types") {
-            @Override
-            protected void onAction() {
-                if (player.getTypeComponent().isType(Type.PLAYER)) {
-                    player.getTypeComponent().setValue(Type.ENEMY);
-                    enemy.getTypeComponent().setValue(Type.PLAYER);
-                } else {
-                    player.getTypeComponent().setValue(Type.PLAYER);
-                    enemy.getTypeComponent().setValue(Type.ENEMY);
-                }
-            }
-        }, KeyCode.G);
+    protected void initGameVars(Map<String, Object> vars) {
+        vars.put("time", 0.0);
     }
 
     @Override
@@ -105,54 +37,58 @@ public class SaveSample extends GameApplication {
         getSaveLoadService().addHandler(new SaveLoadHandler() {
             @Override
             public void onSave(DataFile data) {
-                Bundle bundlePlayer = new Bundle("Player");
-                Bundle bundleEnemy = new Bundle("Enemy");
+                // create a new bundle to store your data
+                var bundle = new Bundle("gameData");
 
-                bundlePlayer.put("id", 3);
+                // store some data
+                double time = getd("time");
+                bundle.put("time", time);
 
-                data.putBundle(bundlePlayer);
-                data.putBundle(bundleEnemy);
+                // give the bundle to data file
+                data.putBundle(bundle);
             }
 
             @Override
             public void onLoad(DataFile data) {
-                Bundle bundlePlayer = data.getBundle("Player");
-                Bundle bundleEnemy = data.getBundle("Enemy");
+                // get your previously saved bundle
+                var bundle = data.getBundle("gameData");
 
-                System.out.println(bundlePlayer);
-                System.out.println(bundleEnemy);
+                // retrieve some data
+                double time = bundle.get("time");
+
+                // update your game with saved data
+                set("time", time);
             }
         });
     }
 
     @Override
-    protected void initGame() {
-        initGame(new Point2D(100, 100), new Point2D(200, 100));
+    protected void initInput() {
+        onKeyDown(KeyCode.F, "Save", () -> {
+            getSaveLoadService().saveAndWriteTask("save1.sav").run();
+        });
+
+        onKeyDown(KeyCode.G, "Load", () -> {
+            getSaveLoadService().readAndLoadTask("save1.sav").run();
+        });
     }
 
-    private void initGame(Point2D playerPos, Point2D enemyPos) {
-        playerPosition = playerPos;
-        enemyPosition = enemyPos;
+    @Override
+    protected void initGame() {
+        run(() -> inc("time", 1.0), Duration.seconds(1.0));
+    }
 
-        player = entityBuilder()
-                .type(Type.PLAYER)
-                .at(playerPosition)
-                .view(new Rectangle(40, 40, Color.BLUE))
-                .build();
+    @Override
+    protected void initUI() {
+        var text = getUIFactoryService().newText("", Color.BLACK, 18.0);
+        text.textProperty().bind(getdp("time").asString());
 
-        playerControl = new PlayerControl();
-        player.addComponent(playerControl);
-
-        enemy = new Entity();
-//        enemy.getTypeComponent().setValue(Type.ENEMY);
-//        enemy.getPositionComponent().setValue(enemyPosition);
-//        enemy.getViewComponent().setView(new EntityView(new Rectangle(40, 40, Color.RED)));
-
-        getGameWorld().addEntities(player, enemy);
+        addUINode(text, 100, 100);
     }
 
     public static void main(String[] args) {
         launch(args);
     }
 }
+
 ```
