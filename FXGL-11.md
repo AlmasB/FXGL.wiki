@@ -2,10 +2,6 @@ The pages with "(FXGL 11)" suffix have been updated. If the page you seek has no
 
 1. [[Introduction]]
 1. **Getting Started Tutorials**
-    * [[FXGL 11 Eclipse]]
-    * [[FXGL 11 Kotlin]]
-    * [FXGL 11 Gradle](https://github.com/AlmasB/FXGL-MavenGradle)
-    * [[FXGL 11 Migration Guide]]
     * [[Get FXGL (Maven, Gradle, Uber)]]
     * [[Basic Game Example (FXGL 11)]]
     * [[Adding Images and Sounds (FXGL 11)]]
@@ -15,6 +11,11 @@ The pages with "(FXGL 11)" suffix have been updated. If the page you seek has no
     * [[Simple Game - Breakout (FXGL 11)]]
     * --
     * [[Kotlin - Basic Game Example (FXGL 11)]]
+    * --
+    * [[FXGL 11 Eclipse]]
+    * [[FXGL 11 Kotlin]]
+    * [FXGL 11 Gradle](https://github.com/AlmasB/FXGL-MavenGradle)
+    * [[FXGL 11 Migration Guide]]
 1. **Documentation (Basics)**
     * [[Directory Structure (FXGL 11)]]
     * [[Game Architecture and Workflow (FXGL 11)]]
