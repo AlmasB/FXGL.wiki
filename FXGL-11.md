@@ -42,7 +42,6 @@ The pages with "(FXGL 11)" suffix have been updated. If the page you seek has no
     * [[Multiplayer and Networking (FXGL 11)]]
 1. **Misc**
     * [[Mobile and Web Support (FXGL 11)]]
-    * [[Web Support (FXGL 11)]]
     * [[Latest Builds]]
     * [[Known Issues]]
     * [[FAQ]]
