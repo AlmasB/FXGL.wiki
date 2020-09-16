@@ -1,1 +1,0 @@
-Please see a [demo repo](https://github.com/AlmasB/FXGL-WebApp).
