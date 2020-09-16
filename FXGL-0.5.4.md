@@ -1,3 +1,5 @@
+FXGL 0.5.4 is for Java 8-10. For Java 11+, please use FXGL 11.
+
 1. [[Introduction]]
 1. **Getting Started Tutorials**
     * [[FXGL 11 Migration Guide]]
