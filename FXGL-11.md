@@ -6,7 +6,6 @@ The pages with "(FXGL 11)" suffix have been updated. If the page you seek has no
     * [[FXGL 11 Kotlin]]
     * [FXGL 11 Gradle](https://github.com/AlmasB/FXGL11-Gradle)
     * [[FXGL 11 Migration Guide]]
-    * [[FXGL 11 Customizing Menus]]
     * [[Get FXGL (Maven, Gradle, Uber)]]
     * [[Basic Game Example (FXGL 11)]]
     * [[Adding Images and Sounds (FXGL 11)]]
@@ -30,6 +29,7 @@ The pages with "(FXGL 11)" suffix have been updated. If the page you seek has no
     * [[Math Functions (FXGL 11)]]
 1. **Documentation (Advanced)**
     * [[Core Features]]
+    * [[FXGL 11 Customizing Menus]]
     * [[Events and Communication]]
     * [[Dialogs (FXGL 11)]]
     * [[Achievements and Notifications (FXGL 11)]]
