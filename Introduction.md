@@ -35,9 +35,6 @@ The following books / resources also play an influential role in the FXGL develo
 
 ## Get Started
 
-The sidebar (on the right) contains links in order of importance.
-So, first you can do quick "get started" tutorials; they will give you a feel for FXGL.
-Next, a "must read" basic documentation if you are planning to use FXGL.
-Finally, if you really want to invest time understanding FXGL concepts, there's advanced documentation.
+Use the sidebar (on the right) to choose your FXGL version.
 
 [[Get FXGL (Maven, Gradle, Uber)]]
