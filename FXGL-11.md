@@ -4,7 +4,7 @@ The pages with "(FXGL 11)" suffix have been updated. If the page you seek has no
 1. **Getting Started Tutorials**
     * [[FXGL 11 Eclipse]]
     * [[FXGL 11 Kotlin]]
-    * [FXGL 11 Gradle](https://github.com/AlmasB/FXGL11-Gradle)
+    * [FXGL 11 Gradle](https://github.com/AlmasB/FXGL-MavenGradle)
     * [[FXGL 11 Migration Guide]]
     * [[Get FXGL (Maven, Gradle, Uber)]]
     * [[Basic Game Example (FXGL 11)]]
