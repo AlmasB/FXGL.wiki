@@ -6,7 +6,7 @@ TODO:
 
 ## Networking
 
-Present in FXGL 11.11+.
+Present in FXGL 11.11+. [YouTube tutorial](https://www.youtube.com/watch?v=-sXkHTQKszk)
 
 The `fxgl-net` module contains the `NetService` API, which can be obtained by calling `FXGL.getNetService()`. The service provides developers with the ability to send arbitrary data from one endpoint (e.g. server) to another (e.g. client). Both single and multiple clients are supported. The FXGL networking API provides the same high-level API to both TCP and UDP communications.
 
