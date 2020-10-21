@@ -8,7 +8,7 @@ To provide your own menu implementation, there are two things of note:
 
 ### Menu class
 
-See [FXGLDefaultMenu](https://github.com/AlmasB/FXGL/blob/master/fxgl/src/main/kotlin/com/almasb/fxgl/app/FXGLDefaultMenu.kt) for sample code.
+See [FXGLDefaultMenu](https://github.com/AlmasB/FXGL/blob/master/fxgl/src/main/kotlin/com/almasb/fxgl/app/scene/FXGLDefaultMenu.kt) for sample code.
 
 ```
 public class MyMenu extends FXGLMenu {
