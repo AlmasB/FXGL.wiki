@@ -1,6 +1,6 @@
 ### Graphics & UI
 
-* JavaFX 8-9
+* JavaFX 15
 * Multi-Layer Rendering
 * Parallax Background
 * Canvas Particle System
