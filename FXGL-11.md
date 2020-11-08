@@ -34,6 +34,7 @@ The pages with "(FXGL 11)" suffix have been updated. If the page you seek has no
     * [[FXGL 11 Customizing Menus]]
     * [[Events and Communication]]
     * [[Dialogs (FXGL 11)]]
+    * [[Narrative and Dialogue System (FXGL 11)]]
     * [[Achievements and Notifications (FXGL 11)]]
     * [[Customizing Menus]]
     * [[Saving and Loading (FXGL 11)]]
