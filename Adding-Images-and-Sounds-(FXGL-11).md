@@ -192,5 +192,5 @@ public class BasicGameApp extends GameApplication {
 
 Enjoy!
 
-Want some more? Next tutorial - [[Adding Collisions (FXGL 11)]].
-When ready, feel free to experiment with pre-made [games](https://github.com/AlmasB/FXGLGames).
+Want some more? Next tutorial - [[Adding Collisions (FXGL 11)]]. Feel free to play FXGL games [on itch.io](https://fxgl.itch.io/)
+When ready, experiment with their [source code](https://github.com/AlmasB/FXGLGames).
