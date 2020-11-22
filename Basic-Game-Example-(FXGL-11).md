@@ -15,7 +15,7 @@ First, let's define some requirements for our simple game:
 4. UI is represented by a single line of text.
 5. When the player moves, the UI text updates to show how many pixels the player has moved during his lifetime.
 
-At the end of this tutorial you should have something like this:
+At the end of this tutorial you should have something like this (maybe slightly different):
 <img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/tutorials/basic_game_example.jpg" width="600" height="600" />
 
 Although it may not look like a game, it will help you understand the basic features of FXGL.
