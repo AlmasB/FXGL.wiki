@@ -3,11 +3,11 @@ Please complete it first if you haven't done so.
 
 ## Tutorial Brief
 
-Works with ![fxgl](https://img.shields.io/badge/fxgl-11.0alpha-blue.svg)
+Works with ![fxgl](https://img.shields.io/badge/fxgl-11.11-blue.svg)
 
 1. Replace player view by an image.
 2. Add an image to the game UI.
-3. Play a sound when pixels moved is divisible by 100.
+3. Play a sound when `pixelsMoved` is divisible by 100.
 
 By end of this tutorial you will have:
 
@@ -22,7 +22,7 @@ Using the previous tutorial's project, create the `assets` directory in:
 
 **Note**: you can read more on the standard [[Directory Structure]].
 
-Create `textures` and `sounds` directories in `assets`.
+Create `textures` and `sounds` directories in `assets` (ensure there are no typos).
 I will use this [image](https://github.com/AlmasB/FXGL/blob/master/fxgl-samples/src/main/resources/assets/textures/brick.png) and this [sound](https://github.com/AlmasB/FXGL/blob/master/fxgl-samples/src/main/resources/assets/sounds/drop.wav).
 To download, click on the link and then click "Download".
 You can use your own or download these ones.
@@ -81,17 +81,14 @@ We can do that by calling `FXGL.play("drop.wav")` - this will call the `AssetLoa
 To keep things interesting in `initInput()` we can add:
 
 ```java
-input.addAction(new UserAction("Play Sound") {
-    @Override
-    protected void onActionBegin() {
-        FXGL.play("drop.wav");
-    }
-}, KeyCode.F);   
+FXGL.onKeyDown(KeyCode.F, () -> {
+    FXGL.play("drop.wav");
+}); 
 ```
 
 You should be able to guess what it does.
-When `F` is pressed the sound will be played.
-Note the `onActionBegin` as opposed to `onAction`.
+When `F` is pressed, the sound will be played.
+Note the `onKeyDown` as opposed to `onKey`.
 The former means to execute the action only once, in the same frame when the key is pressed.
 
 We could, as with `Texture`, call `FXGL.getAssetLoader().loadSound("drop.wav")`, apply some settings and then play it.
@@ -116,6 +113,8 @@ import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 import java.util.Map;
 
+import static com.almasb.fxgl.dsl.FXGL.*;
+
 public class BasicGameApp extends GameApplication {
     @Override
     protected void initSettings(GameSettings settings) {
@@ -127,46 +126,29 @@ public class BasicGameApp extends GameApplication {
 
     @Override
     protected void initInput() {
-        Input input = FXGL.getInput();
+        onKey(KeyCode.D, () -> {
+            player.translateX(5); // move right 5 pixels
+            inc("pixelsMoved", +5);
+        });
 
-        input.addAction(new UserAction("Move Right") {
-            @Override
-            protected void onAction() {
-                player.translateX(5); // move right 5 pixels
-                FXGL.getGameState().increment("pixelsMoved", +5);
-            }
-        }, KeyCode.D);
+        onKey(KeyCode.A, () -> {
+            player.translateX(-5); // move left 5 pixels
+            inc("pixelsMoved", -5);
+        });
 
-        input.addAction(new UserAction("Move Left") {
-            @Override
-            protected void onAction() {
-                player.translateX(-5); // move left 5 pixels
-                FXGL.getGameState().increment("pixelsMoved", +5);
-            }
-        }, KeyCode.A);
+        onKey(KeyCode.W, () -> {
+            player.translateY(-5); // move up 5 pixels
+            inc("pixelsMoved", +5);
+        });
 
-        input.addAction(new UserAction("Move Up") {
-            @Override
-            protected void onAction() {
-                player.translateY(-5); // move up 5 pixels
-                FXGL.getGameState().increment("pixelsMoved", +5);
-            }
-        }, KeyCode.W);
+        onKey(KeyCode.S, () -> {
+            player.translateY(5); // move down 5 pixels
+            inc("pixelsMoved", +5);
+        });
 
-        input.addAction(new UserAction("Move Down") {
-            @Override
-            protected void onAction() {
-                player.translateY(5); // move down 5 pixels
-                FXGL.getGameState().increment("pixelsMoved", +5);
-            }
-        }, KeyCode.S);
-
-        input.addAction(new UserAction("Play Sound") {
-            @Override
-            protected void onActionBegin() {
-                FXGL.play("drop.wav");
-            }
-        }, KeyCode.F);
+        onKeyDown(KeyCode.F, () -> {
+            play("drop.wav");
+        });
     }
 
     @Override
@@ -178,7 +160,7 @@ public class BasicGameApp extends GameApplication {
 
     @Override
     protected void initGame() {
-        player = FXGL.entityBuilder()
+        player = entityBuilder()
                 .at(300, 300)
                 //.view(new Rectangle(25, 25, Color.BLUE))
                 .view("brick.png")
@@ -191,15 +173,15 @@ public class BasicGameApp extends GameApplication {
         textPixels.setTranslateX(50); // x = 50
         textPixels.setTranslateY(100); // y = 100
 
-        textPixels.textProperty().bind(FXGL.getGameState().intProperty("pixelsMoved").asString());
+        textPixels.textProperty().bind(getGameState().intProperty("pixelsMoved").asString());
 
-        FXGL.getGameScene().addUINode(textPixels); // add to the scene graph
+        getGameScene().addUINode(textPixels); // add to the scene graph
 
-        var brickTexture = FXGL.getAssetLoader().loadTexture("brick.png");
+        var brickTexture = getAssetLoader().loadTexture("brick.png");
         brickTexture.setTranslateX(50);
         brickTexture.setTranslateY(450);
 
-        FXGL.getGameScene().addUINode(brickTexture);
+        getGameScene().addUINode(brickTexture);
     }
 
     public static void main(String[] args) {
@@ -211,4 +193,4 @@ public class BasicGameApp extends GameApplication {
 Enjoy!
 
 Want some more? Next tutorial - [[Adding Collisions (FXGL 11)]].
-Explore [[Core Features]], or experiment with pre-made [games](https://github.com/AlmasB/FXGLGames).
+When ready, feel free to experiment with pre-made [games](https://github.com/AlmasB/FXGLGames).
