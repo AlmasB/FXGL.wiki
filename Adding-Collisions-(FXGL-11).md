@@ -3,7 +3,7 @@ Please complete it first if you haven't done so.
 
 ## Tutorial Brief
 
-Works with ![fxgl](https://img.shields.io/badge/fxgl-11.0alpha-blue.svg)
+Works with ![fxgl](https://img.shields.io/badge/fxgl-11.11-blue.svg)
 
 1. Add a coin entity.
 2. Add a collision handler between the player and the coin.
@@ -93,6 +93,12 @@ For collisions between two entities `e1` and `e2` to work four things need to be
 
 ## Full Source Code
 
+Note the static import:
+
+```
+import static com.almasb.fxgl.dsl.FXGL.*;
+```
+
 ```
 package tutorial;
 
@@ -109,6 +115,8 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.text.Text;
 import java.util.Map;
+
+import static com.almasb.fxgl.dsl.FXGL.*;
 
 /**
  * @author Almas Baimagambetov (almaslvl@gmail.com)
@@ -128,46 +136,29 @@ public class BasicGameApp extends GameApplication {
 
     @Override
     protected void initInput() {
-        Input input = FXGL.getInput();
+        onKey(KeyCode.D, () -> {
+            player.translateX(5); // move right 5 pixels
+            inc("pixelsMoved", +5);
+        });
 
-        input.addAction(new UserAction("Move Right") {
-            @Override
-            protected void onAction() {
-                player.translateX(5); // move right 5 pixels
-                FXGL.getGameState().increment("pixelsMoved", +5);
-            }
-        }, KeyCode.D);
+        onKey(KeyCode.A, () -> {
+            player.translateX(-5); // move left 5 pixels
+            inc("pixelsMoved", -5);
+        });
 
-        input.addAction(new UserAction("Move Left") {
-            @Override
-            protected void onAction() {
-                player.translateX(-5); // move left 5 pixels
-                FXGL.getGameState().increment("pixelsMoved", +5);
-            }
-        }, KeyCode.A);
+        onKey(KeyCode.W, () -> {
+            player.translateY(-5); // move up 5 pixels
+            inc("pixelsMoved", +5);
+        });
 
-        input.addAction(new UserAction("Move Up") {
-            @Override
-            protected void onAction() {
-                player.translateY(-5); // move up 5 pixels
-                FXGL.getGameState().increment("pixelsMoved", +5);
-            }
-        }, KeyCode.W);
+        onKey(KeyCode.S, () -> {
+            player.translateY(5); // move down 5 pixels
+            inc("pixelsMoved", +5);
+        });
 
-        input.addAction(new UserAction("Move Down") {
-            @Override
-            protected void onAction() {
-                player.translateY(5); // move down 5 pixels
-                FXGL.getGameState().increment("pixelsMoved", +5);
-            }
-        }, KeyCode.S);
-
-        input.addAction(new UserAction("Play Sound") {
-            @Override
-            protected void onActionBegin() {
-                FXGL.play("drop.wav");
-            }
-        }, KeyCode.F);
+        onKeyDown(KeyCode.F, () -> {
+            play("drop.wav");
+        });
     }
 
     @Override
@@ -179,14 +170,14 @@ public class BasicGameApp extends GameApplication {
 
     @Override
     protected void initGame() {
-        player = FXGL.entityBuilder()
+        player = entityBuilder()
                 .type(EntityType.PLAYER)
                 .at(300, 300)
                 .viewWithBBox("brick.png")
                 .with(new CollidableComponent(true))
                 .buildAndAttach();
 
-        FXGL.entityBuilder()
+        entityBuilder()
                 .type(EntityType.COIN)
                 .at(500, 200)
                 .viewWithBBox(new Circle(15, 15, 15, Color.YELLOW))
@@ -196,7 +187,7 @@ public class BasicGameApp extends GameApplication {
 
     @Override
     protected void initPhysics() {
-        FXGL.getPhysicsWorld().addCollisionHandler(new CollisionHandler(EntityType.PLAYER, EntityType.COIN) {
+        getPhysicsWorld().addCollisionHandler(new CollisionHandler(EntityType.PLAYER, EntityType.COIN) {
 
             // order of types is the same as passed into the constructor
             @Override
@@ -212,15 +203,15 @@ public class BasicGameApp extends GameApplication {
         textPixels.setTranslateX(50); // x = 50
         textPixels.setTranslateY(100); // y = 100
 
-        textPixels.textProperty().bind(FXGL.getGameState().intProperty("pixelsMoved").asString());
+        textPixels.textProperty().bind(getWorldProperties().intProperty("pixelsMoved").asString());
 
-        FXGL.getGameScene().addUINode(textPixels); // add to the scene graph
+        getGameScene().addUINode(textPixels); // add to the scene graph
 
-        var brickTexture = FXGL.getAssetLoader().loadTexture("brick.png");
+        var brickTexture = getAssetLoader().loadTexture("brick.png");
         brickTexture.setTranslateX(50);
         brickTexture.setTranslateY(450);
 
-        FXGL.getGameScene().addUINode(brickTexture);
+        getGameScene().addUINode(brickTexture);
     }
 
     public static void main(String[] args) {
