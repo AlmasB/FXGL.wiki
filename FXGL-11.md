@@ -30,6 +30,7 @@ The pages with "(FXGL 11)" suffix have been updated. If the page you seek has no
     * [[Math Functions (FXGL 11)]]
 1. **Documentation (Advanced)**
     * [[Core Features]]
+    * [[Animations and Interpolators]]
     * [[Scenes SubScenes Screens (FXGL 11)]]
     * [[FXGL 11 Customizing Menus]]
     * [[Events and Communication]]
