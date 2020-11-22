@@ -13,7 +13,7 @@ First, let's define some requirements for our simple game:
 2. A player on the screen, represented by a blue rectangle.
 3. The player can be moved by pressing W, S, A or D on the keyboard.
 4. UI is represented by a single line of text.
-5. When the player moves, the UI text updates to show how many pixels the player has moved during his lifetime.
+5. When the player moves, the UI text updates to show how many pixels the player has moved during its lifetime.
 
 At the end of this tutorial you should have something like this (maybe slightly different):
 <img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/tutorials/basic_game_example.jpg" width="600" height="600" />
@@ -26,8 +26,7 @@ After you have finished this tutorial, you can build a variety of simple games.
 Now that we have a rough idea of what we are expecting from the game, we can go back to the IDE and create a package for our game.
 
 **Note**: the directory structure is similar to the Maven directory structure, however, if you don't know what this is, don't worry.
-We will cover the structure at a later stage.
-At this point having "src" as the main source directory is sufficient. 
+We will cover the structure at a later stage. At this point having "src" as the main source directory is sufficient. 
 
 I'm going to use "**tutorial**" as the package name.
 
@@ -101,7 +100,7 @@ We now achieved our requirement 1. Was easy, right?
 
 ## Requirement 2 (Player)
 
-The next step is to add a player and show him on the screen.
+The next step is to add a player on the screen.
 We are going to do this in `initGame()`.
 In short, this is where you set up all the stuff that needs to be ready before the game starts.
 
@@ -119,10 +118,7 @@ protected void initGame() {
 
 (**Note**: it is important for saving/loading systems that we don't initialize instance level fields on declaration but do it in 'initGame()'.)
 
-If you are not familiar with fluent API, then this is a lot to take in one go.
-So we'll start slowly.
-There is an instance level field named `player` of type `Entity`.
-An entity is basically a game object.
+If you are not familiar with fluent API, then this is a lot to take in one go. So we'll start slowly. There is an instance level field named `player` of type `Entity`. An entity is basically a game object.
 This is everything you need to know about it for now.
 `FXGL.entityBuilder()` is a preferred way to build entities.
 By calling `.at()` we position the entity where we want.
@@ -165,7 +161,7 @@ We first get the input object.
 As you've noticed to use most of the FXGL functionality all you need to do is call `FXGL.***` and your IDE will show you all the functions you can call.
 Next, we add an action, followed by a key code.
 Again, if you've used JavaFX before then you'll know that these are exactly the same key codes used in event handlers.
-We are basically saying: when 'D' is pressed, do the action we've created.
+We are saying: when 'D' is pressed, do the action we've created.
 Now let's look at the action itself.
 When we create an action, we also give it a name - "Move Right".
 It is important, as this is fed directly to the controls and menu systems where the user can change them anytime.
@@ -189,7 +185,7 @@ protected void initInput() {
 }
 ```
 
-This also results in the player entity moving 5 pixels to the right and is equivalent to the code we wrote earlier. However, I think you'll agree that this API (known as DSL) is much more concise. This can be shortened further if you statically import `FXGL.*` calls, i.e.:
+This also results in the player entity moving 5 pixels to the right and is (almost) equivalent to the code we wrote earlier. However, I think you'll agree that this API (known as DSL) is much more concise. This can be shortened further if you statically import `FXGL.*` calls, i.e.:
 
 ```
 import static com.almasb.fxgl.dsl.FXGL.*;
@@ -240,8 +236,7 @@ For most UI objects we simply use JavaFX objects, since there is no need to re-i
 You should note that when we added an entity to the world, the game scene
 picked up the fact that the entity had a view associated with it.
 Hence, the game scene _magically_ added the entity to the scene graph.
-With UI objects **we** are responsible for their additions to the scene graph and we can do so
-by calling `getGameScene().addUINode()`.
+With UI objects **we** are responsible for their additions to the scene graph and we can do so by calling `getGameScene().addUINode()`.
 
 That's it for the requirement 4.
 Keep it up!
@@ -283,7 +278,7 @@ After that the UI text will show how many pixels the player has moved automatica
 
 You now have a basic FXGL game.
 Hopefully you've had fun.
-Here's the full source code of this tutorial:
+Here's the full source code of this tutorial with all `FXGL.*` calls statically imported.
 
 ```
 package tutorial;
@@ -299,6 +294,8 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 import java.util.Map;
+
+import static com.almasb.fxgl.dsl.FXGL.*;
 
 public class BasicGameApp extends GameApplication {
     @Override
@@ -341,7 +338,7 @@ public class BasicGameApp extends GameApplication {
 
     @Override
     protected void initGame() {
-        player = FXGL.entityBuilder()
+        player = entityBuilder()
                 .at(300, 300)
                 .view(new Rectangle(25, 25, Color.BLUE))
                 .buildAndAttach();
@@ -353,9 +350,9 @@ public class BasicGameApp extends GameApplication {
         textPixels.setTranslateX(50); // x = 50
         textPixels.setTranslateY(100); // y = 100
 
-        textPixels.textProperty().bind(FXGL.getWorldProperties().intProperty("pixelsMoved").asString());
+        textPixels.textProperty().bind(getWorldProperties().intProperty("pixelsMoved").asString());
 
-        FXGL.getGameScene().addUINode(textPixels); // add to the scene graph
+        getGameScene().addUINode(textPixels); // add to the scene graph
     }
 
     public static void main(String[] args) {
