@@ -220,5 +220,5 @@ public class BasicGameApp extends GameApplication {
 }
 ```
 
-Want some more?
-Explore [[Core Features]], or experiment with pre-made [games](https://github.com/AlmasB/FXGLGames).
+Want some more? Feel free to play FXGL games [on itch.io](https://fxgl.itch.io/)
+When ready, experiment with their [source code](https://github.com/AlmasB/FXGLGames).
