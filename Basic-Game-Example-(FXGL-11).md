@@ -1,11 +1,11 @@
 In this tutorial we will create a very basic game.
 I assume that you have completed [Get FXGL](https://github.com/AlmasB/FXGL/wiki/Get-FXGL-%28Maven%2C-Gradle%2C-Uber%29) and have a Java project in your IDE with access to the latest version of FXGL.
-Please note this tutorial is for **FXGL 11.0+** and **Java 11+**.
+Please note this tutorial is for **FXGL 11+** and **Java 11+**.
 If you get lost at any point, there is full source code at the bottom of the page.
 
 ## Game Requirements
 
-Works with ![fxgl](https://img.shields.io/badge/fxgl-11.0alpha-blue.svg)
+Works with ![fxgl](https://img.shields.io/badge/fxgl-11.11-blue.svg)
 
 First, let's define some requirements for our simple game:
 
@@ -144,8 +144,7 @@ Great, we just hit requirement number 2!
 
 ## Requirement 3 (Input)
 
-We will now proceed with the requirement related to user input.
-We put the input handling code in `initInput()`.
+We will now proceed with the requirement related to user input. We put the input handling code in `initInput()`. The below code shows the "full" API for adding an input action. After considering it, we will see how to use simpler API.
 
 ```java
 @Override
@@ -179,41 +178,43 @@ We call `player.translateX(5)`, which translates its X coordinate by 5 pixels.
 
 (**Note**: translate is a terminology used in computer graphics and means move.)
 
-This results in the player entity moving 5 pixels to the right.
-You can probably guess what the rest of the input code will look like, but just in case, here it is for 'W', 'S' and 'A'.
+Now let's shorten it:
+
+```
+@Override
+protected void initInput() {
+    FXGL.onKey(KeyCode.D, () -> {
+        player.translateX(5); // move right 5 pixels
+    });
+}
+```
+
+This also results in the player entity moving 5 pixels to the right and is equivalent to the code we wrote earlier. However, I think you'll agree that this API (known as DSL) is much more concise. This can be shortened further if you statically import `FXGL.*` calls, i.e.:
+
+```
+import static com.almasb.fxgl.dsl.FXGL.*;
+```
+
+However, to avoid introducing too many new concepts, we won't do that just yet. You can probably guess what the rest of the input code will look like, but just in case, here it is in full.
 
 ```java
 @Override
 protected void initInput() {
-    Input input = FXGL.getInput();
+    FXGL.onKey(KeyCode.D, () -> {
+        player.translateX(5); // move right 5 pixels
+    });
 
-    input.addAction(new UserAction("Move Right") {
-        @Override
-        protected void onAction() {
-            player.translateX(5); // move right 5 pixels
-        }
-    }, KeyCode.D);
+    FXGL.onKey(KeyCode.A, () -> {
+        player.translateX(-5); // move left 5 pixels
+    });
 
-    input.addAction(new UserAction("Move Left") {
-        @Override
-        protected void onAction() {
-            player.translateX(-5); // move left 5 pixels
-        }
-    }, KeyCode.A);
+    FXGL.onKey(KeyCode.W, () -> {
+        player.translateY(-5); // move up 5 pixels
+    });
 
-    input.addAction(new UserAction("Move Up") {
-        @Override
-        protected void onAction() {
-            player.translateY(-5); // move up 5 pixels
-        }
-    }, KeyCode.W);
-
-    input.addAction(new UserAction("Move Down") {
-        @Override
-        protected void onAction() {
-            player.translateY(5); // move down 5 pixels
-        }
-    }, KeyCode.S);
+    FXGL.onKey(KeyCode.S, () -> {
+        player.translateY(5); // move down 5 pixels
+    });
 }
 ```
 
@@ -264,13 +265,10 @@ Then we need to update the variable when the player moves.
 We can do this in the input handling section.
 
 ```java
-input.addAction(new UserAction("Move Right") {
-    @Override
-    protected void onAction() {
-        player.translateX(5);
-        FXGL.getWorldProperties().increment("pixelsMoved", +5);    
-    }
-}, KeyCode.D);
+FXGL.onKey(KeyCode.D, () -> {
+    player.translateX(5); // move right 5 pixels
+    FXGL.inc("pixelsMoved", +5);
+});
 ```
 
 I'll let you do the same with the rest of movement actions (left, up and down).
@@ -313,39 +311,25 @@ public class BasicGameApp extends GameApplication {
 
     @Override
     protected void initInput() {
-        Input input = FXGL.getInput();
+        onKey(KeyCode.D, () -> {
+            player.translateX(5); // move right 5 pixels
+            inc("pixelsMoved", +5);
+        });
 
-        input.addAction(new UserAction("Move Right") {
-            @Override
-            protected void onAction() {
-                player.translateX(5); // move right 5 pixels
-                FXGL.getWorldProperties().increment("pixelsMoved", +5);
-            }
-        }, KeyCode.D);
+        onKey(KeyCode.A, () -> {
+            player.translateX(-5); // move left 5 pixels
+            inc("pixelsMoved", -5);
+        });
 
-        input.addAction(new UserAction("Move Left") {
-            @Override
-            protected void onAction() {
-                player.translateX(-5); // move left 5 pixels
-                FXGL.getWorldProperties().increment("pixelsMoved", +5);
-            }
-        }, KeyCode.A);
+        onKey(KeyCode.W, () -> {
+            player.translateY(-5); // move up 5 pixels
+            inc("pixelsMoved", +5);
+        });
 
-        input.addAction(new UserAction("Move Up") {
-            @Override
-            protected void onAction() {
-                player.translateY(-5); // move up 5 pixels
-                FXGL.getWorldProperties().increment("pixelsMoved", +5);
-            }
-        }, KeyCode.W);
-
-        input.addAction(new UserAction("Move Down") {
-            @Override
-            protected void onAction() {
-                player.translateY(5); // move down 5 pixels
-                FXGL.getWorldProperties().increment("pixelsMoved", +5);
-            }
-        }, KeyCode.S);
+        onKey(KeyCode.S, () -> {
+            player.translateY(5); // move down 5 pixels
+            inc("pixelsMoved", +5);
+        });
     }
 
     @Override
