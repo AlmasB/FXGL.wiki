@@ -7,7 +7,7 @@ Works with ![fxgl](https://img.shields.io/badge/fxgl-11.11-blue.svg)
 
 1. Replace player view by an image.
 2. Add an image to the game UI.
-3. Play a sound when `pixelsMoved` is divisible by 100.
+3. Play a sound when `F` key is pressed.
 
 By end of this tutorial you will have:
 
