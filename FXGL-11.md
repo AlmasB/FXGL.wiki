@@ -40,6 +40,7 @@ The pages with "(FXGL 11)" suffix have been updated. If the page you seek has no
     * [[Customizing Menus]]
     * [[Saving and Loading (FXGL 11)]]
     * [[Entity States and StateComponent API (FXGL 11)]]
+    * [[Particle System (FXGL 11)]]
     * [[Adding AI]]
     * [[Building Levels Using Tiled Map Editor (FXGL 11)]]
     * [[Multiplayer and Networking (FXGL 11)]]
