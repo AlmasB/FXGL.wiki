@@ -44,6 +44,7 @@ The pages with "(FXGL 11)" suffix have been updated. If the page you seek has no
     * [[Adding AI]]
     * [[Building Levels Using Tiled Map Editor (FXGL 11)]]
     * [[Multiplayer and Networking (FXGL 11)]]
+    * [[3D Support (FXGL 11)]]
 1. **Misc**
     * [[Mobile and Web Support (FXGL 11)]]
     * [[Latest Builds]]
