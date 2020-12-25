@@ -130,6 +130,43 @@ In `initInput()`:
 getInput().rebind(getInput().getActionByName("Screenshot"), KeyCode.F11);
 ```
 
+## Input Modifiers (CTRL, ALT, SHIFT)
+
+An example:
+
+```
+input.addAction(action, keyCode, InputModifier.CTRL);
+```
+
+The action will only trigger when the modifier _and_ the key are pressed.
+
+## Key Sequence (Combinations)
+
+```
+        Input input = FXGL.getInput();
+
+        var sequence = new InputSequence(KeyCode.Q, KeyCode.W, KeyCode.E, KeyCode.R);
+
+        // the action fires only when the sequence above (Q, W, E, R) is complete
+        // useful for input combos
+        input.addAction(new UserAction("Print Line") {
+            @Override
+            protected void onActionBegin() {
+                System.out.println("Action Begin");
+            }
+
+            @Override
+            protected void onAction() {
+                System.out.println("On Action");
+            }
+
+            @Override
+            protected void onActionEnd() {
+                System.out.println("Action End");
+            }
+        }, sequence);
+```
+
 ## Things to Remember
 
 * Actions must have unique and meaningful names.
