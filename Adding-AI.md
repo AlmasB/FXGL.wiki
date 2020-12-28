@@ -1,32 +1,44 @@
-There are multiple ways of adding AI to your enemy entities.
+There are multiple ways of adding AI to your enemy entities. Whilst all are valid ways to adding AI, certain approaches are more suitable based on your use case.
 
-## Component
+## AI via Component (AI has 1 or 2 simple behaviors)
 
-The most basic AI can be added by attaching a `Component` to an entity.
-An example of a simple "sensor" AI as follows:
+The most basic AI can be added by attaching a `Component` to an entity. An example of a simple "sensor" AI as follows:
 
 ```java
-class SensorComponent extends Component {
+public class SensorComponent extends Component {
     @Override
     public void onUpdate(double tpf) {
-        Entity player = FXGL.getApp().getGameWorld() ...
-        if (distanceToPlayer(player) < 100) {
+        Entity player = ...
+        if (getEntity().distance(player) < 100) {
             // constantly signal other AI that player is close
         } else {
-            // stop signalling
+            // don't signal
         }
-    }
-
-    private double distanceToPlayer(Entity player) {
-        return player.getComponent(PositionComponent.class).distance(getEntity().getComponent(PositionComponent.class));
     }
 }
 ```
 
-## Behavior Tree
+## AI via StateComponent (AI has 3+ different states)
+
+First, add `StateComponent` to your entity. Next, implement your states:
+
+```
+private EntityState GUARD = new EntityState() {
+    @Override
+    protected void onUpdate(double tpf) {
+
+    }
+};
+```
+
+## AI via ActionComponent
 
 TODO
 
-## Goal Oriented Action Planning (GOAP)
+## AI via Behavior Tree
+
+TODO
+
+## AI via Goal Oriented Action Planning (GOAP)
 
 TODO
