@@ -1,6 +1,8 @@
 This tutorial builds on previous [[Basic Game Example (FXGL 11)]].
 Please complete it first if you haven't done so.
 
+Note: if you are making a modular application (e.g. with module-info.java), please read [modularity guide](https://github.com/AlmasB/FXGL/wiki/FXGL-11-Migration-Guide#modularity)
+
 ## Tutorial Brief
 
 Works with ![fxgl](https://img.shields.io/badge/fxgl-11.11-blue.svg)
@@ -105,8 +107,6 @@ import com.almasb.fxgl.app.GameApplication;
 import com.almasb.fxgl.app.GameSettings;
 import com.almasb.fxgl.dsl.FXGL;
 import com.almasb.fxgl.entity.Entity;
-import com.almasb.fxgl.input.Input;
-import com.almasb.fxgl.input.UserAction;
 import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -173,7 +173,7 @@ public class BasicGameApp extends GameApplication {
         textPixels.setTranslateX(50); // x = 50
         textPixels.setTranslateY(100); // y = 100
 
-        textPixels.textProperty().bind(getGameState().intProperty("pixelsMoved").asString());
+        textPixels.textProperty().bind(getWorldProperties().intProperty("pixelsMoved").asString());
 
         getGameScene().addUINode(textPixels); // add to the scene graph
 
