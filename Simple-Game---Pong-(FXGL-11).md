@@ -178,8 +178,8 @@ More specifically, when `score1` is updated, the `textScore1` UI object's text w
 ```
 @Override
 protected void initUI() {
-    Text textScore1 = getUIFactory().newText("", Color.BLACK, 22);
-    Text textScore2 = getUIFactory().newText("", Color.BLACK, 22);
+    Text textScore1 = getUIFactoryService().newText("", Color.BLACK, 22);
+    Text textScore2 = getUIFactoryService().newText("", Color.BLACK, 22);
 
     textScore1.setTranslateX(10);
     textScore1.setTranslateY(50);
@@ -187,8 +187,8 @@ protected void initUI() {
     textScore2.setTranslateX(getAppWidth() - 30);
     textScore2.setTranslateY(50);
 
-    textScore1.textProperty().bind(getGameState().intProperty("score1").asString());
-    textScore2.textProperty().bind(getGameState().intProperty("score2").asString());
+    textScore1.textProperty().bind(getWorldProperties().intProperty("score1").asString());
+    textScore2.textProperty().bind(getWorldProperties().intProperty("score2").asString());
 
     getGameScene().addUINodes(textScore1, textScore2);
 }
@@ -218,12 +218,12 @@ protected void onUpdate(double tpf) {
     }
 
     if (ball.getX() <= 0) {
-        getGameState().increment("score2", +1);
+        getWorldProperties().increment("score2", +1);
         resetBall();
     }
 
     if (ball.getRightX() >= getAppWidth()) {
-        getGameState().increment("score1", +1);
+        getWorldProperties().increment("score1", +1);
         resetBall();
     }
 
@@ -337,8 +337,8 @@ public class PongApp extends GameApplication {
 
     @Override
     protected void initUI() {
-        Text textScore1 = getUIFactory().newText("", Color.BLACK, 22);
-        Text textScore2 = getUIFactory().newText("", Color.BLACK, 22);
+        Text textScore1 = getUIFactoryService().newText("", Color.BLACK, 22);
+        Text textScore2 = getUIFactoryService().newText("", Color.BLACK, 22);
 
         textScore1.setTranslateX(10);
         textScore1.setTranslateY(50);
@@ -346,8 +346,8 @@ public class PongApp extends GameApplication {
         textScore2.setTranslateX(getAppWidth() - 30);
         textScore2.setTranslateY(50);
 
-        textScore1.textProperty().bind(getGameState().intProperty("score1").asString());
-        textScore2.textProperty().bind(getGameState().intProperty("score2").asString());
+        textScore1.textProperty().bind(getWorldProperties().intProperty("score1").asString());
+        textScore2.textProperty().bind(getWorldProperties().intProperty("score2").asString());
 
         getGameScene().addUINodes(textScore1, textScore2);
     }
@@ -370,12 +370,12 @@ public class PongApp extends GameApplication {
         }
 
         if (ball.getX() <= 0) {
-            getGameState().increment("score2", +1);
+            getWorldProperties().increment("score2", +1);
             resetBall();
         }
 
         if (ball.getRightX() >= getAppWidth()) {
-            getGameState().increment("score1", +1);
+            getWorldProperties().increment("score1", +1);
             resetBall();
         }
 
