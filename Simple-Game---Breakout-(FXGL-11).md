@@ -47,16 +47,14 @@ public static class BreakoutFactory implements EntityFactory {
 
     @Spawns("bat")
     public Entity newBat(SpawnData data) {
-        return entityBuilder()
-                .from(data)
+        return entityBuilder(data)
                 .viewWithBBox(new Rectangle(PADDLE_WIDTH, PADDLE_HEIGHT))
                 .build();
     }
 
     @Spawns("ball")
     public Entity newBall(SpawnData data) {
-        return entityBuilder()
-                .from(data)
+        return entityBuilder(data)
                 .type(BreakoutType.BALL)
                 .viewWithBBox(new Rectangle(BALL_SIZE, BALL_SIZE, Color.BLUE))
                 .collidable()
@@ -66,8 +64,7 @@ public static class BreakoutFactory implements EntityFactory {
 
     @Spawns("brick")
     public Entity newBrick(SpawnData data) {
-        return entityBuilder()
-                .from(data)
+        return entityBuilder(data)
                 .type(BreakoutType.BRICK)
                 .viewWithBBox(new Rectangle(BRICK_WIDTH, BRICK_HEIGHT, Color.RED))
                 .collidable()
@@ -76,7 +73,7 @@ public static class BreakoutFactory implements EntityFactory {
 }
 ```
 
-Usually, it's the only class responsible for creating entities in the game. Let's focus on the method that spawns a brick. The `@Spawns("brick")` annotation tells FXGL what informal entity name we are going to use when spawning this entity. For example, we can now use `spawn("brick")` to spawn an entity of type BRICK. The method signature has to match `public Entity anyMethodName(SpawnData data)`, so that extra spawning arguments can be passed in through the `SpawnData` object. The call to `.from(data)` allows FXGL to automatically set X and Y that were used to spawn the entity. For example, `spawn("brick", 100, 150)` will spawn an entity of type BRICK at (100, 150). By using `.type(BreakoutType.BRICK)` we can assign a type to our entity. Finally, use `.collidable()` to mark the entity as collidable. Other entity spawn methods are of similar format.
+Usually, it's the only class responsible for creating entities in the game. Let's focus on the method that spawns a brick. The `@Spawns("brick")` annotation tells FXGL what informal entity name we are going to use when spawning this entity. For example, we can now use `spawn("brick")` to spawn an entity of type BRICK. The method signature has to match `public Entity anyMethodName(SpawnData data)`, so that extra spawning arguments can be passed in through the `SpawnData` object. The call to `.entityBuilder(data)` allows FXGL to automatically set X and Y that were used to spawn the entity. For example, `spawn("brick", 100, 150)` will spawn an entity of type BRICK at (100, 150). By using `.type(BreakoutType.BRICK)` we can assign a type to our entity. Finally, use `.collidable()` to mark the entity as collidable. Other entity spawn methods are of similar format.
 
 The last addition in this tutorial is collision handling, which is straightforward:
 
@@ -248,16 +245,14 @@ public class BreakoutApp extends GameApplication {
 
         @Spawns("bat")
         public Entity newBat(SpawnData data) {
-            return entityBuilder()
-                    .from(data)
+            return entityBuilder(data)
                     .viewWithBBox(new Rectangle(PADDLE_WIDTH, PADDLE_HEIGHT))
                     .build();
         }
 
         @Spawns("ball")
         public Entity newBall(SpawnData data) {
-            return entityBuilder()
-                    .from(data)
+            return entityBuilder(data)
                     .type(BreakoutType.BALL)
                     .viewWithBBox(new Rectangle(BALL_SIZE, BALL_SIZE, Color.BLUE))
                     .collidable()
@@ -267,8 +262,7 @@ public class BreakoutApp extends GameApplication {
 
         @Spawns("brick")
         public Entity newBrick(SpawnData data) {
-            return entityBuilder()
-                    .from(data)
+            return entityBuilder(data)
                     .type(BreakoutType.BRICK)
                     .viewWithBBox(new Rectangle(BRICK_WIDTH, BRICK_HEIGHT, Color.RED))
                     .collidable()
