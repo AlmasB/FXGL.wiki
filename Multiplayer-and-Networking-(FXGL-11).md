@@ -125,3 +125,18 @@ public class NetworkingSample extends GameApplication {
     }
 }
 ```
+
+#### Custom Readers / Writers
+
+Note: when using custom readers / writers, you are responsible for gracefully closing any custom read/write threads. High-level pseudo-code for how FXGL will handle connections. 
+
+```
+
+while (connection.isConnected()) {
+    try {
+        var message = reader.read();
+    } catch (Exception e) {}
+}
+
+connections.remove(connection);
+```
