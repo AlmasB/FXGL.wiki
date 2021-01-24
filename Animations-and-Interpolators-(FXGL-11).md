@@ -25,6 +25,7 @@ FXGL.animationBuilder()
 
 ```
 Node node = ...
+Entity e = ...
 
 Shape shape = new QuadCurve(double startX, double startY, double controlX, double controlY, double endX, double endY);
 
@@ -35,6 +36,7 @@ Shape shape = new QuadCurve(double startX, double startY, double controlX, doubl
 FXGL.animationBuilder()
         .duration(Duration.seconds(5.0))
         .translate(node)
+        // or .translate(e)
         .alongPath(shape)
         .buildAndPlay();
 
