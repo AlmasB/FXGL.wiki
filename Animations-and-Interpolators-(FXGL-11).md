@@ -1,5 +1,7 @@
 ## Using AnimationBuilder (Example scale animation)
 
+An example with full API is given here, though you may not need to use all of it.
+
 ```
 Entity e = ...
 FXGL.animationBuilder()
@@ -17,4 +19,19 @@ FXGL.animationBuilder()
         .from(new Point2D(1, 1))
         .to(new Point2D(2, 2))
         .buildAndPlay();
+```
+
+## Using AnimationBuilder (Example translate animation using Shape)
+
+```
+Node node = ...
+
+Shape shape = new QuadCurve(double startX, double startY, double controlX, double controlY, double endX, double endY);
+
+FXGL.animationBuilder()
+        .duration(Duration.seconds(5.0))
+        .translate(node)
+        .alongPath(shape)
+        .buildAndPlay();
+
 ```
