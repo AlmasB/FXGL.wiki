@@ -28,6 +28,10 @@ Node node = ...
 
 Shape shape = new QuadCurve(double startX, double startY, double controlX, double controlY, double endX, double endY);
 
+// or any other Shape, e.g. CubicCurve(double startX, double startY, double controlX1,
+            double controlY1, double controlX2, double controlY2,
+            double endX, double endY)
+
 FXGL.animationBuilder()
         .duration(Duration.seconds(5.0))
         .translate(node)
