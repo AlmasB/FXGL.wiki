@@ -10,7 +10,7 @@ To provide your own menu implementation, there are two things of note:
 
 See [CustomGameMenuSample](https://github.com/AlmasB/FXGL/blob/dev/fxgl-samples/src/main/java/intermediate/CustomGameMenuSample.java) for a standalone sample.
 
-Also see [FXGLDefaultMenu](https://github.com/AlmasB/FXGL/blob/master/fxgl/src/main/kotlin/com/almasb/fxgl/app/scene/FXGLDefaultMenu.kt) for sample code.
+Also see [FXGLDefaultMenu](https://github.com/AlmasB/FXGL/blob/release/fxgl/src/main/kotlin/com/almasb/fxgl/app/scene/FXGLDefaultMenu.kt) for sample code.
 
 ```
 public class MyMenu extends FXGLMenu {
