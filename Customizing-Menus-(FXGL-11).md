@@ -25,6 +25,8 @@ public class MyMenu extends FXGLMenu {
 
 ### Factory class
 
+The `MenuType.MAIN_MENU` is the one shown at the start of the application (after Intro if present). When the main menu is shown, the game has not been initialized yet. The `MenuType.GAME_MENU` is the one that can be opened during gameplay.
+
 ```
 public class MySceneFactory extends SceneFactory {
 
