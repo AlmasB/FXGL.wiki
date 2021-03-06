@@ -23,7 +23,7 @@ Cutscenes are defined in a .txt file with the following format:
 // comments begin like in code
 # also a comment
 
-// first person talking
+// first person talking (creates a new speaker with id = 1, you can create new speakers at any point)
 1.name = Player Name
 
 // second person talking
