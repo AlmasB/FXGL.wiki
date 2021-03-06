@@ -12,3 +12,33 @@ When the dialogue system encounters the `FUNCTION` node, it will perform the fol
 * Call `FunctionCallHandler::handle`, which is no-op by default, but can be set by the user.
 
 ### Branch
+
+TODO:
+
+## Cutscenes
+
+Cutscenes are defined in a .txt file with the following format:
+
+```
+// comments begin like in code
+
+// first person talking (appears at the bottom of the screen)
+1.name = Player Name
+
+// second person talking (appears at the top of the screen)
+2.name = 2nd person talking
+
+// will be searched for in assets/textures/
+1.image = fileName.png
+
+// no image name means "do not use portrait"
+2.image = 
+
+1: Hello, how are you today?
+2: I'm good, thanks, this is an example cutscene line.
+1: Got it!
+
+// you can also change name and image mid-cutscene
+
+2.name = NewName
+```
