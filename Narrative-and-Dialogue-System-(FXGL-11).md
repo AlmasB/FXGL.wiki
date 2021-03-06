@@ -21,11 +21,12 @@ Cutscenes are defined in a .txt file with the following format:
 
 ```
 // comments begin like in code
+# also a comment
 
-// first person talking (appears at the bottom of the screen)
+// first person talking
 1.name = Player Name
 
-// second person talking (appears at the top of the screen)
+// second person talking
 2.name = 2nd person talking
 
 // will be searched for in assets/textures/
@@ -34,6 +35,7 @@ Cutscenes are defined in a .txt file with the following format:
 // no image name means "do not use portrait"
 2.image = 
 
+// speaker "1" is talking, name and image are parsed from above
 1: Hello, how are you today?
 2: I'm good, thanks, this is an example cutscene line.
 1: Got it!
@@ -41,4 +43,6 @@ Cutscenes are defined in a .txt file with the following format:
 // you can also change name and image mid-cutscene
 
 2.name = NewName
+
+2: Hi, my name is different now!
 ```
