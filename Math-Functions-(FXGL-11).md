@@ -1,5 +1,5 @@
 All commonly used math methods are located in `FXGLMath`.  
-Page author: [dltt83](github.com/dltt83)
+Page author: [dltt83](https://github.com/dltt83)
 
 ----
 
