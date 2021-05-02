@@ -27,10 +27,13 @@
 * Application State Machine
 * DSL (domain specific language, available in Java and Kotlin)
 
-### Gameplay
+### Gameplay (`fxgl-gameplay`)
 
 * Variable framerate game loop
+* 2D / 3D
 * Entity-Component model
+* Narrative dialogue and cutscene system
+* Shop and inventory API
 * Quick Time Events (QTE)<br/><img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/QTE.jpg" width="256" />
 * Achievement System
 * Notification System<br/><img src="https://raw.githubusercontent.com/AlmasB/git-server/master/storage/images/achievement.jpg" width="256" />
@@ -38,7 +41,7 @@
 * User Profiles (Save/Load/Restore Game Settings)
 * Level Parsers (.txt, .tmx [Tiled Map Editor Support](http://www.mapeditor.org/))
 
-### Physics
+### Physics (`fxgl-entity`)
 
 * [JBox2D](https://github.com/jbox2d/jbox2d) integration 
 * FXGL Physics (BBox + SAT)
@@ -48,6 +51,7 @@
 
 * A* Pathfinding
 * FSM (Finite State Machine)
+* SenseAI (hearing)
 
 ### Input
 
