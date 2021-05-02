@@ -29,7 +29,7 @@ The pages with "(FXGL 11)" suffix have been updated. If the page you seek has no
     * [[Timer Actions (FXGL 11)]]
     * [[Math Functions (FXGL 11)]]
 1. **Documentation (Advanced)**
-    * [[Core Features]]
+    * [[Core Features (FXGL 11)]]
     * [[Animations and Interpolators (FXGL 11)]]
     * [[Scenes SubScenes Screens (FXGL 11)]]
     * [[Events and Communication]]
