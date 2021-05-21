@@ -1,3 +1,20 @@
+### Framework (`fxgl`)
+
+* Unified 2D / 3D API
+* Asset Management (`.png`, `.jpg`, `.wav`, `.mp3`, `.txt`, `.json`, `.lang`, `.properties`, `.fxml`, `.css`, `.ttf/.otf`, custom)
+* Performance Monitor + Profiling
+* Developer Panel
+* Developer Console
+* DSL (domain specific language, available in Java and Kotlin)
+* CVar (globally accessible JavaFX properties)
+* Scrollable (Parallax) Background
+* Adaptive Resolution (w and w/o Fullscreen)
+* Customizable Intro Video / Animation
+* Customizable Main Menu / Game Menu
+* Application State Machine
+* User Profiles (Save/Load/Restore Game Settings)
+* Variable framerate game loop
+
 ### Scene & UI (`fxgl-ui`)
 
 * JavaFX 16
@@ -48,20 +65,3 @@
 * Dynamic Texture Manipulation
 * Sprite Sheet Animations
 * GC-free Object Pooling
-
-### Framework (`fxgl`)
-
-* Unified 2D / 3D API
-* Asset Management (`.png`, `.jpg`, `.wav`, `.mp3`, `.txt`, `.json`, `.lang`, `.properties`, `.fxml`, `.css`, `.ttf/.otf`, custom)
-* Performance Monitor + Profiling
-* Developer Panel
-* Developer Console
-* DSL (domain specific language, available in Java and Kotlin)
-* CVar (globally accessible JavaFX properties)
-* Scrollable (Parallax) Background
-* Adaptive Resolution (w and w/o Fullscreen)
-* Customizable Intro Video / Animation
-* Customizable Main Menu / Game Menu
-* Application State Machine
-* User Profiles (Save/Load/Restore Game Settings)
-* Variable framerate game loop
