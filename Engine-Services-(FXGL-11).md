@@ -78,3 +78,61 @@ The IOTaskExecutorService allows you run IO tasks synchronously and asyncronousl
 **FileSystemService**
 
 The File System Service is a standard IO wrapper that allows you to read, write and check the existence of directories and files.
+
+**LocalizationService**
+
+Provides functions to localize Strings to the given Language using String or StringBinding. Also supports lazy loading of language data.
+
+**SystemBundleService**
+
+It saves FXGL system data into a file. 
+
+**SaveLoadService**
+
+Responsible for save/load operations to/from data files.  Also responsible for write/read IO operations of save files.
+
+**FXGLUIFactoryServiceProvider**
+
+FXGL provider of UI factory service.
+
+**FXGLDialogFactoryServiceProvider**
+
+Generates User Interface for Dialog Boxes.
+
+**AudioPlayer**
+
+General audio player service that supports playback of sound and music objects.  It can also control volume of both.
+
+**NotificationServiceProvider**
+
+Shows Notifications to the Player
+
+**AchievementService**
+
+Responsible for registering and updating achievements.  
+Achievements can only be registered via Settings, before the engine starts.  
+
+**CutsceneService**
+
+Manages and plays cutscenes
+
+**MiniGameService**
+
+Manages and plays minigames
+
+**NetService**
+
+All operations that can be performed via networking.
+
+**UpdaterService**
+
+ Checks if there is a newer version of FXGL than the one being used.
+ 
+**DevService**
+
+Provides developer options when the application is in DEVELOPER or DEBUG modes.  
+In RELEASE mode all public functions are NO-OP and return immediately.
+
+**MultiplayerService**
+
+Provides entity, input, event replication on a remote machine.
