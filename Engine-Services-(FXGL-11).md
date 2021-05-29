@@ -1,3 +1,5 @@
+Page author: https://github.com/jo372
+
 An `EngineService` is an engine unit of code that hooks into the engine's lifecycle. The following methods allow providing custom callbacks.
 
 ```
@@ -55,4 +57,24 @@ abstract class EngineService : Updatable, SerializableType {
 }
 ```
 
-### Built-in Engine Services
+## Built-in Engine Services
+
+**FXGLAssetLoaderService**
+
+Handles all resource (asset) loading operations.
+
+**FXGLApplication.GameApplicationService**
+
+A high-level service that provides a bridge between the engine and the game.
+
+**FXGLDialogService**
+
+A Dialog Service allows you to display text to the user, including confirmation and input dialog boxes.
+
+**IOTaskExecutorService**
+
+The IOTaskExecutorService allows you run IO tasks synchronously and asyncronously.
+
+**FileSystemService**
+
+The File System Service is a standard IO wrapper that allows you to read, write and check the existence of directories and files.
