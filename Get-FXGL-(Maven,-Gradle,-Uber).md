@@ -3,6 +3,8 @@
 The easiest way to get FXGL into your projects is via Maven or Gradle.
 Coordinates are on the [main page](https://github.com/AlmasB/FXGL#maven).
 
+* [IntelliJ YouTube](https://youtu.be/LhmlFC6KE2Q)
+
 ## Using uber-jar
 
 You can get the latest uber-jar from [Releases](https://github.com/AlmasB/FXGL/releases).
