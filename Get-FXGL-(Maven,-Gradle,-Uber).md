@@ -8,7 +8,7 @@ Coordinates are on the [main page](https://github.com/AlmasB/FXGL#maven).
 You can get the latest uber-jar from [Releases](https://github.com/AlmasB/FXGL/releases).
 If you have never used an external library before, you can follow tutorials for:
 * [Eclipse](https://www.youtube.com/watch?v=2kLIXDhEGo0) (old)
-* [IntelliJ](https://youtu.be/48rVgdq0mFA)
+* [IntelliJ](https://youtu.be/LhmlFC6KE2Q)
 
 ## Version Check
 
