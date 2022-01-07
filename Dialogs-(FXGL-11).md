@@ -29,6 +29,8 @@ getDialogService().showInputBox("This is an input box. You can type stuff...", a
 
 ## Error Dialog
 
+Use the error dialog to handle expected exceptions and if possible let the user know what steps to take.
+
 ```
 getDialogService().showErrorBox("This is a scary error box!", () -> {
     // code to run after dialog is dismissed
