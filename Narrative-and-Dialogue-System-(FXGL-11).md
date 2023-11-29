@@ -8,7 +8,7 @@ FXGL provides a dialogue editor, which can be downloaded from [Releases](https:/
 
 When the dialogue system encounters the `FUNCTION` node, it will perform the following actions in order:
 
-* If of this form `varName = varValue`, then: if a variable exists locally or globally (in this order), it will be set to the new value. Otherwise, a new local variable is created.
+* If of this form `varName = varValue`, then: if a variable exists locally or globally (in this order, where global vars come from `initGameVars` PropertyMap), it will be set to the new value. Otherwise, a new local variable is created.
 * If using `$varName`, then: the varName will be replaced by varValue (first checking local vars, then global vars).
 * Call `FunctionCallHandler::handle`, which is no-op by default, but can be set by the user.
 
