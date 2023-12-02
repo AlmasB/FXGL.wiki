@@ -12,9 +12,33 @@ When the dialogue system encounters the `FUNCTION` node, it will perform the fol
 * If using `$varName`, then: the varName will be replaced by varValue (first checking local vars, then global vars).
 * Call `FunctionCallHandler::handle`, which is no-op by default, but can be set by the user.
 
+Built-in functions:
+```
+// increase variable by value
+add varName value 
+
+// decrease variable by value
+sub varName value
+
+// multiply variable by value
+mul varName value
+
+// divide variable by value
+div varName value
+```
 ### Branch
 
-TODO:
+In BRANCH nodes, only a boolean returning function is allowed. In addition, only the following comparison operators are supported:
+
+```
+==
+>=
+<=
+>
+<
+```
+
+For example, `$playerHP < 20`.
 
 ## Cutscenes
 
