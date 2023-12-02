@@ -38,7 +38,7 @@ In BRANCH nodes, only a boolean returning function is allowed. In addition, only
 <
 ```
 
-For example, `$playerHP < 20`.
+For example, `$playerHP < 20`. Finally, a boolean variable can be used here: `$isAlive`.
 
 ## Cutscenes
 
