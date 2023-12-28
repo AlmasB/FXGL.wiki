@@ -1,4 +1,4 @@
-The pages with "(FXGL 11)" suffix have been updated. If the page you seek has not been updated, please [join our chat](https://gitter.im/AlmasB/FXGL) to report.
+This documentation is suitable for FXGL versions 11 and higher (including the latest 21). If the page you seek has not been updated, please [join our discussion](https://github.com/AlmasB/FXGL/discussions) to report.
 
 1. [[Introduction]]
 1. **Getting Started Tutorials**
