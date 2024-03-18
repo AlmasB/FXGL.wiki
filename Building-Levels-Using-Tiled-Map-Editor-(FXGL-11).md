@@ -72,7 +72,7 @@ public void initGame() {
 ```
 
 For each character found in the text level file the parser will ask our factory to create an entity.
-That's level parsing done! Sample code can be found [here](https://github.com/AlmasB/FXGL/blob/master/fxgl-samples/src/main/java/s06gameplay/levelparsing/LevelParsingFactorySample.java).
+That's level parsing done! Sample code can be found [here](https://github.com/AlmasB/FXGL/tree/a9c8e040f2eed1abad69649dd2cd0f16322cde72/fxgl-samples/src/main/java/intermediate/levels/text).
 
 ## Spawning Entities Using Factories
 
