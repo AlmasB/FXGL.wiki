@@ -64,10 +64,15 @@ Finally, we just need to wire everything together.
 ```java
 @Override
 public void initGame() {
-// TODO: update to 11
-    TextLevelParser parser = new TextLevelParser(new RocketPowerFactory());
-    Level level = parser.parse("levels/level1.txt");
+    getGameWorld().addEntityFactory(new RocketPowerFactory());
+
+    // the level file "test_level.txt" is located under assets/levels/
+    Level level = getAssetLoader().loadLevel("level1.txt", new TextLevelLoader(30, 30, '0'));
+
     getGameWorld().setLevel(level);
+
+    // we can still spawn entities manually if needed
+    spawn("rect", 770, 570);
 }
 ```
 
