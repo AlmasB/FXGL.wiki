@@ -45,6 +45,7 @@ This documentation is suitable for FXGL versions 11 and higher (including the la
     * [[Building Levels Using Tiled Map Editor (FXGL 11)]]
     * [[Multiplayer and Networking (FXGL 11)]]
     * [[3D Support (FXGL 11)]]
+    * [[GLSL-Shaders]]
 1. **Misc**
     * [[Mobile and Web Support (FXGL 11)]]
     * [[Latest Builds]]
